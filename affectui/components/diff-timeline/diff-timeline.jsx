@@ -747,29 +747,27 @@ function _({
                               (0, r.jsx)(`pre`, {
                                 className: `ui-dtl__diff`,
                                 "aria-label": `Changed lines`,
-                                children: K.diff
-                                  .slice(0, 4)
-                                  .map((e, t) =>
-                                    (0, r.jsxs)(
-                                      `code`,
-                                      {
-                                        "data-kind": e.kind,
-                                        children: [
-                                          (0, r.jsx)(`span`, {
-                                            "aria-hidden": `true`,
-                                            children:
-                                              e.kind === `add`
-                                                ? `+`
-                                                : e.kind === `del`
-                                                  ? `−`
-                                                  : ` `,
-                                          }),
-                                          e.text,
-                                        ],
-                                      },
-                                      t,
-                                    ),
+                                children: K.diff.slice(0, 4).map((e, t) =>
+                                  (0, r.jsxs)(
+                                    `code`,
+                                    {
+                                      "data-kind": e.kind,
+                                      children: [
+                                        (0, r.jsx)(`span`, {
+                                          "aria-hidden": `true`,
+                                          children:
+                                            e.kind === `add`
+                                              ? `+`
+                                              : e.kind === `del`
+                                                ? `−`
+                                                : ` `,
+                                        }),
+                                        e.text,
+                                      ],
+                                    },
+                                    t,
                                   ),
+                                ),
                               }),
                         ],
                       }),

@@ -2,8 +2,8 @@
 
 Lines branching out to Gmail, Slack and Notion with colored pulses flowing down
 
-- Page: https://www.affectui.com/illustrations/outreach-branches
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/outreach-branches
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/outreach-branches.json` (needs the Pro access key)
 - Import: `@/components/ui/outreach-branches`
 

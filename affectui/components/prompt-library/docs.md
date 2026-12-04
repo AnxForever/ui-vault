@@ -3,7 +3,7 @@
 Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled
 
 - Page: https://www.affectui.com/components/prompt-library
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/prompt-library.json` (needs the Pro access key)
 - Import: `@/components/ui/prompt-library`
 
@@ -48,6 +48,44 @@ export function Prompts() {
 }
 ```
 
+### Example: Controlled, with descriptions
+
+```tsx
+const [id, setId] = useState("release");
+
+<PromptLibrary
+  templates={[
+    {
+      id: "release",
+      title: "Write release notes",
+      category: "Product",
+      tone: "violet",
+      body: "Write release notes for {product} {version}. Keep the tone {tone}.",
+      variables: {
+        product: { description: "Name of the product" },
+        version: { description: "Version number, e.g. 2.4" },
+        tone: { description: "How it should sound", default: "friendly" },
+      },
+    },
+  ]}
+  value={id}
+  onSelect={setId}
+  onUse={(prompt, template, values) => composer.insert(prompt)}
+/>
+```
+
+### Example: Into the composer, with your own labels
+
+```tsx
+<PromptLibrary
+  templates={saved}
+  title="Saved prompts"
+  useLabel="Insert"
+  onCopy={() => toast("Copied")}
+  onUse={(prompt) => setDraft(prompt)}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -64,11 +102,13 @@ export function Prompts() {
 
 ### Keyboard
 
-- ↓: From the search field into the list
-- ↑ / ↓ / Home / End: Move through the list – the template opens as you go
-- Esc: Clears the search
-- Tab: Through the variable fields, then Copy and Use
-- Enter: In a variable field: jumps to the next empty one, or uses the prompt once all are filled
+| Keys | Action |
+| --- | --- |
+| ↓ | From the search field into the list |
+| ↑ / ↓ / Home / End | Move through the list – the template opens as you go |
+| Esc | Clears the search |
+| Tab | Through the variable fields, then Copy and Use |
+| Enter | In a variable field: jumps to the next empty one, or uses the prompt once all are filled |
 
 ### Accessibility
 
@@ -93,7 +133,7 @@ export function Prompts() {
 - Touch screens: taller list rows, fields and buttons
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Variables are written as {name} with letters, digits, - or _; the same name used twice is one field
 - Values are kept per template inside the card, so switching back and forth keeps what was typed
@@ -104,6 +144,8 @@ export function Prompts() {
 
 - React 19
 
-Related: chat-composer, command-menu, writing-assistant
+### Related
+
+`chat-composer` · `command-menu` · `writing-assistant`
 
 ---

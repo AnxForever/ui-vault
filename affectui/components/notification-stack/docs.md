@@ -3,7 +3,7 @@
 Notice cards stacked behind each other – dismiss the front one to reveal the next
 
 - Page: https://www.affectui.com/components/notification-stack
-- Section: Components · Feedback
+- Section: Screens · Feedback
 - Install: `npx shadcn@latest add https://www.affectui.com/r/notification-stack.json`
 - Import: `@/components/ui/notification-stack`
 
@@ -48,8 +48,10 @@ export function Notices() {
 
 ### Keyboard
 
-- Tab: Move through the front card's buttons
-- Enter / Space: Run the action or dismiss the notice
+| Keys | Action |
+| --- | --- |
+| Tab | Move through the front card's buttons |
+| Enter / Space | Run the action or dismiss the notice |
 
 ### Accessibility
 
@@ -68,6 +70,8 @@ export function Notices() {
 
 - React 19
 
-Related: decision-inbox, tips-panel
+### Related
+
+`decision-inbox` · `tips-panel`
 
 ---

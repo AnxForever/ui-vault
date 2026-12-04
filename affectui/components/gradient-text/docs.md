@@ -2,8 +2,8 @@
 
 Letters cut from a liquid, ever-flowing gradient – the color sweeps across the word the first time it's seen
 
-- Page: https://www.affectui.com/motion/gradient-text
-- Section: Motion · Text
+- Page: https://www.affectui.com/components/gradient-text
+- Section: Screens · Text
 - Install: `npx shadcn@latest add https://www.affectui.com/r/gradient-text.json` (needs the Pro access key)
 - Import: `@/components/ui/gradient-text`
 
@@ -61,6 +61,8 @@ export function Hero() {
 
 - React 19
 
-Related: text-reveal
+### Related
+
+`text-reveal`
 
 ---

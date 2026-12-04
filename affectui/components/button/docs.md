@@ -3,7 +3,7 @@
 Primary, secondary, ghost and destructive buttons with icons, sizes and a shimmering loading state
 
 - Page: https://www.affectui.com/components/button
-- Section: Components · Buttons
+- Section: Screens · Buttons
 - Install: `npx shadcn@latest add https://www.affectui.com/r/button.json`
 - Import: `@/components/ui/button`
 
@@ -32,6 +32,29 @@ export function Actions() {
 }
 ```
 
+### Example: Destructive
+
+```tsx
+<Button variant="destructive" icon={<TrashIcon />} onClick={remove}>
+  Delete
+</Button>
+```
+
+### Example: Loading
+
+```tsx
+<Button variant="secondary" loading={isSaving} onClick={save}>
+  Request approval
+</Button>
+```
+
+### Example: With icons
+
+```tsx
+<Button iconRight={<ArrowUpIcon />}>Send</Button>
+<Button variant="ghost" size="sm" icon={<PlusIcon />} aria-label="Add" />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -45,7 +68,9 @@ export function Actions() {
 
 ### Keyboard
 
-- Enter / Space: Activate the button
+| Keys | Action |
+| --- | --- |
+| Enter / Space | Activate the button |
 
 ### Accessibility
 
@@ -68,6 +93,8 @@ export function Actions() {
 
 - React 19
 
-Related: chat-composer
+### Related
+
+`chat-composer`
 
 ---

@@ -1,9 +1,9 @@
 # Review Center (Pro)
 
-A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, Approve, Edit, Reject and Skip on single keys, a stamp as each one leaves and the next one rising in
+A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, and Approve, Edit, Reject and Skip on single keys
 
 - Page: https://www.affectui.com/components/review-center
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/review-center.json` (needs the Pro access key)
 - Import: `@/components/ui/review-center`
 
@@ -57,6 +57,54 @@ export function Reviews() {
 }
 ```
 
+### Example: Your own rejection reasons
+
+```tsx
+<ReviewCenter items={items} reasons={["Wrong amount", "Wrong tone", "Against policy", "Other"]} />
+```
+
+### Example: A tighter service level
+
+```tsx
+// Waiting times turn amber at 75% of the SLA and red past it
+<ReviewCenter items={items} sla={10 * 60_000} />
+```
+
+### Example: A code change
+
+```tsx
+// One row per file with its counts; files with a diff show it right under their row.
+// Diff lines start with "+", "-" or " "; "@@ -38,9 +38,10 @@" sets the line numbers. Flags work inside code too.
+{ type: "Code change", files: [
+  { path: "src/webhooks/deliver.ts", added: 4, removed: 3, start: 38, diff: [
+    "   const endpoint = await getEndpoint(id);\n-  ",
+    { text: "if (!endpoint) return;", note: "Removed the null check – paused accounts now throw." },
+    "\n+  const body = JSON.stringify(event.payload);",
+  ] },
+  { path: "src/webhooks/deliver.test.ts", added: 14, removed: 0 },
+] }
+```
+
+### Example: A plan
+
+```tsx
+// Ordered steps with the tool each one calls – flag the step that worries the agent
+{ type: "Plan", steps: [
+  { title: "Create a new restricted key", tool: "Stripe", icon: <StripeLogo /> },
+  { title: [{ text: "Revoke the old key right away", note: "Workers may still hold it for 15 minutes." }], tool: "Stripe" },
+] }
+```
+
+### Example: Drive it from outside
+
+```tsx
+const rc = useRef<ReviewCenterHandle>(null);
+<ReviewCenter ref={rc} items={items} />
+// e.g. your own shortcut or a "Review next" button elsewhere
+rc.current?.approve();
+rc.current?.reject("Not allowed");
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -86,14 +134,16 @@ export function Reviews() {
 
 ### Keyboard
 
-- A: Approves the current item
-- E: Edits the proposal in place – Cmd/Ctrl+Enter approves with the edits, Esc cancels
-- R: Rejects – then 1–4 picks the reason, Esc cancels
-- S: Skips to the next item without deciding
-- J / K: Next and previous item (ArrowDown and ArrowUp work too)
-- F: Shows the agent's note on the next flagged span
-- Z: Undoes the last decision (Cmd/Ctrl+Z too)
-- Esc: Closes the reason picker, the editor or a note
+| Keys | Action |
+| --- | --- |
+| A | Approves the current item |
+| E | Edits the proposal in place – Cmd/Ctrl+Enter approves with the edits, Esc cancels |
+| R | Rejects – then 1–4 picks the reason, Esc cancels |
+| S | Skips to the next item without deciding |
+| J / K | Next and previous item (ArrowDown and ArrowUp work too) |
+| F | Shows the agent's note on the next flagged span |
+| Z | Undoes the last decision (Cmd/Ctrl+Z too) |
+| Esc | Closes the reason picker, the editor or a note |
 
 ### Accessibility
 
@@ -120,7 +170,7 @@ export function Reviews() {
 - Under 420px the agent line wraps between its parts instead of cutting them, button icons step aside and the flag counter hides – flags are tapped directly; diffs scroll sideways
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass every waiting item – the component sorts, filters and hides what's decided; keep ids stable
 - For code, pass files with a unified diff (git diff output works once split into its files); put a flag on the exact expression that worries the agent, not on a whole line
@@ -134,6 +184,8 @@ export function Reviews() {
 
 - React 19
 
-Related: decision-tree, agent-inbox, decision-inbox, approval-card
+### Related
+
+`decision-tree` · `agent-inbox` · `decision-inbox` · `approval-card`
 
 ---

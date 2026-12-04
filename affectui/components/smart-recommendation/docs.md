@@ -3,7 +3,7 @@
 Suggestion card with a confidence signal, alternatives to switch to and accept with undo
 
 - Page: https://www.affectui.com/components/smart-recommendation
-- Section: Components · Cards
+- Section: Screens · Cards
 - Install: `npx shadcn@latest add https://www.affectui.com/r/smart-recommendation.json`
 - Import: `@/components/ui/smart-recommendation`
 
@@ -43,8 +43,10 @@ export function Sync() {
 
 ### Keyboard
 
-- Enter / Space: Fold the card, open alternatives or accept
-- Escape: Close the alternatives
+| Keys | Action |
+| --- | --- |
+| Enter / Space | Fold the card, open alternatives or accept |
+| Escape | Close the alternatives |
 
 ### Accessibility
 
@@ -63,6 +65,8 @@ export function Sync() {
 
 - React 19
 
-Related: decision-inbox, comment-thread
+### Related
+
+`decision-inbox` · `comment-thread`
 
 ---

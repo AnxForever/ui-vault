@@ -3,7 +3,7 @@
 Comment feed with filters, runnable /edit commands, resolve and a composer
 
 - Page: https://www.affectui.com/components/comments-panel
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/comments-panel.json` (needs the Pro access key)
 - Import: `@/components/ui/comments-panel`
 
@@ -46,8 +46,10 @@ export function Sidebar({ comments, me }) {
 
 ### Keyboard
 
-- Tab: Move through tabs, sort, comments and the composer
-- Enter: Send the comment in the composer
+| Keys | Action |
+| --- | --- |
+| Tab | Move through tabs, sort, comments and the composer |
+| Enter | Send the comment in the composer |
 
 ### Accessibility
 
@@ -66,6 +68,8 @@ export function Sidebar({ comments, me }) {
 
 - React 19
 
-Related: comment-thread, smart-recommendation
+### Related
+
+`comment-thread` · `smart-recommendation`
 
 ---

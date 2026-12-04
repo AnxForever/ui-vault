@@ -3,7 +3,7 @@
 Agent-written email for review – switch recipient and tone, edit inline, remove the attachment, send or discard with undo
 
 - Page: https://www.affectui.com/components/email-draft
-- Section: Components · Cards
+- Section: Screens · Cards
 - Install: `npx shadcn@latest add https://www.affectui.com/r/email-draft.json`
 - Import: `@/components/ui/email-draft`
 
@@ -58,8 +58,10 @@ export function RenewalReview() {
 
 ### Keyboard
 
-- ⌘ / Enter: Sends the email while editing
-- Esc: Leaves editing, or closes the recipient menu
+| Keys | Action |
+| --- | --- |
+| ⌘ / Enter | Sends the email while editing |
+| Esc | Leaves editing, or closes the recipient menu |
 
 ### Accessibility
 

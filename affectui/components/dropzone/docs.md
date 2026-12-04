@@ -3,7 +3,7 @@
 Drag files in and watch them upload – fanning documents, colored type badges, progress with time left, errors with retry
 
 - Page: https://www.affectui.com/components/dropzone
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/dropzone.json` (needs the Pro access key)
 - Import: `@/components/ui/dropzone`
 
@@ -57,8 +57,10 @@ export function Attachments() {
 
 ### Keyboard
 
-- Tab: Reaches the drop area, then Retry and Remove in every row
-- ↵: On the drop area: opens the file picker (Space works too)
+| Keys | Action |
+| --- | --- |
+| Tab | Reaches the drop area, then Retry and Remove in every row |
+| ↵ | On the drop area: opens the file picker (Space works too) |
 
 ### Accessibility
 
@@ -82,6 +84,8 @@ export function Attachments() {
 
 - React 19
 
-Related: chat-composer, ai-answer, glass-folder
+### Related
+
+`chat-composer` · `ai-answer` · `glass-folder`
 
 ---

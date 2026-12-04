@@ -3,7 +3,7 @@
 Integrations page of a command menu – search, a list of services and the picked one with its connection on two tiles
 
 - Page: https://www.affectui.com/components/integration-picker
-- Section: Components · Navigation
+- Section: Screens · Navigation
 - Install: `npx shadcn@latest add https://www.affectui.com/r/integration-picker.json` (needs the Pro access key)
 - Import: `@/components/ui/integration-picker`
 
@@ -47,15 +47,19 @@ export function Integrations() {
 | onExplore | `(id: string) => void` |  | Called by “Explore integration” |
 | onBack | `() => void` |  | Shows the back button and runs on ← in an empty search |
 | onClose | `() => void` |  | Runs on Esc in an empty search |
+| labels | `{ title?; search?; explore?; connect?; disconnect? }` |  | The words, for pickers that aren't about integrations – e.g. { title: "Tools", search: "Search tools" } to connect tools to an agent |
+| action | `"explore" \| "connect"` | `"explore"` | explore: a switch beside the title connects, the button opens onExplore. connect: no switch – the button connects the picked one (dark) or disconnects it |
 | className | `string` |  | Extra class on the root |
 
 ### Keyboard
 
-- ↑ / ↓: Move through the list
-- ↵: Switch the picked integration on or off
-- Esc: Clear the search, then close
-- ←: Back to the parent page when the search is empty
-- ⌘ / /: Jump into the search from anywhere (Ctrl / on Windows)
+| Keys | Action |
+| --- | --- |
+| ↑ / ↓ | Move through the list |
+| ↵ | Switch the picked integration on or off |
+| Esc | Clear the search, then close |
+| ← | Back to the parent page when the search is empty |
+| ⌘ / / | Jump into the search from anywhere (Ctrl / on Windows) |
 
 ### Accessibility
 

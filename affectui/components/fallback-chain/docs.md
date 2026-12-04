@@ -1,9 +1,9 @@
 # Fallback Chain (Pro)
 
-One request finding a model that answers, as a small flow diagram – the request branches out to each model in its fallback order, a light runs to the one being tried, failed branches break red, and the one that answers runs on to the response
+One request finding a model that answers, as a flow diagram – it branches to each model in fallback order, failed branches break red, the one that answers runs on to the response
 
 - Page: https://www.affectui.com/components/fallback-chain
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/fallback-chain.json` (needs the Pro access key)
 - Import: `@/components/ui/fallback-chain`
 
@@ -51,7 +51,9 @@ export function Route({ attempts }: { attempts: FallbackAttempt[] }) {
 
 ### Keyboard
 
-- Tab: Moves through the request, each model and the response – each opens its hover card while focused; then the Retry button once every model failed
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through the request, each model and the response – each opens its hover card while focused; then the Retry button once every model failed |
 
 ### Accessibility
 
@@ -64,7 +66,7 @@ export function Route({ attempts }: { attempts: FallbackAttempt[] }) {
 ### Responsive
 
 - Below 680px the provider moves into the model's hover card; below 520px the diagram turns into a tree – the request on top, the models branching off one line, the result stays in the line above
-- Dark mode built in; colors are CSS variables on .ui-fc
+- Dark mode built in; colors are CSS variables on .ui-fbk
 
 ### Requirements
 

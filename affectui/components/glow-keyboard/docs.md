@@ -2,8 +2,8 @@
 
 AI chat input that types itself over a glass keyboard – every key press sends a wave up the gradient floor
 
-- Page: https://www.affectui.com/illustrations/glow-keyboard
-- Section: Illustrations · Product scenes
+- Page: https://www.affectui.com/components/glow-keyboard
+- Section: Screens · Product scenes
 - Install: `npx shadcn@latest add https://www.affectui.com/r/glow-keyboard.json` (needs the Pro access key)
 - Import: `@/components/ui/glow-keyboard`
 
@@ -31,6 +31,15 @@ export function Hero() {
 }
 ```
 
+### Example: Own prompts
+
+```tsx
+<GlowKeyboard
+  prompts={["Summarize this week's sales", "Draft a reply to Anna"]}
+  onSubmit={(text) => console.log(text)}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -43,9 +52,11 @@ export function Hero() {
 
 ### Keyboard
 
-- Click: Anywhere on the scene puts the cursor into the input and stops the demo
-- Any key: Types and lights up the same key on the drawn keyboard
-- Enter: Sends the prompt and clears the input
+| Keys | Action |
+| --- | --- |
+| Click | Anywhere on the scene puts the cursor into the input and stops the demo |
+| Any key | Types and lights up the same key on the drawn keyboard |
+| Enter | Sends the prompt and clears the input |
 
 ### Accessibility
 
@@ -59,6 +70,11 @@ export function Hero() {
 - The floor's two layers – colour and white plus-lighter – drift and morph slowly
 - Runs only while on screen; with prefers-reduced-motion the scene stays still and the demo does not type, typing yourself still works
 
+### Performance
+
+- Floor morph and waves share one requestAnimationFrame loop that pauses as soon as the scene leaves the screen
+- At most 14 waves exist at a time
+
 ### Responsive
 
 - Keeps an 11 : 6 frame and scales to the width of its container – every detail is sized in container units
@@ -69,6 +85,8 @@ export function Hero() {
 
 - React 19
 
-Related: gradient-floor, chat-composer
+### Related
+
+`gradient-floor` · `chat-composer`
 
 ---

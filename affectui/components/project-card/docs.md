@@ -3,7 +3,7 @@
 A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
 
 - Page: https://www.affectui.com/components/project-card
-- Section: Components · Cards
+- Section: Screens · Cards
 - Install: `npx shadcn@latest add https://www.affectui.com/r/project-card.json` (needs the Pro access key)
 - Import: `@/components/ui/project-card`
 
@@ -42,6 +42,37 @@ export function OnboardingCard() {
 }
 ```
 
+### Example: Saving what people change
+
+```tsx
+const [project, setProject] = useState(initial);
+
+<ProjectCard
+  title={project.title}
+  tasks={project.tasks}
+  onTasksChange={(tasks) => setProject({ ...project, tasks })}
+  status={project.status}
+  onStatusChange={(status) => setProject({ ...project, status })}
+  members={project.members}
+/>
+```
+
+### Example: Open on click, with your own options
+
+```tsx
+<ProjectCard
+  trigger="click"
+  title="Q4 launch"
+  tasks={tasks}
+  statuses={[
+    { id: "draft", label: "Draft", tone: "gray" },
+    { id: "live", label: "Live", tone: "green" },
+  ]}
+  status="draft"
+  members={[{ name: "Ada Lovelace", avatar: "/people/ada.jpg" }]}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -64,10 +95,12 @@ export function OnboardingCard() {
 
 ### Keyboard
 
-- Enter / Space: On the card: opens or closes it
-- Tab: Through the status, the people, the subtasks and the action
-- Space: On a subtask: ticks or unticks it. On a person: keeps or releases their filter. On the status: unfolds the options
-- Esc: Closes the status options first, then the card
+| Keys | Action |
+| --- | --- |
+| Enter / Space | On the card: opens or closes it |
+| Tab | Through the status, the people, the subtasks and the action |
+| Space | On a subtask: ticks or unticks it. On a person: keeps or releases their filter. On the status: unfolds the options |
+| Esc | Closes the status options first, then the card |
 
 ### Accessibility
 
@@ -91,7 +124,7 @@ export function OnboardingCard() {
 - Touch screens: a tap opens, a tap outside closes, rows and options are taller and the assignee avatars are always visible
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - The card grows downward when it opens – in a list, give it room or lay it over the next items with position absolute in a fixed-height slot
 - A task's assignee must match a member's name exactly – that is what links rows, avatars and the people filter
@@ -101,6 +134,8 @@ export function OnboardingCard() {
 
 - React 19
 
-Related: progress-tracker, agent-plan, compact-breakdown
+### Related
+
+`progress-tracker` · `agent-plan` · `compact-breakdown`
 
 ---

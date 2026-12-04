@@ -3,7 +3,7 @@
 Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 - Page: https://www.affectui.com/components/data-table
-- Section: Components · Data display
+- Section: Screens · Data display
 - Install: `npx shadcn@latest add https://www.affectui.com/r/data-table.json` (needs the Pro access key)
 - Import: `@/components/ui/data-table`
 
@@ -43,6 +43,22 @@ export function Stack() {
 }
 ```
 
+### Example: Read only
+
+```tsx
+<DataTable title="Vendors" columns={columns} rows={rows} editable={false} />
+```
+
+### Example: Fixed tag choices and a locked column
+
+```tsx
+const columns = [
+  { key: "name", label: "Name", type: "title" },
+  { key: "stage", label: "Stage", type: "tag", options: ["Lead", "Trial", "Customer"] },
+  { key: "id", label: "ID", type: "text", editable: false },
+];
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -59,17 +75,19 @@ export function Stack() {
 
 ### Keyboard
 
-- Arrow keys: Move the active cell
-- Shift / Arrow keys: Grow the selected range
-- ⌘ / Ctrl / Arrow keys: Jump to the first or last row or column
-- Tab: Move to the next cell, Shift + Tab to the previous one
-- Enter / F2: Edit the active cell; Enter saves and moves down
-- Any character: Start editing with that character
-- Escape: Cancel an edit or collapse the range
-- Delete / Backspace: Clear the selected cells
-- ⌘ / Ctrl / C / X / V: Copy, cut and paste – works with Excel and Google Sheets
-- ⌘ / Ctrl / Z: Undo, add Shift to redo
-- ⌘ / Ctrl / A: Select every cell
+| Keys | Action |
+| --- | --- |
+| Arrow keys | Move the active cell |
+| Shift / Arrow keys | Grow the selected range |
+| ⌘ / Ctrl / Arrow keys | Jump to the first or last row or column |
+| Tab | Move to the next cell, Shift + Tab to the previous one |
+| Enter / F2 | Edit the active cell; Enter saves and moves down |
+| Any character | Start editing with that character |
+| Escape | Cancel an edit or collapse the range |
+| Delete / Backspace | Clear the selected cells |
+| ⌘ / Ctrl / C / X / V | Copy, cut and paste – works with Excel and Google Sheets |
+| ⌘ / Ctrl / Z | Undo, add Shift to redo |
+| ⌘ / Ctrl / A | Select every cell |
 
 ### Accessibility
 
@@ -81,6 +99,10 @@ export function Stack() {
 
 - Tag picker drops in, sort arrows turn, checkboxes pop – reduced motion turns all of it off
 
+### Performance
+
+- Made for up to a few hundred rows; every edit is one state update and can be undone (last 100 steps)
+
 ### Responsive
 
 - The table scrolls sideways inside the card on narrow screens instead of squeezing the columns
@@ -90,6 +112,8 @@ export function Stack() {
 
 - React 19
 
-Related: kpi-chart, change-summary
+### Related
+
+`kpi-chart` · `change-summary`
 
 ---

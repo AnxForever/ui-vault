@@ -3,7 +3,7 @@
 Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
 
 - Page: https://www.affectui.com/components/filter-menu
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/filter-menu.json`
 - Import: `@/components/ui/filter-menu`
 
@@ -48,10 +48,12 @@ export function DealFilters() {
 
 ### Keyboard
 
-- ↑ / ↓: Moves through group headers and the options of open groups
-- Enter / Space: Picks or unpicks an option, or opens and closes a group
-- → / ←: Opens a group, or closes it and jumps back to its header
-- Home / End: Jumps to the first or last row
+| Keys | Action |
+| --- | --- |
+| ↑ / ↓ | Moves through group headers and the options of open groups |
+| Enter / Space | Picks or unpicks an option, or opens and closes a group |
+| → / ← | Opens a group, or closes it and jumps back to its header |
+| Home / End | Jumps to the first or last row |
 
 ### Accessibility
 

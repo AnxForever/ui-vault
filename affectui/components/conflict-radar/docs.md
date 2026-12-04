@@ -1,9 +1,9 @@
 # Conflict Radar (Pro)
 
-Agents working on their own branches at once, and where they get in each other's way – a row per file and a column per agent, a line between the agents that changed the same lines, each agent's way in one sentence to pick from, and Merge once all are settled
+Agents on their own branches at once, and where they collide – a row per file, a column per agent, each one's way in a sentence to pick from, and Merge once all are settled
 
 - Page: https://www.affectui.com/components/conflict-radar
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/conflict-radar.json` (needs the Pro access key)
 - Import: `@/components/ui/conflict-radar`
 
@@ -51,8 +51,10 @@ export function Branches({ agents, files }: { agents: RadarAgent[]; files: Radar
 
 ### Keyboard
 
-- Tab: Moves through Merge, the conflicting files and the ways to settle the one in focus
-- Enter / Space: On a conflicting file: shows its ways below; on a way: keeps it
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through Merge, the conflicting files and the ways to settle the one in focus |
+| Enter / Space | On a conflicting file: shows its ways below; on a way: keeps it |
 
 ### Accessibility
 
@@ -77,6 +79,8 @@ export function Branches({ agents, files }: { agents: RadarAgent[]; files: Radar
 
 - React 19
 
-Related: parallel-attempts, agent-lanes, agent-ledger
+### Related
+
+`parallel-attempts` · `agent-lanes` · `agent-ledger`
 
 ---

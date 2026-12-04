@@ -2,8 +2,8 @@
 
 Glassy blue folder on its side, documents sliding out to the right as the pocket swings open on hover
 
-- Page: https://www.affectui.com/illustrations/side-folder
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/side-folder
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/side-folder.json`
 - Import: `@/components/ui/side-folder`
 

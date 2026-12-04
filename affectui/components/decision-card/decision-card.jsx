@@ -406,20 +406,18 @@ function p({
             e.facts.length > 0 &&
             (0, i.jsx)(`dl`, {
               className: `ui-dc__facts`,
-              children: e.facts
-                .slice(0, 3)
-                .map((e, t) =>
-                  (0, i.jsxs)(
-                    `div`,
-                    {
-                      children: [
-                        (0, i.jsx)(`dt`, { title: e.label, children: e.label }),
-                        (0, i.jsx)(`dd`, { dir: `auto`, children: e.value }),
-                      ],
-                    },
-                    t,
-                  ),
+              children: e.facts.slice(0, 3).map((e, t) =>
+                (0, i.jsxs)(
+                  `div`,
+                  {
+                    children: [
+                      (0, i.jsx)(`dt`, { title: e.label, children: e.label }),
+                      (0, i.jsx)(`dd`, { dir: `auto`, children: e.value }),
+                    ],
+                  },
+                  t,
                 ),
+              ),
             }),
           (0, i.jsx)(`div`, {
             className: y ? `ui-dc__tiles` : `ui-dc__rows`,

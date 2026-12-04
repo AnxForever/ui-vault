@@ -3,7 +3,7 @@
 Grid of short tips with one action each – taken tips turn into a done state
 
 - Page: https://www.affectui.com/components/tips-panel
-- Section: Components · Cards
+- Section: Screens · Cards
 - Install: `npx shadcn@latest add https://www.affectui.com/r/tips-panel.json`
 - Import: `@/components/ui/tips-panel`
 
@@ -44,8 +44,10 @@ export function Tips() {
 
 ### Keyboard
 
-- Tab: Move between the tip actions and Close
-- Enter / Space: Take the focused action
+| Keys | Action |
+| --- | --- |
+| Tab | Move between the tip actions and Close |
+| Enter / Space | Take the focused action |
 
 ### Accessibility
 
@@ -67,6 +69,8 @@ export function Tips() {
 
 - React 19
 
-Related: setup-guide, decision-inbox
+### Related
+
+`setup-guide` · `decision-inbox`
 
 ---

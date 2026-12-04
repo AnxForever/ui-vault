@@ -726,23 +726,21 @@ function he({
                           P.fields.length > 0 &&
                           (0, r.jsx)(`ul`, {
                             className: `ui-dlp__chips`,
-                            children: P.fields
-                              .slice(0, 6)
-                              .map((e, t) =>
-                                (0, r.jsxs)(
-                                  `li`,
-                                  {
-                                    title: `${e.label}: ${e.value}`,
-                                    "data-tone": te[t % te.length],
-                                    children: [
-                                      (0, r.jsx)(`span`, { children: e.label }),
-                                      ` `,
-                                      String(e.value),
-                                    ],
-                                  },
-                                  `${e.label}-${t}`,
-                                ),
+                            children: P.fields.slice(0, 6).map((e, t) =>
+                              (0, r.jsxs)(
+                                `li`,
+                                {
+                                  title: `${e.label}: ${e.value}`,
+                                  "data-tone": te[t % te.length],
+                                  children: [
+                                    (0, r.jsx)(`span`, { children: e.label }),
+                                    ` `,
+                                    String(e.value),
+                                  ],
+                                },
+                                `${e.label}-${t}`,
                               ),
+                            ),
                           }),
                       ],
                     }),

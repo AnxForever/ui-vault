@@ -3,7 +3,7 @@
 Onboarding panel with a progress bar and collapsible task groups that strike through when done
 
 - Page: https://www.affectui.com/components/setup-guide
-- Section: Components · Feedback
+- Section: Screens · Feedback
 - Install: `npx shadcn@latest add https://www.affectui.com/r/setup-guide.json` (needs the Pro access key)
 - Import: `@/components/ui/setup-guide`
 
@@ -52,8 +52,10 @@ export function Onboarding() {
 
 ### Keyboard
 
-- Tab: Move between groups, tasks and header buttons
-- Enter / Space: Open or close a group, tick or untick a task
+| Keys | Action |
+| --- | --- |
+| Tab | Move between groups, tasks and header buttons |
+| Enter / Space | Open or close a group, tick or untick a task |
 
 ### Accessibility
 
@@ -74,6 +76,8 @@ export function Onboarding() {
 
 - React 19
 
-Related: progress-tracker, profile-menu
+### Related
+
+`progress-tracker` · `profile-menu`
 
 ---

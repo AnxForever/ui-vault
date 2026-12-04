@@ -3,7 +3,7 @@
 AI edits to prose shown inline – struck and added words you accept or reject one by one, with keys, a popover and undo
 
 - Page: https://www.affectui.com/components/inline-diff
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/inline-diff.json` (needs the Pro access key)
 - Import: `@/components/ui/inline-diff`
 
@@ -37,6 +37,37 @@ export function ReviewRewrite({ draft, rewrite }: { draft: string; rewrite: stri
 }
 ```
 
+### Example: Pre-computed changes from your model
+
+```tsx
+import { InlineDiff, type DiffSegment } from "@/components/ui/inline-diff";
+
+// e.g. the model returns edits instead of a full rewrite
+const changes: DiffSegment[] = [
+  { type: "equal", text: "Our plan is " },
+  { type: "change", remove: "very ", insert: "" },
+  { type: "equal", text: "flexible and " },
+  { type: "change", remove: "cheap", insert: "affordable" },
+  { type: "equal", text: "." },
+];
+
+<InlineDiff changes={changes} onDone={(text) => apply(text)} />
+```
+
+### Example: Your own buttons and the diff helper
+
+```tsx
+import { useRef } from "react";
+import { InlineDiff, diffWords, type InlineDiffHandle } from "@/components/ui/inline-diff";
+
+const diff = useRef<InlineDiffHandle>(null);
+const edits = diffWords(original, suggested).filter((s) => s.type === "change").length;
+
+<InlineDiff ref={diff} original={original} suggested={suggested} />
+<button onClick={() => diff.current?.acceptAll()}>Apply all {edits} edits</button>
+<button onClick={() => diff.current?.undo()}>Undo</button>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -47,16 +78,18 @@ export function ReviewRewrite({ draft, rewrite }: { draft: string; rewrite: stri
 | onChange | `(text: string) => void` |  | Called on every decision and undo with the text so far – pending changes keep the original words |
 | onDone | `(text: string) => void` |  | Called when the last pending change is decided, with the final text |
 | label | `string` |  | Small line on the gray tray above the card, e.g. "Suggested by AI · Make it shorter" |
-| ref | `Ref<InlineDiffHandle>` |  | highlight(index | null), accept(index), reject(index), acceptAll(), rejectAll(), undo(), reset() |
+| ref | `Ref<InlineDiffHandle>` |  | highlight(index \| null), accept(index), reject(index), acceptAll(), rejectAll(), undo(), reset() |
 | className | `string` |  | Extra class on the root |
 
 ### Keyboard
 
-- Tab / Shift+Tab: Move between pending changes
-- ‹ / ›: Toolbar arrows: highlight the previous / next pending change (wrapping around) and open its popover
-- Y / Enter: Accept the focused change and move to the next one
-- N / Backspace: Reject the focused change and move to the next one
-- Esc: Leave the change or clear the arrow highlight
+| Keys | Action |
+| --- | --- |
+| Tab / Shift+Tab | Move between pending changes |
+| ‹ / › | Toolbar arrows: highlight the previous / next pending change (wrapping around) and open its popover |
+| Y / Enter | Accept the focused change and move to the next one |
+| N / Backspace | Reject the focused change and move to the next one |
+| Esc | Leave the change or clear the arrow highlight |
 
 ### Accessibility
 
@@ -84,7 +117,7 @@ export function ReviewRewrite({ draft, rewrite }: { draft: string; rewrite: stri
 - Below 400px the prev/next arrows step aside; on touch screens the popover buttons grow and drop the key hints
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass the user's text as original and the model's rewrite as suggested – diffWords groups adjacent removals and insertions into one change
 - Ask the model for a rewrite that keeps unchanged sentences verbatim; the fewer stray edits, the easier the review
@@ -95,6 +128,8 @@ export function ReviewRewrite({ draft, rewrite }: { draft: string; rewrite: stri
 
 - React 19
 
-Related: writing-assistant, change-summary, approval-card
+### Related
+
+`writing-assistant` · `change-summary` · `approval-card`
 
 ---

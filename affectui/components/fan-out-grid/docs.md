@@ -1,9 +1,9 @@
 # Fan-out Grid (Pro)
 
-One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
+One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left
 
 - Page: https://www.affectui.com/components/fan-out-grid
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/fan-out-grid.json` (needs the Pro access key)
 - Import: `@/components/ui/fan-out-grid`
 
@@ -39,6 +39,18 @@ export function Enrichment({ elapsed }: { elapsed: number }) {
 }
 ```
 
+### Example: Open a task's run
+
+```tsx
+<FanoutGrid tasks={tasks} onSelect={(task) => task && openRun(task.id)} />
+```
+
+### Example: Credits instead of dollars
+
+```tsx
+<FanoutGrid tasks={tasks} formatCost={(n) => `${Math.round(n * 1000)} credits`} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -59,10 +71,12 @@ export function Enrichment({ elapsed }: { elapsed: number }) {
 
 ### Keyboard
 
-- Tab: Moves into the grid (one stop) and on to the counts on the tray and Retry
-- ArrowLeft / ArrowRight / ArrowUp / ArrowDown: Walks the cells and shows each one's details; Home and End jump to the first and the last
-- Enter / Space: Keeps the details open, or lets them go
-- Esc: Lets go of the details
+| Keys | Action |
+| --- | --- |
+| Tab | Moves into the grid (one stop) and on to the counts on the tray and Retry |
+| ArrowLeft / ArrowRight / ArrowUp / ArrowDown | Walks the cells and shows each one's details; Home and End jump to the first and the last |
+| Enter / Space | Keeps the details open, or lets them go |
+| Esc | Lets go of the details |
 
 ### Accessibility
 
@@ -83,7 +97,7 @@ export function Enrichment({ elapsed }: { elapsed: number }) {
 - Under 520px the cells get smaller and the numbers move to a line of their own
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass every task every time something changes – ids keep cells in place, and a cell animates when its status changes
 - start and end are ms from the job's start, not timestamps
@@ -96,6 +110,8 @@ export function Enrichment({ elapsed }: { elapsed: number }) {
 
 - React 19
 
-Related: agent-tree, trace-waterfall, agent-lanes, agent-queue
+### Related
+
+`agent-tree` · `trace-waterfall` · `agent-lanes` · `agent-queue`
 
 ---

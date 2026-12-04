@@ -3,7 +3,7 @@
 Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 
 - Page: https://www.affectui.com/components/agent-lanes
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-lanes.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-lanes`
 
@@ -42,12 +42,26 @@ export function AgentRoom({ tasks }: { tasks: LaneTask[] }) {
 }
 ```
 
+### Example: A hand-off between agents
+
+```tsx
+// The Researcher's task points at the Writer's – a curve joins the end of one to the start of the other
+{ id: "r1", agentId: "research", title: "Competitor pricing", status: "done", start, end, handoffTo: "w1" },
+{ id: "w1", agentId: "writer", title: "Draft pricing page", status: "running", start: end },
+```
+
+### Example: A longer window
+
+```tsx
+<AgentLanes agents={agents} tasks={tasks} span={2 * 60 * 60_000} /> // the last two hours, ticks every 15 minutes
+```
+
 ### Props
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | agents | `LaneAgent[]` |  | One lane each: { id, name, model?, avatar? }. A logo as avatar sits on a white tile; without one the initials show. Free agents get an Idle tag, waiting ones Needs you |
-| tasks | `LaneTask[]` |  | { id, agentId, title, status: "done" | "running" | "waiting" | "failed", start, end?, handoffTo?, ask?, summary?, tools? }. No end: the block reaches "now" |
+| tasks | `LaneTask[]` |  | { id, agentId, title, status: "done" \| "running" \| "waiting" \| "failed", start, end?, handoffTo?, ask?, summary?, tools? }. No end: the block reaches "now" |
 | span | `number` | `30 minutes` | How much time the lanes show, in ms |
 | now | `number` |  | A clock you control, e.g. a faster one for a demo. Without it the lanes follow real time, every second |
 | onApprove / onReject | `(task: LaneTask) => void` |  | Approve or Reject on a waiting task. Without handlers the lanes change the status themselves |
@@ -57,9 +71,11 @@ export function AgentRoom({ tasks }: { tasks: LaneTask[] }) {
 
 ### Keyboard
 
-- Tab: Moves from block to block, lane by lane
-- Enter: Opens a block's tooltip (what got done), or the decision on a waiting one
-- Esc: Closes the decision and returns to its block
+| Keys | Action |
+| --- | --- |
+| Tab | Moves from block to block, lane by lane |
+| Enter | Opens a block's tooltip (what got done), or the decision on a waiting one |
+| Esc | Closes the decision and returns to its block |
 
 ### Accessibility
 
@@ -79,7 +95,7 @@ export function AgentRoom({ tasks }: { tasks: LaneTask[] }) {
 - Below 520px the names column shrinks to the avatars
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - The component draws what it gets – update tasks from your agent events (status, end) and the lanes follow
 - Give a waiting task an ask (one sentence on what needs deciding); it shows above Approve / Reject
@@ -91,6 +107,8 @@ export function AgentRoom({ tasks }: { tasks: LaneTask[] }) {
 
 - React 19
 
-Related: agent-inbox, agent-plan, agent-steering, approval-card
+### Related
+
+`agent-inbox` · `agent-plan` · `agent-steering` · `approval-card`
 
 ---

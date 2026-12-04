@@ -2,8 +2,8 @@
 
 Skeleton blocks that share one soft light sweep, plus shimmering text for “Thinking…” states
 
-- Page: https://www.affectui.com/motion/shimmer-loader
-- Section: Motion · Loaders
+- Page: https://www.affectui.com/components/shimmer-loader
+- Section: Screens · Loaders
 - Install: `npx shadcn@latest add https://www.affectui.com/r/shimmer-loader.json`
 - Import: `@/components/ui/shimmer-loader`
 

@@ -1,9 +1,9 @@
 # Context Map (Pro)
 
-What fills an agent's context window, as a living treemap – system prompt, tools, memory, every file, the chat and tool results as tiles that glide as it grows, the free space dashed, and compaction squeezing old turns into a summary
+What fills an agent's context window, as a living treemap – system prompt, tools, memory, files and chat as tiles that glide as it grows, and compaction squeezing old turns
 
 - Page: https://www.affectui.com/components/context-map
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/context-map.json` (needs the Pro access key)
 - Import: `@/components/ui/context-map`
 
@@ -37,6 +37,33 @@ export function Context() {
 }
 ```
 
+### Example: Before and after a compaction
+
+```tsx
+<ContextMap
+  blocks={blocks}
+  limit={200000}
+  compaction={{
+    before: blocksBeforeCompacting,
+    summarized: ["chat", "test-run-1", "test-run-2"],
+    dropped: ["search-results"],
+    summary: "summary",
+  }}
+/>
+```
+
+### Example: While compacting
+
+```tsx
+<ContextMap blocks={blocks} limit={200000} status="Compacting" />
+```
+
+### Example: Open a part
+
+```tsx
+<ContextMap blocks={blocks} limit={200000} onSelect={(block) => block && open(block.id)} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -46,7 +73,7 @@ export function Context() {
 | limit | `number` |  | The context window's size in tokens – what's left shows as dashed free space |
 | model / modelIcon | `string / ReactNode` |  | The model and its maker's logo, next to the title – the window's size follows as a small tag |
 | agents / agent / onAgentChange | `ContextAgent[] / string / (id) => void` |  | Agents to switch between – the tray shows the current one as a menu, its limit replaces limit |
-| compaction | `ContextCompaction \| null` |  | { before, summarized?, dropped?, summary? } – the blocks just before the last compaction and which of them were summarized or dropped (the rest were kept); adds Before | After to the bar and a line under the map. null shows that line as "not compacted yet", so the height stays put |
+| compaction | `ContextCompaction \| null` |  | { before, summarized?, dropped?, summary? } – the blocks just before the last compaction and which of them were summarized or dropped (the rest were kept); adds Before \| After to the bar and a line under the map. null shows that line as "not compacted yet", so the height stays put |
 | view / onViewChange | `"before" \| "after" / (view) => void` |  | Controlled: which side of the compaction shows – leave it out and the switch keeps its own |
 | status | `string` |  | A short status on the tray – e.g. "Compacting" |
 | onSelect | `(block \| null) => void` |  | A tile was clicked – null for the free space |
@@ -74,17 +101,19 @@ export function Context() {
 - Under 480px the area is shorter and the numbers move to a line of their own
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass every part every time something changes – ids keep tiles in place and let them glide
 - Order matters: the layout keeps it, so put stable parts (system, tools) first and growing ones later
 - To show compaction, shrink the squeezed parts to 0 over a moment while a summary block grows
-- Colors are variables on .ui-cm, e.g. --ui-cm-file-bg / --ui-cm-file-edge
+- Colors are variables on .ui-cmp, e.g. --ui-cmp-file-bg / --ui-cmp-file-edge
 
 ### Requirements
 
 - React 19
 
-Related: context-window, memory-panel, usage-meter, trace-waterfall
+### Related
+
+`context-window` · `memory-panel` · `usage-meter` · `trace-waterfall`
 
 ---

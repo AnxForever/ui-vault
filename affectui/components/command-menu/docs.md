@@ -3,7 +3,7 @@
 Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 
 - Page: https://www.affectui.com/components/command-menu
-- Section: Components · Navigation
+- Section: Screens · Navigation
 - Install: `npx shadcn@latest add https://www.affectui.com/r/command-menu.json` (needs the Pro access key)
 - Import: `@/components/ui/command-menu`
 
@@ -37,7 +37,7 @@ export function Commands({ onClose }: { onClose: () => void }) {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| groups | `CommandGroup[]` | `Suggestions, Share, General, Go to` | Each { id, label, commands: { id, label, hint?, logo? | icon?, keys?, keywords? }[] }; the group with id "suggestions" gets ⌘1–⌘5 |
+| groups | `CommandGroup[]` | `Suggestions, Share, General, Go to` | Each { id, label, commands: { id, label, hint?, logo? \| icon?, keys?, keywords? }[] }; the group with id "suggestions" gets ⌘1–⌘5 |
 | placeholder | `string` | `"Type a command or search…"` | Text in the empty field |
 | onRun | `(id: string, query?: string) => void` |  | Called when a command runs; the assistant fallback sends "ask" and the typed text |
 | onClose | `() => void` |  | Runs on Esc in an empty field – close your dialog here |
@@ -46,12 +46,14 @@ export function Commands({ onClose }: { onClose: () => void }) {
 
 ### Keyboard
 
-- ↑ / ↓: Move row by row through all sections
-- ↵: Run the highlighted command
-- Tab: Jump to the next section (Shift Tab goes back)
-- ⌘ / 1–5: Run a suggestion straight away (Ctrl on Windows)
-- Esc: Clear the field, then close
-- ⌘ / K: Focus the field from anywhere
+| Keys | Action |
+| --- | --- |
+| ↑ / ↓ | Move row by row through all sections |
+| ↵ | Run the highlighted command |
+| Tab | Jump to the next section (Shift Tab goes back) |
+| ⌘ / 1–5 | Run a suggestion straight away (Ctrl on Windows) |
+| Esc | Clear the field, then close |
+| ⌘ / K | Focus the field from anywhere |
 
 ### Accessibility
 

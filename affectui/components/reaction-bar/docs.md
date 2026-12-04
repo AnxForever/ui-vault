@@ -3,7 +3,7 @@
 Like, comment, repost and share in one pill – icons pop and fill, counts roll in digit by digit
 
 - Page: https://www.affectui.com/components/reaction-bar
-- Section: Components · Buttons
+- Section: Screens · Buttons
 - Install: `npx shadcn@latest add https://www.affectui.com/r/reaction-bar.json`
 - Import: `@/components/ui/reaction-bar`
 
@@ -42,8 +42,10 @@ export function PostActions({ post }) {
 
 ### Keyboard
 
-- Tab: Move between the actions
-- Enter / Space: Toggle the focused action
+| Keys | Action |
+| --- | --- |
+| Tab | Move between the actions |
+| Enter / Space | Toggle the focused action |
 
 ### Accessibility
 
@@ -63,6 +65,8 @@ export function PostActions({ post }) {
 
 - React 19
 
-Related: button, comments-panel
+### Related
+
+`button` · `comments-panel`
 
 ---

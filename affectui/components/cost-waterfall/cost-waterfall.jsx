@@ -323,12 +323,10 @@ function ce({
     e &&
       ((K.current = null),
       A.current.get(e)?.focus({ preventScroll: !0 }),
-      A.current
-        .get(e)
-        ?.scrollIntoView({
-          block: `nearest`,
-          behavior: v() ? `auto` : `smooth`,
-        }));
+      A.current.get(e)?.scrollIntoView({
+        block: `nearest`,
+        behavior: v() ? `auto` : `smooth`,
+      }));
   });
   let q = (e) => R.find((t) => t.step.id === e),
     J = ze;

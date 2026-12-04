@@ -3,7 +3,7 @@
 Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss
 
 - Page: https://www.affectui.com/components/toaster
-- Section: Components · Feedback
+- Section: Screens · Feedback
 - Install: `npx shadcn@latest add https://www.affectui.com/r/toaster.json` (needs the Pro access key)
 - Import: `@/components/ui/toaster`
 
@@ -56,6 +56,25 @@ function upload(file: File) {
 }
 ```
 
+### Example: Update a toast by id
+
+```tsx
+const id = toast.loading("Exporting 1,240 rows…");
+await exportCsv();
+toast.success("Export ready", { id, description: "orders-2026-10.csv" });
+```
+
+### Example: A separate stack inside a panel
+
+```tsx
+<div style={{ position: "relative" }}>
+  <Editor />
+  <Toaster id="editor" inline position="bottom-center" />
+</div>
+
+toast("Saved", { toaster: "editor" });
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -80,9 +99,11 @@ function upload(file: File) {
 
 ### Keyboard
 
-- F8: Moves focus to the newest toast and fans the stack out
-- Tab: Goes from toast to toast, through their action and close buttons
-- Esc: Closes the focused toast (or the newest) and moves focus to the next one; focus returns where it was after the last
+| Keys | Action |
+| --- | --- |
+| F8 | Moves focus to the newest toast and fans the stack out |
+| Tab | Goes from toast to toast, through their action and close buttons |
+| Esc | Closes the focused toast (or the newest) and moves focus to the next one; focus returns where it was after the last |
 
 ### Accessibility
 
@@ -106,7 +127,7 @@ function upload(file: File) {
 - Touch: tap the stack to fan it out, swipe sideways or down to dismiss; close and action buttons get bigger hit areas
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Render <Toaster /> once; call toast() from event handlers or effects, not during render
 - Use toast.promise for async work instead of separate loading and success toasts
@@ -116,6 +137,8 @@ function upload(file: File) {
 
 - React 19
 
-Related: notification-stack, progress-tracker, dropzone
+### Related
+
+`notification-stack` · `progress-tracker` · `dropzone`
 
 ---

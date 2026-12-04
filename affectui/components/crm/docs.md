@@ -33,9 +33,11 @@ export default function Page() {
 | onNavigate | `(label: string) => void` |  | Called with the label of a sidebar item |
 | workspace | `string` | `"Acme"` | Workspace name in the sidebar |
 | user | `{ name: string; avatar?: string }` | `{ name: "Alex Morgan" }` | Account at the bottom of the sidebar |
+| loading | `boolean` |  | While your data loads: the open view's table shows gray rows in the shape of the real ones, under the real column heads, so nothing jumps when the data lands |
+| empty | `boolean` |  | No companies yet: path and view tabs stay, the open view’s table gives way to an empty state with its own title and line (“No companies yet”, “No deals yet” …) and an Add company or Add contact button |
+| onAdd | `(view: string) => void` |  | Called by the empty state’s button with the open view |
 | className | `string` |  | Extra class on the root |
-| companies | `{ id; name; category; domain; owner; value: number; stage; contact }[]` |  | Companies in the table and on the board – the id picks the logo, otherwise the first letter shows |
-| docs | `{ name: string; type: "DOC" \| "PDF" \| "XLS"; edited: string; owner: string }[]` |  | Files under Sales docs |
+| companies | `{ id; name; category; domain; owner; value: number; stage; contact }[]` |  | Companies behind all four tables (Company CRM, Deals, Contacts, Renewals) – the id picks the logo, otherwise the first letter shows |
 
 ### Accessibility
 
@@ -52,6 +54,6 @@ export default function Page() {
 - React 19
 - @hugeicons/react
 - @hugeicons/core-free-icons
-- App Shell and Data Table (installed with it)
+- App Shell, Data Table and Button (installed with it)
 
 ---

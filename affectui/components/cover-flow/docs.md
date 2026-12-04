@@ -2,8 +2,8 @@
 
 Browse covers in 3D – drag, flick or scrub the row, it springs to the nearest cover; images drift in their frames over a soft reflection
 
-- Page: https://www.affectui.com/illustrations/cover-flow
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/cover-flow
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/cover-flow.json`
 - Import: `@/components/ui/cover-flow`
 
@@ -37,6 +37,30 @@ export function Albums() {
 }
 ```
 
+### Example: Portrait cards, own caption
+
+```tsx
+<CoverFlow
+  items={places}
+  itemWidth={240}
+  itemHeight={320}
+  renderCaption={(item) => (
+    <>
+      <strong>{item.title}</strong>
+      <span>{item.subtitle}</span>
+    </>
+  )}
+/>
+```
+
+### Example: Controlled, with a soft click
+
+```tsx
+const [index, setIndex] = useState(0);
+
+<CoverFlow items={items} index={index} onIndexChange={setIndex} sound />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -60,9 +84,11 @@ export function Albums() {
 
 ### Keyboard
 
-- ← / →: Previous or next cover while the row has focus
-- Home / End: First or last cover
-- ↵: Selects the front cover (calls onSelect)
+| Keys | Action |
+| --- | --- |
+| ← / → | Previous or next cover while the row has focus |
+| Home / End | First or last cover |
+| ↵ | Selects the front cover (calls onSelect) |
 
 ### Accessibility
 
@@ -79,6 +105,11 @@ export function Albums() {
 - The ends rubber-band; the caption rises in from the direction of travel
 - With prefers-reduced-motion covers jump into place and the drift is off
 
+### Performance
+
+- Positions are written straight to transforms each frame; React re-renders only when the front cover changes
+- Covers more than seven places from the front are hidden
+
 ### Responsive
 
 - Scales with its container down to half size; touch-action pan-y keeps vertical swipes scrolling the page
@@ -88,6 +119,8 @@ export function Albums() {
 
 - React 19
 
-Related: tilt-card, logo-marquee, segmented-control
+### Related
+
+`tilt-card` · `logo-marquee` · `segmented-control`
 
 ---

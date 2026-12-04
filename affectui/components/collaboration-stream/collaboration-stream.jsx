@@ -325,27 +325,25 @@ function ie({
     de = (e) =>
       !ue || !_
         ? e
-        : e
-            .split(ue)
-            .map((e, t) =>
-              t % 2
-                ? (0, r.jsxs)(
-                    `span`,
-                    {
-                      className: `ui-crs__co`,
-                      children: [
-                        (0, r.jsx)(`span`, {
-                          className: `ui-crs__co-logo`,
-                          "aria-hidden": `true`,
-                          children: _[e],
-                        }),
-                        e,
-                      ],
-                    },
-                    t,
-                  )
-                : e,
-            ),
+        : e.split(ue).map((e, t) =>
+            t % 2
+              ? (0, r.jsxs)(
+                  `span`,
+                  {
+                    className: `ui-crs__co`,
+                    children: [
+                      (0, r.jsx)(`span`, {
+                        className: `ui-crs__co-logo`,
+                        "aria-hidden": `true`,
+                        children: _[e],
+                      }),
+                      e,
+                    ],
+                  },
+                  t,
+                )
+              : e,
+          ),
     [fe, pe] = (0, n.useState)(null),
     C = m === void 0 ? fe : m,
     w = (e) => {

@@ -1,9 +1,9 @@
 # Glow Cloud (Free)
 
-A glowing cloud with eyes in blue or red-orange – it floats, turns to look around, blinks, follows the pointer and bounces with a wink when clicked
+A glowing cloud with eyes in red-orange or blue – it floats, turns to look around, blinks, follows the pointer and bounces with a wink when clicked
 
-- Page: https://www.affectui.com/illustrations/glow-cloud
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/glow-cloud
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/glow-cloud.json`
 - Import: `@/components/ui/glow-cloud`
 
@@ -25,7 +25,7 @@ import { GlowCloud } from "@/components/ui/glow-cloud";
 export function AssistantCard() {
   return (
     <article style={{ maxWidth: 320 }}>
-      <GlowCloud color="orange" />
+      <GlowCloud color="blue" />
       <h3>Meet your assistant</h3>
     </article>
   );
@@ -36,7 +36,7 @@ export function AssistantCard() {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| color | `"blue" \| "orange"` | `"blue"` | Blue-to-cyan or red-to-orange sky; the cloud's colors follow |
+| color | `"blue" \| "orange"` | `"orange"` | Blue-to-cyan or red-to-orange sky; the cloud's colors follow |
 | background | `boolean` | `true` | Fill the whole box with the sky gradient; false leaves the cloud on a transparent background with a soft colored edge |
 | followPointer | `boolean` | `true` | The eyes follow the pointer while it's over the illustration |
 | label | `string` |  | Accessible description of the illustration |
@@ -65,6 +65,8 @@ export function AssistantCard() {
 
 - React 19
 
-Related: frost-cloud, model-wheel
+### Related
+
+`frost-cloud` · `model-wheel`
 
 ---

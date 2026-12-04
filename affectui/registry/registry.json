@@ -688,6 +688,31 @@
       }
     },
     {
+      "name": "agent-recap",
+      "type": "registry:ui",
+      "title": "Agent Recap",
+      "description": "What the agents did while you were away – the night as a small chart with a peak per event, then a board of what needs you, what failed and what's done, acted on right on the card",
+      "files": [
+        {
+          "path": "agent-recap.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-recap.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "agent-recap.demo.jsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-10-30T12:00:00+01:00"
+      }
+    },
+    {
       "name": "agent-router",
       "type": "registry:ui",
       "title": "Agent Router",
@@ -898,6 +923,31 @@
       ],
       "meta": {
         "pro": false
+      }
+    },
+    {
+      "name": "agent-thread",
+      "type": "registry:ui",
+      "title": "Agent / Thread",
+      "description": "One conversation with your orchestrator – plain text with small task and decision cards, parallel tools folded into one line, and it keeps working through a dropped connection",
+      "files": [
+        {
+          "path": "agent-thread.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-thread.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "agent-thread.demo.jsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-07T14:54:00+01:00"
       }
     },
     {
@@ -1396,6 +1446,18 @@
       }
     },
     {
+      "name": "avatar-clean",
+      "type": "registry:ui",
+      "title": "Avatar (Clean)",
+      "description": "A person's picture or initials on a soft color of their own – rounded squares for workspaces, an agent's pixel mark, a status dot and an overlapping group ending in +N",
+      "files": [
+        {
+          "path": "registry/avatar-clean/avatar-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "away-summary",
       "type": "registry:ui",
       "title": "Away Summary",
@@ -1415,6 +1477,30 @@
         "category": "Agents",
         "added": "2026-11-07T20:00:00+01:00"
       }
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small status label that carries the color – six soft tones, a leading dot or icon, a live dot that pulses while something runs and a round count up to 99+",
+      "files": [
+        {
+          "path": "registry/badge/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge-clean",
+      "type": "registry:ui",
+      "title": "Badge (Clean)",
+      "description": "A small status label that carries the color – six soft tones, a leading dot or icon, a live dot that pulses while something runs and a round count up to 99+",
+      "files": [
+        {
+          "path": "registry/badge-clean/badge-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "billing-schedule",
@@ -1466,6 +1552,30 @@
         "category": "App screens",
         "added": "2026-11-23T16:00:00+01:00"
       }
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Where a page sits and the way back up – links with quiet separators, the current page last, a long middle folded into a … menu, long names shortened with the full one on hover",
+      "files": [
+        {
+          "path": "registry/breadcrumb/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-clean",
+      "type": "registry:ui",
+      "title": "Breadcrumb (Clean)",
+      "description": "Where a page sits and the way back up – links with quiet separators, the current page last, a long middle folded into a … menu, long names shortened with the full one on hover",
+      "files": [
+        {
+          "path": "registry/breadcrumb-clean/breadcrumb-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "breakdown-chart",
@@ -1538,6 +1648,18 @@
         "category": "Cards",
         "added": "2026-12-02T13:00:00+01:00"
       }
+    },
+    {
+      "name": "card-clean",
+      "type": "registry:ui",
+      "title": "Card (Clean)",
+      "description": "The card every screen is built from – header with title, quiet line and an action, content and a footer, the whole card a click target and a gray fill when selected",
+      "files": [
+        {
+          "path": "registry/card-clean/card-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "case-model",
@@ -1639,6 +1761,18 @@
       }
     },
     {
+      "name": "checkbox-clean",
+      "type": "registry:ui",
+      "title": "Checkbox (Clean)",
+      "description": "A real checkbox with a label and a second line, a some-of-them state for Select all, an error and a card row – the check draws itself",
+      "files": [
+        {
+          "path": "registry/checkbox-clean/checkbox-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cited-answer",
       "type": "registry:ui",
       "title": "Cited Answer",
@@ -1690,6 +1824,18 @@
       }
     },
     {
+      "name": "code-block-clean",
+      "type": "registry:ui",
+      "title": "Code Block (Clean)",
+      "description": "Code to read and copy – a header with the file name or language and a copy button, line numbers, highlighted lines, long lines that scroll inside and a small built-in colorizer",
+      "files": [
+        {
+          "path": "registry/code-block-clean/code-block-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "collaboration-stream",
       "type": "registry:ui",
       "title": "Collaboration Stream",
@@ -1709,6 +1855,30 @@
         "category": "Agents",
         "added": "2026-11-05T20:00:00+01:00"
       }
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "A swatch button that opens a color card – saturation, brightness, hue and optional opacity, a hex field that also reads rgb(), and named presets",
+      "files": [
+        {
+          "path": "registry/color-picker/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-clean",
+      "type": "registry:ui",
+      "title": "Color Picker (Clean)",
+      "description": "A swatch button that opens a color card – saturation, brightness, hue and optional opacity, a hex field that also reads rgb(), and named presets",
+      "files": [
+        {
+          "path": "registry/color-picker-clean/color-picker-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "combobox",
@@ -1873,6 +2043,30 @@
       }
     },
     {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "The menu a right-click opens, right at the pointer – a long press on touch, Shift F10 from the keyboard, with icons, shortcuts, checks, red items and submenus",
+      "files": [
+        {
+          "path": "registry/context-menu/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-clean",
+      "type": "registry:ui",
+      "title": "Context Menu (Clean)",
+      "description": "The menu a right-click opens, right at the pointer – a long press on touch, Shift F10 from the keyboard, with icons, shortcuts, checks, red items and submenus",
+      "files": [
+        {
+          "path": "registry/context-menu-clean/context-menu-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "context-window",
       "type": "registry:ui",
       "title": "Context Window",
@@ -1973,6 +2167,30 @@
       "meta": {
         "pro": true
       }
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Pick one day in the Text Field's look – a month in a small card, today marked, days outside min and max or ruled out stay visible, full keyboard control and the locale's own week",
+      "files": [
+        {
+          "path": "registry/date-picker/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-clean",
+      "type": "registry:ui",
+      "title": "Date Picker (Clean)",
+      "description": "Pick one day in the Text Field's look – a month in a small card, today marked, days outside min and max or ruled out stay visible, full keyboard control and the locale's own week",
+      "files": [
+        {
+          "path": "registry/date-picker-clean/date-picker-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "date-range-picker",
@@ -2182,6 +2400,18 @@
       }
     },
     {
+      "name": "dialog-clean",
+      "type": "registry:ui",
+      "title": "Dialog (Clean)",
+      "description": "A modal window on a dimmed backdrop – content that scrolls under a fixed header and footer, focus kept inside, a sheet on phones, and an AlertDialog to confirm with a red button",
+      "files": [
+        {
+          "path": "registry/dialog-clean/dialog-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "diff-timeline",
       "type": "registry:ui",
       "title": "Diff Timeline",
@@ -2201,6 +2431,30 @@
         "category": "Agents",
         "added": "2026-11-11T18:00:00+01:00"
       }
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Actions and choices behind any trigger – icons, shortcuts, checks, red items and submenus, a gliding highlight, type-ahead and the full menu keyboard",
+      "files": [
+        {
+          "path": "registry/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-clean",
+      "type": "registry:ui",
+      "title": "Dropdown Menu (Clean)",
+      "description": "Actions and choices behind any trigger – icons, shortcuts, checks, red items and submenus, a gliding highlight, type-ahead and the full menu keyboard",
+      "files": [
+        {
+          "path": "registry/dropdown-menu-clean/dropdown-menu-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "dropzone",
@@ -2261,6 +2515,30 @@
       "meta": {
         "pro": false
       }
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "What a list, table or panel shows while it has nothing yet – an icon on a soft tile, a title, one line and a button for the first step, framed or bare",
+      "files": [
+        {
+          "path": "registry/empty-state/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state-clean",
+      "type": "registry:ui",
+      "title": "Empty State (Clean)",
+      "description": "What a list, table or panel shows while it has nothing yet – an icon on a soft tile, a title, one line and a button for the first step, framed or bare",
+      "files": [
+        {
+          "path": "registry/empty-state-clean/empty-state-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "enrichment-orbit",
@@ -2438,6 +2716,18 @@
         "category": "Inputs",
         "added": "2026-11-23T19:00:00+01:00"
       }
+    },
+    {
+      "name": "form-field-clean",
+      "type": "registry:ui",
+      "title": "Form Field (Clean)",
+      "description": "The frame around any control – label with a required mark or Optional, a hint, an error in its place and a count, all wired up with ids and aria",
+      "files": [
+        {
+          "path": "registry/form-field-clean/form-field-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "frost-cloud",
@@ -2621,6 +2911,54 @@
         "category": "Agents",
         "added": "2026-11-22T14:00:00+01:00"
       }
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A preview of what a link or name points to – opens after a short rest of the pointer or on keyboard focus, stays while you move into it, never on touch, flips to stay on screen",
+      "files": [
+        {
+          "path": "registry/hover-card/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card-clean",
+      "type": "registry:ui",
+      "title": "Hover Card (Clean)",
+      "description": "A preview of what a link or name points to – opens after a short rest of the pointer or on keyboard focus, stays while you move into it, never on touch, flips to stay on screen",
+      "files": [
+        {
+          "path": "registry/hover-card-clean/hover-card-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "A square button that is only an icon – ghost, outlined or solid, two sizes, a pressed state for toggles and its label as the tooltip",
+      "files": [
+        {
+          "path": "registry/icon-button/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button-clean",
+      "type": "registry:ui",
+      "title": "Icon Button (Clean)",
+      "description": "A square button that is only an icon – ghost, outlined or solid, two sizes, a pressed state for toggles and its label as the tooltip",
+      "files": [
+        {
+          "path": "registry/icon-button-clean/icon-button-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "inbox",
@@ -2890,6 +3228,18 @@
       }
     },
     {
+      "name": "kbd-clean",
+      "type": "registry:ui",
+      "title": "Kbd (Clean)",
+      "description": "A key chip for shortcuts – one key or a combo in one chip, ⌘ on a Mac and Ctrl elsewhere from a single mod key, spelled out for screen readers",
+      "files": [
+        {
+          "path": "registry/kbd-clean/kbd-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kpi-board",
       "type": "registry:ui",
       "title": "KPI Board",
@@ -3047,6 +3397,18 @@
       "meta": {
         "pro": false
       }
+    },
+    {
+      "name": "logo-marquee-clean",
+      "type": "registry:block",
+      "title": "Logo Marquee (Clean)",
+      "description": "The endless “Trusted by” strip – a seamless loop that eases to a stop on hover, scrubs with inertia and lifts the hovered logo to colour",
+      "files": [
+        {
+          "path": "blocks/logo-marquee-clean/logo-marquee-clean.tsx",
+          "type": "registry:block"
+        }
+      ]
     },
     {
       "name": "memory-graph",
@@ -3337,6 +3699,30 @@
       }
     },
     {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "A field for one number – − and + that repeat while held, arrow keys and Page Up / Down, min, max and step, a unit like tokens or %, formatted for the locale",
+      "files": [
+        {
+          "path": "registry/number-input/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input-clean",
+      "type": "registry:ui",
+      "title": "Number Input (Clean)",
+      "description": "A field for one number – − and + that repeat while held, arrow keys and Page Up / Down, min, max and step, a unit like tokens or %, formatted for the locale",
+      "files": [
+        {
+          "path": "registry/number-input-clean/number-input-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "number-ticker",
       "type": "registry:ui",
       "title": "Number Ticker",
@@ -3430,6 +3816,31 @@
       }
     },
     {
+      "name": "onboarding-website",
+      "type": "registry:ui",
+      "title": "Onboarding / Website",
+      "description": "First step of setting up an AI assistant: the website, docs and help center it should learn from as chips, while the dashboard shows each domain landing in its Knowledge table",
+      "files": [
+        {
+          "path": "onboarding-website.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "onboarding-website.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "onboarding-website.demo.jsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-10T12:00:00+01:00"
+      }
+    },
+    {
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP Input",
@@ -3479,6 +3890,30 @@
         "category": "Card illustrations",
         "added": "2026-11-18T14:00:00+01:00"
       }
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pages of a long list – the range you see, previous and next, page numbers with … between them and rows per page, tabular numbers that keep the row still from 1 page to 10,000",
+      "files": [
+        {
+          "path": "registry/pagination/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination-clean",
+      "type": "registry:ui",
+      "title": "Pagination (Clean)",
+      "description": "Pages of a long list – the range you see, previous and next, page numbers with … between them and rows per page, tabular numbers that keep the row still from 1 page to 10,000",
+      "files": [
+        {
+          "path": "registry/pagination-clean/pagination-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "parallel-attempts",
@@ -3545,6 +3980,30 @@
       "meta": {
         "pro": true
       }
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small floating card attached to its trigger – a title and quiet line, any content, flips to stay on screen, closes on a press outside or Escape and hands the focus back",
+      "files": [
+        {
+          "path": "registry/popover/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover-clean",
+      "type": "registry:ui",
+      "title": "Popover (Clean)",
+      "description": "A small floating card attached to its trigger – a title and quiet line, any content, flips to stay on screen, closes on a press outside or Escape and hands the focus back",
+      "files": [
+        {
+          "path": "registry/popover-clean/popover-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "pricing-plans",
@@ -3736,6 +4195,30 @@
       }
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars or thumbs up and down for an AI answer – hover previews, a press sets it and a second press clears it, arrows in one tab stop, read-only with halves (\\\"4.5 out of 5\\\")",
+      "files": [
+        {
+          "path": "registry/rating/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating-clean",
+      "type": "registry:ui",
+      "title": "Rating (Clean)",
+      "description": "Stars or thumbs up and down for an AI answer – hover previews, a press sets it and a second press clears it, arrows in one tab stop, read-only with halves (\\\"4.5 out of 5\\\")",
+      "files": [
+        {
+          "path": "registry/rating-clean/rating-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "reaction-bar",
       "type": "registry:ui",
       "title": "Reaction Bar",
@@ -3863,6 +4346,18 @@
         "category": "Data display",
         "added": "2026-11-21T12:00:00+01:00"
       }
+    },
+    {
+      "name": "resizable-clean",
+      "type": "registry:ui",
+      "title": "Resizable (Clean)",
+      "description": "Panes side by side or stacked with a line between them you can drag – sizes in percent, minimum and maximum sizes, panes that fold away, and full keyboard control on the handle",
+      "files": [
+        {
+          "path": "registry/resizable-clean/resizable-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "response-stream",
@@ -4063,6 +4558,30 @@
       }
     },
     {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A box that scrolls the browser's own way with a slim scrollbar of its own – it shows on hover and while scrolling, with a draggable thumb, both directions and soft fades",
+      "files": [
+        {
+          "path": "registry/scroll-area/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area-clean",
+      "type": "registry:ui",
+      "title": "Scroll Area (Clean)",
+      "description": "A box that scrolls the browser's own way with a slim scrollbar of its own – it shows on hover and while scrolling, with a draggable thumb, both directions and soft fades",
+      "files": [
+        {
+          "path": "registry/scroll-area-clean/scroll-area-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",
@@ -4112,6 +4631,42 @@
         "category": "Inputs",
         "added": "2026-11-08T17:00:00+01:00"
       }
+    },
+    {
+      "name": "select-clean",
+      "type": "registry:ui",
+      "title": "Select (Clean)",
+      "description": "Pick one option in the Text Field's look – icons and a second line per option, a gliding highlight, type-ahead and a list that never gets cut off",
+      "files": [
+        {
+          "path": "registry/select-clean/select-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line between groups – across or upright between tools, an optional word in its middle like \\\"or\\\" or \\\"Earlier\\\", decorative or a real separator for screen readers",
+      "files": [
+        {
+          "path": "registry/separator/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator-clean",
+      "type": "registry:ui",
+      "title": "Separator (Clean)",
+      "description": "A thin line between groups – across or upright between tools, an optional word in its middle like \\\"or\\\" or \\\"Earlier\\\", decorative or a real separator for screen readers",
+      "files": [
+        {
+          "path": "registry/separator-clean/separator-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "settings-billing",
@@ -4255,6 +4810,56 @@
       }
     },
     {
+      "name": "settings-profile",
+      "type": "registry:ui",
+      "title": "Settings / Profile",
+      "description": "Profile settings with a settings sidebar: picture, name, role and email as rows, time preferences, personal context for the assistant and the password",
+      "files": [
+        {
+          "path": "settings-profile.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-profile.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "settings-profile.demo.jsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "settings-security",
+      "type": "registry:ui",
+      "title": "Settings / Security",
+      "description": "Security settings with a settings sidebar: email domains to verify, sign-in rules with SSO and two-step verification, an IP allowlist and a danger zone that signs everyone out",
+      "files": [
+        {
+          "path": "settings-security.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-security.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "settings-security.demo.jsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T16:00:00+01:00"
+      }
+    },
+    {
       "name": "settings-subscription",
       "type": "registry:ui",
       "title": "Settings / Billing",
@@ -4319,6 +4924,30 @@
       "meta": {
         "pro": false
       }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Gray shapes in the exact size of the content they stand in for – a soft sheen sweeping across all of them, and a Loading wrapper that fades in late so fast loads never flash",
+      "files": [
+        {
+          "path": "registry/skeleton/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-clean",
+      "type": "registry:ui",
+      "title": "Skeleton (Clean)",
+      "description": "Gray shapes in the exact size of the content they stand in for – a soft sheen sweeping across all of them, and a Loading wrapper that fades in late so fast loads never flash",
+      "files": [
+        {
+          "path": "registry/skeleton-clean/skeleton-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "smart-recommendation",
@@ -4393,6 +5022,18 @@
       }
     },
     {
+      "name": "spinner-clean",
+      "type": "registry:ui",
+      "title": "Spinner (Clean)",
+      "description": "A small turning arc for work that runs right now – a faint ring in the text color, any size, inside a button or a status row, announced only when it has a label",
+      "files": [
+        {
+          "path": "registry/spinner-clean/spinner-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "stat-card",
       "type": "registry:ui",
       "title": "Stat Card",
@@ -4450,6 +5091,18 @@
       }
     },
     {
+      "name": "switch-clean",
+      "type": "registry:ui",
+      "title": "Switch (Clean)",
+      "description": "On or off for things that apply right away – label and second line, at the start or across a settings row, a thumb that stretches as you press it",
+      "files": [
+        {
+          "path": "registry/switch-clean/switch-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tab-overload",
       "type": "registry:ui",
       "title": "Tab Overload",
@@ -4484,6 +5137,18 @@
         "category": "Inputs",
         "added": "2026-11-08T21:00:00+01:00"
       }
+    },
+    {
+      "name": "tag-input-clean",
+      "type": "registry:ui",
+      "title": "Tag Input (Clean)",
+      "description": "Several values in one field as chips – paste a whole list, a check per value, duplicates flash, Backspace and arrow keys to edit",
+      "files": [
+        {
+          "path": "registry/tag-input-clean/tag-input-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "task-board",
@@ -4531,6 +5196,18 @@
       }
     },
     {
+      "name": "testimonial-wall-clean",
+      "type": "registry:block",
+      "title": "Testimonial Wall (Clean)",
+      "description": "The landing-page wall of quotes – columns that scroll endlessly in opposite directions, ease to a stop on hover and scrub with inertia",
+      "files": [
+        {
+          "path": "blocks/testimonial-wall-clean/testimonial-wall-clean.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "text-area",
       "type": "registry:ui",
       "title": "Text Area",
@@ -4552,6 +5229,18 @@
       }
     },
     {
+      "name": "text-area-clean",
+      "type": "registry:ui",
+      "title": "Text Area (Clean)",
+      "description": "The multi-line twin of the Text Field – grows with the text, a character count, a button for more room and ⌘ Enter to send",
+      "files": [
+        {
+          "path": "registry/text-area-clean/text-area-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "text-field",
       "type": "registry:ui",
       "title": "Text Field",
@@ -4571,6 +5260,18 @@
         "category": "Inputs",
         "added": "2026-11-08T13:10:00+01:00"
       }
+    },
+    {
+      "name": "text-field-clean",
+      "type": "registry:ui",
+      "title": "Text Field (Clean)",
+      "description": "One input for every form – label, hint and error in place, prefix and suffix, clear, show-password and copy buttons, a character count",
+      "files": [
+        {
+          "path": "registry/text-field-clean/text-field-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "text-reveal",
@@ -4675,6 +5376,30 @@
       }
     },
     {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "A time of day you type or pick – a list every few minutes with a gliding highlight, 12 or 24 hours by locale, min and max, and typing that understands 930, 9:30 pm or 21.30",
+      "files": [
+        {
+          "path": "registry/time-picker/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-picker-clean",
+      "type": "registry:ui",
+      "title": "Time Picker (Clean)",
+      "description": "A time of day you type or pick – a list every few minutes with a gliding highlight, 12 or 24 hours by locale, min and max, and typing that understands 930, 9:30 pm or 21.30",
+      "files": [
+        {
+          "path": "registry/time-picker-clean/time-picker-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tips-panel",
       "type": "registry:ui",
       "title": "Tips Panel",
@@ -4739,6 +5464,18 @@
         "category": "Buttons",
         "added": "2026-11-27T22:00:00+01:00"
       }
+    },
+    {
+      "name": "toggle-group-clean",
+      "type": "registry:ui",
+      "title": "Toggle Group (Clean)",
+      "description": "A row of toggle buttons – several on at once or one that can be cleared, labels or icons, a tray or separate chips, one tab stop with arrow keys",
+      "files": [
+        {
+          "path": "registry/toggle-group-clean/toggle-group-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "token-budget",
@@ -4876,6 +5613,30 @@
       }
     },
     {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A small dark label for one control – shows on hover after a short wait and at once under keyboard focus, neighbours follow instantly, an optional shortcut inside, flips on screen",
+      "files": [
+        {
+          "path": "registry/tooltip/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-clean",
+      "type": "registry:ui",
+      "title": "Tooltip (Clean)",
+      "description": "A small dark label for one control – shows on hover after a short wait and at once under keyboard focus, neighbours follow instantly, an optional shortcut inside, flips on screen",
+      "files": [
+        {
+          "path": "registry/tooltip-clean/tooltip-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "trace-waterfall",
       "type": "registry:ui",
       "title": "Trace Waterfall",
@@ -4910,6 +5671,18 @@
         "category": "Data display",
         "added": "2026-11-17T12:00:00+01:00"
       }
+    },
+    {
+      "name": "tree-view-clean",
+      "type": "registry:ui",
+      "title": "Tree View (Clean)",
+      "description": "A nested list of folders and files or any hierarchy – branches that open with a chevron, indent guides, one selected row, and arrow keys and type-ahead as in a WAI-ARIA tree",
+      "files": [
+        {
+          "path": "registry/tree-view-clean/tree-view-clean.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "trend-chart",

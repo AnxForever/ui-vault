@@ -2,8 +2,8 @@
 
 DACH map with fading neighbours and a pastel band along the border, switchable to the US, China, India, Brazil or Japan
 
-- Page: https://www.affectui.com/illustrations/region-dach
-- Section: Illustrations · Maps
+- Page: https://www.affectui.com/components/region-dach
+- Section: Screens · Maps
 - Install: `npx shadcn@latest add https://www.affectui.com/r/region-dach.json`
 - Import: `@/components/ui/region-dach`
 
@@ -30,6 +30,21 @@ export function TerritorySection() {
 }
 ```
 
+### Example: Start on another region
+
+```tsx
+<RegionDach defaultRegion="jp" />
+```
+
+### Example: Controlled, without the menu
+
+```tsx
+const [region, setRegion] = useState<Region>("us");
+
+<RegionDach region={region} showSwitcher={false} />
+<button onClick={() => setRegion("br")}>Brazil</button>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -43,11 +58,13 @@ export function TerritorySection() {
 
 ### Keyboard
 
-- Enter / Space: On the menu button: open the region list. In the list: pick the highlighted region
-- ArrowDown / ArrowUp: On the menu button: open the list. In the list: move through the regions
-- Home / End: Jump to the first or last region
-- Escape: Close the list and return focus to the menu button
-- Tab: Close the list and move on
+| Keys | Action |
+| --- | --- |
+| Enter / Space | On the menu button: open the region list. In the list: pick the highlighted region |
+| ArrowDown / ArrowUp | On the menu button: open the list. In the list: move through the regions |
+| Home / End | Jump to the first or last region |
+| Escape | Close the list and return focus to the menu button |
+| Tab | Close the list and move on |
 
 ### Accessibility
 

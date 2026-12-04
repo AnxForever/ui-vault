@@ -1,9 +1,9 @@
 # Permission Request (Pro)
 
-An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
+An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with Revoke
 
 - Page: https://www.affectui.com/components/permission-request
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/permission-request.json` (needs the Pro access key)
 - Import: `@/components/ui/permission-request`
 
@@ -42,6 +42,23 @@ export function PushRequest({ onAnswer }: { onAnswer: (allowed: boolean, until?:
 }
 ```
 
+### Example: Keep the grant and check it at run time
+
+```tsx
+const [grant, setGrant] = useState<PermissionDecision | null>(null);
+const allowed = grant?.allow && (grant.scope !== "timed" || Date.now() < grant.until!);
+
+<PermissionRequest agent={agent} action="send 40 emails" decision={grant} onDecisionChange={setGrant} />
+// Revoke sets the decision back to null – the agent has to ask again
+```
+
+### Example: Only short grants
+
+```tsx
+// No "Always" – just once or for 15 minutes
+<PermissionRequest agent={agent} action="read the billing table" scopes={["once", "timed"]} duration={15} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -65,9 +82,11 @@ export function PushRequest({ onAnswer }: { onAnswer: (allowed: boolean, until?:
 
 ### Keyboard
 
-- Enter: Allows, with the chosen scope – while the focus is in the card
-- Esc: Denies
-- ← / →: Picks how long
+| Keys | Action |
+| --- | --- |
+| Enter | Allows, with the chosen scope – while the focus is in the card |
+| Esc | Denies |
+| ← / → | Picks how long |
 
 ### Accessibility
 
@@ -88,7 +107,7 @@ export function PushRequest({ onAnswer }: { onAnswer: (allowed: boolean, until?:
 - Touch screens get taller choices and buttons and no keyboard hints
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - The component only asks – store the decision and check it where the agent acts: allow, and for scope "timed" also Date.now() < until
 - Destructive actions can never be allowed for always – the choice isn't offered, even if scopes lists it
@@ -100,6 +119,8 @@ export function PushRequest({ onAnswer }: { onAnswer: (allowed: boolean, until?:
 
 - React 19
 
-Related: autonomy-dial, approval-card, agent-inbox, tool-call-card
+### Related
+
+`autonomy-dial` · `approval-card` · `agent-inbox` · `tool-call-card`
 
 ---

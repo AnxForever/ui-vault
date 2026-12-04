@@ -3,7 +3,7 @@
 Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
 
 - Page: https://www.affectui.com/components/date-range-picker
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/date-range-picker.json` (needs the Pro access key)
 - Import: `@/components/ui/date-range-picker`
 
@@ -34,6 +34,27 @@ export function ReportFilter() {
 }
 ```
 
+### Example: Controlled, Sunday first, no comparison
+
+```tsx
+const [range, setRange] = useState<DateRange>({ start: new Date(2026, 8, 1), end: new Date(2026, 8, 30) });
+
+<DateRangePicker value={range} onChange={setRange} weekStartsOn={0} compare={false} />
+```
+
+### Example: Your own presets
+
+```tsx
+import { DateRangePicker, defaultPresets } from "@/components/ui/date-range-picker";
+
+<DateRangePicker
+  presets={[
+    ...defaultPresets.slice(2, 5),
+    { id: "14d", label: "Last 14 days", range: (t) => ({ start: new Date(t.getFullYear(), t.getMonth(), t.getDate() - 13), end: t }) },
+  ]}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -52,11 +73,13 @@ export function ReportFilter() {
 
 ### Keyboard
 
-- ← / → / ↑ / ↓: Move day by day and week by week
-- PageUp / PageDown: Previous / next month
-- Home / End: Start / end of the week
-- ↵: Pick the start, then the end
-- Esc: Close without applying
+| Keys | Action |
+| --- | --- |
+| ← / → / ↑ / ↓ | Move day by day and week by week |
+| PageUp / PageDown | Previous / next month |
+| Home / End | Start / end of the week |
+| ↵ | Pick the start, then the end |
+| Esc | Close without applying |
 
 ### Accessibility
 
@@ -82,6 +105,8 @@ export function ReportFilter() {
 
 - React 19
 
-Related: kpi-chart, filter-menu, breakdown-chart
+### Related
+
+`kpi-chart` · `filter-menu` · `breakdown-chart`
 
 ---

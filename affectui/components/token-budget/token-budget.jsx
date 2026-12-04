@@ -299,19 +299,17 @@ function l({
               children: [
                 (0, r.jsx)(`span`, {
                   className: `ui-tbg__keys`,
-                  children: l
-                    .slice(0, l.length > 4 ? 3 : 4)
-                    .map((e, t) =>
-                      (0, r.jsxs)(
-                        `span`,
-                        {
-                          style: { "--c": e.color ?? i[t % i.length] },
-                          title: e.name,
-                          children: [(0, r.jsx)(`i`, {}), e.name],
-                        },
-                        e.id,
-                      ),
+                  children: l.slice(0, l.length > 4 ? 3 : 4).map((e, t) =>
+                    (0, r.jsxs)(
+                      `span`,
+                      {
+                        style: { "--c": e.color ?? i[t % i.length] },
+                        title: e.name,
+                        children: [(0, r.jsx)(`i`, {}), e.name],
+                      },
+                      e.id,
                     ),
+                  ),
                 }),
                 l.length > 4 &&
                   (0, r.jsxs)(`span`, {

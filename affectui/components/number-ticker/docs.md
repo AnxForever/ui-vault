@@ -2,8 +2,8 @@
 
 Odometer-style numbers – every digit rolls to its new value and counts in from zero when it scrolls into view
 
-- Page: https://www.affectui.com/motion/number-ticker
-- Section: Motion · Numbers
+- Page: https://www.affectui.com/components/number-ticker
+- Section: Screens · Numbers
 - Install: `npx shadcn@latest add https://www.affectui.com/r/number-ticker.json`
 - Import: `@/components/ui/number-ticker`
 

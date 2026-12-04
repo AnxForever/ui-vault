@@ -3,7 +3,7 @@
 What the assistant remembers about you, grouped and editable – a master switch, category filters, and on every memory edit in place, pause or forget with Undo on the tray
 
 - Page: https://www.affectui.com/components/memory-panel
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/memory-panel.json` (needs the Pro access key)
 - Import: `@/components/ui/memory-panel`
 
@@ -37,6 +37,37 @@ export function AssistantMemory() {
 }
 ```
 
+### Example: Wired to your API
+
+```tsx
+const { memories, setMemories, memoryOn, setMemoryOn } = useMemory();
+
+<MemoryPanel
+  memories={memories}
+  // With onChange the panel shows exactly what you pass
+  onChange={setMemories}
+  onForget={(id) => api.memories.delete(id)}
+  onRestore={(memory) => api.memories.create(memory)}
+  onPause={(id, paused) => api.memories.update(id, { paused })}
+  onEdit={(id, text) => api.memories.update(id, { text })}
+  onAdd={(memory) => api.memories.create(memory)}
+  enabled={memoryOn}
+  onEnabledChange={setMemoryOn}
+/>
+```
+
+### Example: Fixed groups, longer Undo, a tray action
+
+```tsx
+<MemoryPanel
+  memories={memories}
+  categories={["Work", "Preferences", "Projects", "Personal"]}
+  undoFor={8000}
+  maxHeight={480}
+  action={{ label: "Export", onClick: exportMemories }}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -61,10 +92,12 @@ export function AssistantMemory() {
 
 ### Keyboard
 
-- Tab: Switch, the selected category chip, search, then each memory's Edit, Pause and Forget, New memory and the tray button
-- ← / →: Move between category chips (and between categories of a new memory)
-- Enter: Saves an edited or new memory (Shift + Enter for a line break)
-- Esc: Cancels editing, closes New memory or the search field
+| Keys | Action |
+| --- | --- |
+| Tab | Switch, the selected category chip, search, then each memory's Edit, Pause and Forget, New memory and the tray button |
+| ← / → | Move between category chips (and between categories of a new memory) |
+| Enter | Saves an edited or new memory (Shift + Enter for a line break) |
+| Esc | Cancels editing, closes New memory or the search field |
 
 ### Accessibility
 
@@ -90,7 +123,7 @@ export function AssistantMemory() {
 - Touch screens: the actions are always visible and every button gets a taller hit area
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass source and date already formatted – the panel shows them as they are
 - Forgetting calls onForget right after the row folds away; keep the item around (soft delete) until undoFor has passed if your backend can't restore it
@@ -101,6 +134,8 @@ export function AssistantMemory() {
 
 - React 19
 
-Related: context-window, chat-composer, integration-settings, filter-menu
+### Related
+
+`context-window` · `chat-composer` · `integration-settings` · `filter-menu`
 
 ---

@@ -2,8 +2,8 @@
 
 Glassy blue folder with documents behind a frosted pocket that tips open on hover
 
-- Page: https://www.affectui.com/illustrations/glass-folder
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/glass-folder
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/glass-folder.json` (needs the Pro access key)
 - Import: `@/components/ui/glass-folder`
 

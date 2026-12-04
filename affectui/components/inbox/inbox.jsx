@@ -1992,25 +1992,23 @@ function Le({
                         dir: `auto`,
                         children: s.summary,
                       }),
-                    s?.pros
-                      ?.slice(0, 2)
-                      .map((e) =>
-                        (0, y.jsxs)(
-                          `span`,
-                          {
-                            className: `ui-ib-opt__line`,
-                            "data-sign": `pro`,
-                            children: [
-                              (0, y.jsx)(`b`, {
-                                "aria-hidden": `true`,
-                                children: `+`,
-                              }),
-                              (0, y.jsx)(`span`, { dir: `auto`, children: e }),
-                            ],
-                          },
-                          e,
-                        ),
+                    s?.pros?.slice(0, 2).map((e) =>
+                      (0, y.jsxs)(
+                        `span`,
+                        {
+                          className: `ui-ib-opt__line`,
+                          "data-sign": `pro`,
+                          children: [
+                            (0, y.jsx)(`b`, {
+                              "aria-hidden": `true`,
+                              children: `+`,
+                            }),
+                            (0, y.jsx)(`span`, { dir: `auto`, children: e }),
+                          ],
+                        },
+                        e,
                       ),
+                    ),
                     e.kind === `approval` &&
                       e.facts?.map((e) =>
                         (0, y.jsxs)(
@@ -2317,44 +2315,42 @@ function ze({
             }),
             (0, y.jsx)(`ul`, {
               className: `ui-ib-decided`,
-              children: r
-                .slice(0, 3)
-                .map((e) =>
-                  (0, y.jsx)(
-                    `li`,
-                    {
-                      children: (0, y.jsxs)(`button`, {
-                        type: `button`,
-                        className: `ui-ib-decided__row`,
-                        onClick: () => a(e.id),
-                        children: [
-                          (0, y.jsx)(p, { icon: _, size: 14 }),
-                          (0, y.jsxs)(`span`, {
-                            className: `ui-ib-decided__text`,
-                            children: [
-                              (0, y.jsx)(`span`, {
-                                className: `ui-ib-decided__q`,
-                                dir: `auto`,
-                                title: e.question,
-                                children: e.question,
-                              }),
-                              (0, y.jsxs)(`span`, {
-                                className: `ui-ib-decided__a`,
-                                dir: `auto`,
-                                children: [
-                                  e.done.label ?? be(e, e.done.answer),
-                                  ` · `,
-                                  E(e.done.at, i),
-                                ],
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                    },
-                    e.id,
-                  ),
+              children: r.slice(0, 3).map((e) =>
+                (0, y.jsx)(
+                  `li`,
+                  {
+                    children: (0, y.jsxs)(`button`, {
+                      type: `button`,
+                      className: `ui-ib-decided__row`,
+                      onClick: () => a(e.id),
+                      children: [
+                        (0, y.jsx)(p, { icon: _, size: 14 }),
+                        (0, y.jsxs)(`span`, {
+                          className: `ui-ib-decided__text`,
+                          children: [
+                            (0, y.jsx)(`span`, {
+                              className: `ui-ib-decided__q`,
+                              dir: `auto`,
+                              title: e.question,
+                              children: e.question,
+                            }),
+                            (0, y.jsxs)(`span`, {
+                              className: `ui-ib-decided__a`,
+                              dir: `auto`,
+                              children: [
+                                e.done.label ?? be(e, e.done.answer),
+                                ` · `,
+                                E(e.done.at, i),
+                              ],
+                            }),
+                          ],
+                        }),
+                      ],
+                    }),
+                  },
+                  e.id,
                 ),
+              ),
             }),
           ],
         }),

@@ -33,6 +33,9 @@ export default function Page() {
 | onNavigate | `(label: string) => void` |  | Called with the label of a sidebar item |
 | workspace | `string` | `"Acme"` | Workspace name in the sidebar |
 | user | `{ name: string; avatar?: string }` | `{ name: "Alex Morgan" }` | Account at the bottom of the sidebar |
+| loading | `boolean` |  | While your data loads: the key figures, charts, breakdown and top products show gray placeholders in the shape of the real ones, in the same cards |
+| empty | `boolean` |  | No data yet: the header stays, the key figures and charts give way to one empty state – “No revenue yet”, a line on what shows up here and a Connect store button |
+| onConnect | `() => void` |  | Called by the empty state’s Connect store button |
 | className | `string` |  | Extra class on the root |
 | stats | `{ label: string; value: string; delta: string; bars: number[]; good?: "up" \| "down" }[]` |  | Key figures on top – shown as given; good says which way of the delta is good news |
 | breakdown | `{ label: string; value: string; spark: number[]; tone?: "up" \| "down" \| "flat" }[]` |  | Lines of the revenue breakdown |
@@ -54,6 +57,6 @@ export default function Page() {
 - React 19
 - @hugeicons/react
 - @hugeicons/core-free-icons
-- App Shell, KPI Chart and Button (installed with it)
+- App Shell, Stat Card, Trend Chart and Button (installed with it)
 
 ---

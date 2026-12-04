@@ -600,83 +600,80 @@ function h({
                   (0, r.jsxs)(`ul`, {
                     className: `ui-awb__file-list`,
                     children: [
-                      a
-                        .slice(0, a.length > p ? 3 : p)
-                        .map((e) =>
-                          (0, r.jsxs)(
-                            `li`,
-                            {
-                              className: `ui-awb__file-item`,
-                              children: [
-                                (0, r.jsxs)(`button`, {
-                                  type: `button`,
-                                  className: `ui-awb__file`,
-                                  "data-on":
-                                    _ === e.id && O === `files` ? `` : void 0,
-                                  ...z(`file`, e.id, `${e.name} – details`),
-                                  children: [
-                                    (0, r.jsx)(`span`, {
-                                      className: `ui-awb__file-logo`,
-                                      children: e.logo ?? (0, r.jsx)(c, {}),
+                      a.slice(0, a.length > p ? 3 : p).map((e) =>
+                        (0, r.jsxs)(
+                          `li`,
+                          {
+                            className: `ui-awb__file-item`,
+                            children: [
+                              (0, r.jsxs)(`button`, {
+                                type: `button`,
+                                className: `ui-awb__file`,
+                                "data-on":
+                                  _ === e.id && O === `files` ? `` : void 0,
+                                ...z(`file`, e.id, `${e.name} – details`),
+                                children: [
+                                  (0, r.jsx)(`span`, {
+                                    className: `ui-awb__file-logo`,
+                                    children: e.logo ?? (0, r.jsx)(c, {}),
+                                  }),
+                                  (0, r.jsx)(`span`, {
+                                    className: `ui-awb__file-name`,
+                                    dir: `auto`,
+                                    title: e.name,
+                                    children: e.name,
+                                  }),
+                                  e.meta
+                                    ? (0, r.jsx)(`span`, {
+                                        className: `ui-awb__file-meta`,
+                                        children: e.meta,
+                                      })
+                                    : null,
+                                ],
+                              }),
+                              R(`file`, e.id)
+                                ? (0, r.jsx)(g, {
+                                    id: N,
+                                    side: `below`,
+                                    leaving: j?.leaving,
+                                    label: `${e.name} – details`,
+                                    head: (0, r.jsxs)(r.Fragment, {
+                                      children: [
+                                        (0, r.jsx)(`span`, {
+                                          className: `ui-awb__tool-logo`,
+                                          children: e.logo ?? (0, r.jsx)(c, {}),
+                                        }),
+                                        (0, r.jsxs)(`span`, {
+                                          className: `ui-awb__pop-who`,
+                                          children: [
+                                            (0, r.jsx)(`b`, {
+                                              dir: `auto`,
+                                              children: e.name,
+                                            }),
+                                            e.meta
+                                              ? (0, r.jsx)(`span`, {
+                                                  children: e.meta,
+                                                })
+                                              : null,
+                                          ],
+                                        }),
+                                        _ === e.id && O === `files`
+                                          ? (0, r.jsx)(`span`, {
+                                              className: `ui-awb__tag`,
+                                              "data-state": `on`,
+                                              children: `Reading`,
+                                            })
+                                          : null,
+                                      ],
                                     }),
-                                    (0, r.jsx)(`span`, {
-                                      className: `ui-awb__file-name`,
-                                      dir: `auto`,
-                                      title: e.name,
-                                      children: e.name,
-                                    }),
-                                    e.meta
-                                      ? (0, r.jsx)(`span`, {
-                                          className: `ui-awb__file-meta`,
-                                          children: e.meta,
-                                        })
-                                      : null,
-                                  ],
-                                }),
-                                R(`file`, e.id)
-                                  ? (0, r.jsx)(g, {
-                                      id: N,
-                                      side: `below`,
-                                      leaving: j?.leaving,
-                                      label: `${e.name} – details`,
-                                      head: (0, r.jsxs)(r.Fragment, {
-                                        children: [
-                                          (0, r.jsx)(`span`, {
-                                            className: `ui-awb__tool-logo`,
-                                            children:
-                                              e.logo ?? (0, r.jsx)(c, {}),
-                                          }),
-                                          (0, r.jsxs)(`span`, {
-                                            className: `ui-awb__pop-who`,
-                                            children: [
-                                              (0, r.jsx)(`b`, {
-                                                dir: `auto`,
-                                                children: e.name,
-                                              }),
-                                              e.meta
-                                                ? (0, r.jsx)(`span`, {
-                                                    children: e.meta,
-                                                  })
-                                                : null,
-                                            ],
-                                          }),
-                                          _ === e.id && O === `files`
-                                            ? (0, r.jsx)(`span`, {
-                                                className: `ui-awb__tag`,
-                                                "data-state": `on`,
-                                                children: `Reading`,
-                                              })
-                                            : null,
-                                        ],
-                                      }),
-                                      facts: e.details ?? [],
-                                    })
-                                  : null,
-                              ],
-                            },
-                            e.id,
-                          ),
+                                    facts: e.details ?? [],
+                                  })
+                                : null,
+                            ],
+                          },
+                          e.id,
                         ),
+                      ),
                       a.length > p
                         ? (0, r.jsxs)(`li`, {
                             className: `ui-awb__file ui-awb__file-more`,

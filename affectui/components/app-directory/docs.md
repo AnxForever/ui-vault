@@ -2,8 +2,8 @@
 
 Browse, search and connect integrations – categories, filters and app cards with a connect flow
 
-- Page: https://www.affectui.com/blocks/app-directory
-- Section: Blocks · Integrations
+- Page: https://www.affectui.com/components/app-directory
+- Section: Screens · Integrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/app-directory.json` (needs the Pro access key)
 - Import: `@/components/ui/app-directory`
 
@@ -40,8 +40,10 @@ export function Integrations() {
 
 ### Keyboard
 
-- Tab: Move through search, filter, categories and the connect buttons
-- Escape: Close the filter menu
+| Keys | Action |
+| --- | --- |
+| Tab | Move through search, filter, categories and the connect buttons |
+| Escape | Close the filter menu |
 
 ### Accessibility
 

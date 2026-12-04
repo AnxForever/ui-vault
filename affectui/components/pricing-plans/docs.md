@@ -2,8 +2,8 @@
 
 Pricing section with a monthly / yearly switch, three plan cards and collapsible details
 
-- Page: https://www.affectui.com/blocks/pricing-plans
-- Section: Blocks · Pricing
+- Page: https://www.affectui.com/components/pricing-plans
+- Section: Screens · Pricing
 - Install: `npx shadcn@latest add https://www.affectui.com/r/pricing-plans.json` (needs the Pro access key)
 - Import: `@/components/ui/pricing-plans`
 
@@ -40,8 +40,10 @@ export function Pricing() {
 
 ### Keyboard
 
-- Tab: Move between the switch, the buttons and the detail toggles
-- Enter / Space: Switch the billing period, start a plan or show / hide details
+| Keys | Action |
+| --- | --- |
+| Tab | Move between the switch, the buttons and the detail toggles |
+| Enter / Space | Switch the billing period, start a plan or show / hide details |
 
 ### Accessibility
 

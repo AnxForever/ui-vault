@@ -2,8 +2,8 @@
 
 A card that tilts in 3D towards the pointer, with a soft glare that follows it and a smooth spring back
 
-- Page: https://www.affectui.com/motion/tilt-card
-- Section: Motion · Hover
+- Page: https://www.affectui.com/components/tilt-card
+- Section: Screens · Hover
 - Install: `npx shadcn@latest add https://www.affectui.com/r/tilt-card.json` (needs the Pro access key)
 - Import: `@/components/ui/tilt-card`
 

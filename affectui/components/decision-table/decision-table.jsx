@@ -897,24 +897,22 @@ function _({
                     className: `ui-dmn__quiet`,
                     children: `Recent`,
                   }),
-                  v
-                    .slice(0, 4)
-                    .map((e) =>
-                      (0, r.jsx)(
-                        `button`,
-                        {
-                          type: `button`,
-                          className: `ui-dmn__hist-btn`,
-                          "data-on": u?.id === e.id ? `` : void 0,
-                          "aria-label": `Check ${e.name || `request`} again`,
-                          title: e.name,
-                          disabled: !y,
-                          onClick: () => y?.(e.id),
-                          children: (0, r.jsx)(m, { r: e, small: !0 }),
-                        },
-                        e.id,
-                      ),
+                  v.slice(0, 4).map((e) =>
+                    (0, r.jsx)(
+                      `button`,
+                      {
+                        type: `button`,
+                        className: `ui-dmn__hist-btn`,
+                        "data-on": u?.id === e.id ? `` : void 0,
+                        "aria-label": `Check ${e.name || `request`} again`,
+                        title: e.name,
+                        disabled: !y,
+                        onClick: () => y?.(e.id),
+                        children: (0, r.jsx)(m, { r: e, small: !0 }),
+                      },
+                      e.id,
                     ),
+                  ),
                 ],
               })
             : null,

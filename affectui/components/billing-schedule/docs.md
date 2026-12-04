@@ -3,7 +3,7 @@
 Build a billing phase – start date, duration, products with repeats and timing, discount, minimum and live totals
 
 - Page: https://www.affectui.com/components/billing-schedule
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/billing-schedule.json` (needs the Pro access key)
 - Import: `@/components/ui/billing-schedule`
 
@@ -48,13 +48,19 @@ export function NewContract() {
 
 ### Keyboard
 
-- Tab: Moves through the phase name, the fields, every line and the buttons
-- Enter: Confirms a price; Esc closes an open menu
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through the phase name, the fields, every line and the buttons |
+| Enter | Confirms a price, opens a menu or the calendar, picks the focused option or day |
+| ↑ / ↓ | In a menu: the option before or after – Home and End jump to the ends |
+| ← / → / ↑ / ↓ | In the calendar: a day back or on, a week up or down – Home and End the week's ends |
+| Page Up / Page Down | In the calendar: a month back or on – with Shift a year |
+| Esc | Closes the open menu or calendar and returns to its button |
 
 ### Accessibility
 
-- The lines are a table with column headers; every input and select has a label naming its line
-- Duration and Add product are buttons that open listboxes; totals are announced politely
+- The lines are a table with column headers; every input and menu button has a label naming its line and its current value
+- Duration, Repeats, Billed and Add product are buttons that open listboxes; the start date opens a calendar grid with every day named in full – the same in every browser and language; totals are announced politely
 
 ### Motion
 

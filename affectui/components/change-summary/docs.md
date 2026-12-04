@@ -3,7 +3,7 @@
 What moved since last time – one metric per row with a colored trend
 
 - Page: https://www.affectui.com/components/change-summary
-- Section: Components · Data display
+- Section: Screens · Data display
 - Install: `npx shadcn@latest add https://www.affectui.com/r/change-summary.json`
 - Import: `@/components/ui/change-summary`
 
@@ -60,6 +60,8 @@ export function Recap() {
 
 - React 19
 
-Related: kpi-chart, decision-inbox
+### Related
+
+`kpi-chart` · `decision-inbox`
 
 ---

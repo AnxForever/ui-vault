@@ -3,7 +3,7 @@
 An A/B test in two lines that quietly unfolds on hover – variants linked to a tiny chart, a metric switch with rolling numbers, and a winner you pick with a click
 
 - Page: https://www.affectui.com/components/experiment-card
-- Section: Components · Data display
+- Section: Screens · Data display
 - Install: `npx shadcn@latest add https://www.affectui.com/r/experiment-card.json` (needs the Pro access key)
 - Import: `@/components/ui/experiment-card`
 
@@ -44,6 +44,38 @@ export function SignupCopyTest() {
 }
 ```
 
+### Example: A metric where less is better
+
+```tsx
+<ExperimentCard
+  title="Model for support replies"
+  metrics={[
+    { id: "latency", label: "Latency", format: (n) => `${n.toFixed(0)} ms`, lowerIsBetter: true },
+    { id: "resolved", label: "Resolved", format: (n) => `${n.toFixed(0)}%` },
+  ]}
+  variants={[
+    { id: "sonnet", key: "S", name: "claude-sonnet-5-5", control: true, values: { latency: 840, resolved: 71 } },
+    { id: "haiku", key: "H", name: "claude-haiku-5-5", values: { latency: 310, resolved: 66 } },
+  ]}
+/>
+```
+
+### Example: Keeping the picked winner
+
+```tsx
+const [winner, setWinner] = useState<string | null>(null);
+
+<ExperimentCard
+  trigger="click"
+  title="Pricing page layout"
+  metrics={metrics}
+  variants={variants}
+  winner={winner}
+  onWinnerChange={setWinner}
+  action={{ label: "Roll out", onClick: (v) => rollOut(v.id) }}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -69,11 +101,13 @@ export function SignupCopyTest() {
 
 ### Keyboard
 
-- Enter / Space: On the card: opens or closes it
-- ← / →: In the metric switch: previous or next metric (wraps around)
-- Tab: Through the metric switch, the variants and the action
-- Space: On a variant: picks it as the winner, or takes the pick back
-- Esc: Closes the card and returns focus to it
+| Keys | Action |
+| --- | --- |
+| Enter / Space | On the card: opens or closes it |
+| ← / → | In the metric switch: previous or next metric (wraps around) |
+| Tab | Through the metric switch, the variants and the action |
+| Space | On a variant: picks it as the winner, or takes the pick back |
+| Esc | Closes the card and returns focus to it |
 
 ### Accessibility
 
@@ -96,7 +130,7 @@ export function SignupCopyTest() {
 - Touch screens: a tap opens, a tap outside closes, rows and the metric switch are taller
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Changes are measured against the control (the variant with control: true, else the first). With lowerIsBetter a drop is shown as it is (−7.5%) but colored green and counted as the lead
 - Pass raw numbers and do the formatting in the metric's format, so the rolling values stay smooth
@@ -106,6 +140,8 @@ export function SignupCopyTest() {
 
 - React 19
 
-Related: project-card, compact-breakdown, kpi-chart
+### Related
+
+`project-card` · `compact-breakdown` · `kpi-chart`
 
 ---

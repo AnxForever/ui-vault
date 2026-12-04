@@ -2,8 +2,8 @@
 
 The endless “Trusted by” strip – a seamless loop that eases to a stop on hover, scrubs with inertia and lifts the hovered logo to colour
 
-- Page: https://www.affectui.com/blocks/logo-marquee
-- Section: Blocks · Social proof
+- Page: https://www.affectui.com/components/logo-marquee
+- Section: Screens · Social proof
 - Install: `npx shadcn@latest add https://www.affectui.com/r/logo-marquee.json`
 - Import: `@/components/ui/logo-marquee`
 
@@ -59,7 +59,9 @@ export function TrustedBy() {
 
 ### Keyboard
 
-- Tab: Moves through linked logos; the strip stops and the focused logo is nudged into view
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through linked logos; the strip stops and the focused logo is nudged into view |
 
 ### Accessibility
 
@@ -76,6 +78,10 @@ export function TrustedBy() {
 - Drag or swipe to scrub; letting go flings it with inertia before it settles back into its own pace
 - Only runs while on screen; edges fade out with a mask
 
+### Performance
+
+- Transforms only – no layout work per frame, and no React re-renders while it runs
+
 ### Responsive
 
 - Container queries make logos and gaps smaller in narrow containers, down to 320px without page overflow
@@ -86,6 +92,8 @@ export function TrustedBy() {
 
 - React 19
 
-Related: logo-cluster, text-reveal, gradient-text
+### Related
+
+`logo-cluster` · `text-reveal` · `gradient-text`
 
 ---

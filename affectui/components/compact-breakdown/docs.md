@@ -3,7 +3,7 @@
 A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
 
 - Page: https://www.affectui.com/components/compact-breakdown
-- Section: Components · Data display
+- Section: Screens · Data display
 - Install: `npx shadcn@latest add https://www.affectui.com/r/compact-breakdown.json` (needs the Pro access key)
 - Import: `@/components/ui/compact-breakdown`
 
@@ -46,6 +46,34 @@ export function RevenueByChannel() {
 }
 ```
 
+### Example: Without a period switch
+
+```tsx
+<CompactBreakdown
+  title="Tokens by model"
+  items={[
+    { label: "claude-sonnet-5-5", value: 1840000 },
+    { label: "claude-haiku-5-5", value: 920000 },
+    { label: "claude-opus-5-5", value: 310000 },
+  ]}
+  totalLabel="Tokens this month"
+/>
+```
+
+### Example: Own colors and tray line
+
+```tsx
+<CompactBreakdown
+  title="Tickets by priority"
+  items={[
+    { id: "urgent", label: "Urgent", value: 12, color: "#e5484d" },
+    { id: "high", label: "High", value: 34, color: "#f59e0b" },
+    { id: "normal", label: "Normal", value: 96, color: "#a8a8ae" },
+  ]}
+  footer={<a href="/tickets">Open all tickets</a>}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -64,9 +92,11 @@ export function RevenueByChannel() {
 
 ### Keyboard
 
-- Tab: Moves to the period switch, then through the rows – a focused row is highlighted like a hovered one
-- ← / →: In the period switch: previous or next period (wraps around)
-- Home / End: In the period switch: first or last period
+| Keys | Action |
+| --- | --- |
+| Tab | Moves to the period switch, then through the rows – a focused row is highlighted like a hovered one |
+| ← / → | In the period switch: previous or next period (wraps around) |
+| Home / End | In the period switch: first or last period |
 
 ### Accessibility
 
@@ -90,7 +120,7 @@ export function RevenueByChannel() {
 - Touch screens: taller rows and period options
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Keep the same id (or label) for a part across periods – that is what lets rows and bar segments animate instead of being replaced
 - Pass raw numbers and do the formatting in format, so the rolling values stay smooth
@@ -99,6 +129,8 @@ export function RevenueByChannel() {
 
 - React 19
 
-Related: usage-meter, breakdown-chart, kpi-chart
+### Related
+
+`usage-meter` · `breakdown-chart` · `kpi-chart`
 
 ---

@@ -1,4 +1,4 @@
-# Folder (Pro)
+# Folders / Detail (Pro)
 
 Inside one folder: breadcrumbs, file cards with previews, and an empty state
 
@@ -10,7 +10,7 @@ Inside one folder: breadcrumbs, file cards with previews, and an empty state
 ### When to use
 
 - Detail view of a project, folder or collection
-- Pairs with the Folders screen
+- Pairs with Folders / Overview
 
 ### When not to use
 
@@ -34,6 +34,8 @@ export default function Page() {
 | onNavigate | `(label: string) => void` |  | Called with the label of a sidebar item or project |
 | workspace | `string` | `"Acme"` | Workspace name in the sidebar |
 | user | `{ name: string; avatar?: string }` | `{ name: "Alex Morgan" }` | Account at the bottom of the sidebar |
+| loading | `boolean` |  | While your data loads: gray file cards in the shape of the real ones; the title, crumbs and actions stay |
+| empty | `boolean` |  | No files in the folder: “No files yet” with a short hint and a Work in folder button that starts a chat; uploads still land in the list |
 | className | `string` |  | Extra class on the root |
 
 ### Accessibility

@@ -2,8 +2,8 @@
 
 Stack of calendar cards marked empty, fanning out on hover
 
-- Page: https://www.affectui.com/illustrations/empty-calendar
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/empty-calendar
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/empty-calendar.json`
 - Import: `@/components/ui/empty-calendar`
 

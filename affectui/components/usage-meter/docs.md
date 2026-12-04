@@ -3,7 +3,7 @@
 Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 
 - Page: https://www.affectui.com/components/usage-meter
-- Section: Components · Data display
+- Section: Screens · Data display
 - Install: `npx shadcn@latest add https://www.affectui.com/r/usage-meter.json` (needs the Pro access key)
 - Import: `@/components/ui/usage-meter`
 
@@ -78,9 +78,11 @@ export function Usage({ usage }) {
 
 ### Keyboard
 
-- Tab: Reaches the period switch, the bar, the sparkline and the button
-- ← / →: Switch: picks the previous or next period. Bar: steps through the categories. Sparkline: steps through the days
-- Esc: Hides the category or day readout
+| Keys | Action |
+| --- | --- |
+| Tab | Reaches the period switch, the bar, the sparkline and the button |
+| ← / → | Switch: picks the previous or next period. Bar: steps through the categories. Sparkline: steps through the days |
+| Esc | Hides the category or day readout |
 
 ### Accessibility
 
@@ -109,6 +111,8 @@ export function Usage({ usage }) {
 
 - React 19
 
-Related: kpi-chart, breakdown-chart, billing-schedule, progress-tracker
+### Related
+
+`kpi-chart` · `breakdown-chart` · `billing-schedule` · `progress-tracker`
 
 ---

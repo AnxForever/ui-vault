@@ -2,8 +2,8 @@
 
 Swaps content with a soft blur while the box glides smoothly to the size of what comes next
 
-- Page: https://www.affectui.com/motion/blur-crossfade
-- Section: Motion · Transitions
+- Page: https://www.affectui.com/components/blur-crossfade
+- Section: Screens · Transitions
 - Install: `npx shadcn@latest add https://www.affectui.com/r/blur-crossfade.json` (needs the Pro access key)
 - Import: `@/components/ui/blur-crossfade`
 
@@ -70,6 +70,8 @@ export function SaveButton({ status }) {
 
 - React 19
 
-Related: text-reveal, gradient-text
+### Related
+
+`text-reveal` · `gradient-text`
 
 ---

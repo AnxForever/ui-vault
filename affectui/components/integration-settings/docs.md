@@ -3,7 +3,7 @@
 Settings card for a connected service – on/off switch, API key, validated site address, time zone and a save bar
 
 - Page: https://www.affectui.com/components/integration-settings
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/integration-settings.json` (needs the Pro access key)
 - Import: `@/components/ui/integration-settings`
 
@@ -53,9 +53,11 @@ export function Store() {
 
 ### Keyboard
 
-- Space: Toggle the switch
-- Tab: Move through the key actions, the address and the time zone
-- Escape: Close the time zone picker
+| Keys | Action |
+| --- | --- |
+| Space | Toggle the switch |
+| Tab | Move through the key actions, the address and the time zone |
+| Escape | Close the time zone picker |
 
 ### Accessibility
 
@@ -74,6 +76,8 @@ export function Store() {
 
 - React 19
 
-Related: app-directory, data-table
+### Related
+
+`app-directory` · `data-table`
 
 ---

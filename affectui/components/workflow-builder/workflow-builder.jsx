@@ -2825,24 +2825,22 @@ function Tt({
                     ? `${x.chips[0]} · ${x.chips.slice(1).join(`, `)}`
                     : void 0,
                 children: [
-                  x.chips
-                    .slice(0, x.chips.length > 3 ? 2 : 3)
-                    .map((e, t) =>
-                      (0, z.jsxs)(
-                        `span`,
-                        {
-                          className: `ui-wf-node__tag`,
-                          "data-model": t === 0 || void 0,
-                          title: t === 0 ? `Model: ${e}` : e,
-                          dir: `auto`,
-                          children: [
-                            t === 0 && (0, z.jsx)(v, { icon: he, size: 10 }),
-                            (0, z.jsx)(`span`, { children: e }),
-                          ],
-                        },
-                        `${t}-${e}`,
-                      ),
+                  x.chips.slice(0, x.chips.length > 3 ? 2 : 3).map((e, t) =>
+                    (0, z.jsxs)(
+                      `span`,
+                      {
+                        className: `ui-wf-node__tag`,
+                        "data-model": t === 0 || void 0,
+                        title: t === 0 ? `Model: ${e}` : e,
+                        dir: `auto`,
+                        children: [
+                          t === 0 && (0, z.jsx)(v, { icon: he, size: 10 }),
+                          (0, z.jsx)(`span`, { children: e }),
+                        ],
+                      },
+                      `${t}-${e}`,
                     ),
+                  ),
                   x.chips.length > 3 &&
                     (0, z.jsxs)(`span`, {
                       className: `ui-wf-node__more`,

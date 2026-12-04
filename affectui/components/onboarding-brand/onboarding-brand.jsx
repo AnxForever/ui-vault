@@ -800,19 +800,17 @@ function M({
                                     className: `ui-obw-agent__label`,
                                     children: `Also answers to`,
                                   }),
-                                  t
-                                    .slice(0, 3)
-                                    .map((e) =>
-                                      (0, f.jsx)(
-                                        `span`,
-                                        {
-                                          className: `ui-obw-tag ui-obw-tag--blue`,
-                                          title: e,
-                                          children: e,
-                                        },
-                                        e,
-                                      ),
+                                  t.slice(0, 3).map((e) =>
+                                    (0, f.jsx)(
+                                      `span`,
+                                      {
+                                        className: `ui-obw-tag ui-obw-tag--blue`,
+                                        title: e,
+                                        children: e,
+                                      },
+                                      e,
                                     ),
+                                  ),
                                   t.length > 3 &&
                                     (0, f.jsxs)(`span`, {
                                       className: `ui-obw-tag`,

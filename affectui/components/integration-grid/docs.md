@@ -2,8 +2,8 @@
 
 Honeycomb-like wall of integration logos around a bright centre tile with your product mark, fading out toward the edges
 
-- Page: https://www.affectui.com/illustrations/integration-grid
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/integration-grid
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/integration-grid.json`
 - Import: `@/components/ui/integration-grid`
 

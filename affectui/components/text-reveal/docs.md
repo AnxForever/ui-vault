@@ -2,8 +2,8 @@
 
 Text that arrives word by word or letter by letter – each piece rises out of a soft blur as it scrolls into view
 
-- Page: https://www.affectui.com/motion/text-reveal
-- Section: Motion · Text
+- Page: https://www.affectui.com/components/text-reveal
+- Section: Screens · Text
 - Install: `npx shadcn@latest add https://www.affectui.com/r/text-reveal.json`
 - Import: `@/components/ui/text-reveal`
 
@@ -59,6 +59,8 @@ export function Intro() {
 
 - React 19
 
-Related: gradient-text
+### Related
+
+`gradient-text`
 
 ---

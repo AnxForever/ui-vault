@@ -314,19 +314,17 @@ function s({ text: e, roll: t }) {
         className: `ui-pp__amount`,
         children: [
           (0, r.jsx)(`span`, { className: `ui-pp__sr`, children: e }),
-          e
-            .split(``)
-            .map((t, n) =>
-              (0, r.jsx)(
-                `span`,
-                {
-                  className: `ui-pp__digit`,
-                  "aria-hidden": `true`,
-                  children: t,
-                },
-                `${e.length - n}-${t}`,
-              ),
+          e.split(``).map((t, n) =>
+            (0, r.jsx)(
+              `span`,
+              {
+                className: `ui-pp__digit`,
+                "aria-hidden": `true`,
+                children: t,
+              },
+              `${e.length - n}-${t}`,
             ),
+          ),
         ],
       })
     : (0, r.jsx)(`span`, { className: `ui-pp__amount`, children: e });

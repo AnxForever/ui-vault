@@ -3,7 +3,7 @@
 Metric card with a multi-line chart and a tooltip that follows the pointer
 
 - Page: https://www.affectui.com/components/kpi-chart
-- Section: Components · Data display
+- Section: Screens · Data display
 - Install: `npx shadcn@latest add https://www.affectui.com/r/kpi-chart.json` (needs the Pro access key)
 - Import: `@/components/ui/kpi-chart`
 
@@ -40,6 +40,12 @@ export function Revenue() {
 }
 ```
 
+### Example: Tooltip open at rest
+
+```tsx
+<KpiChart {...props} defaultIndex={5} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -58,9 +64,11 @@ export function Revenue() {
 
 ### Keyboard
 
-- Tab: Focus the chart
-- ← / →: Move to the previous or next point
-- Esc: Close the tooltip
+| Keys | Action |
+| --- | --- |
+| Tab | Focus the chart |
+| ← / → | Move to the previous or next point |
+| Esc | Close the tooltip |
 
 ### Accessibility
 
@@ -82,6 +90,8 @@ export function Revenue() {
 
 - React 19
 
-Related: progress-tracker
+### Related
+
+`progress-tracker`
 
 ---

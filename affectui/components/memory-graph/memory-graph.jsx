@@ -1168,17 +1168,15 @@ function D({
             more: ae,
           });
         let b = c.length > t ? 5 : t;
-        (c
-          .slice(0, b)
-          .forEach((e, t) =>
-            v.push({
-              key: `t:${e.id}`,
-              kind: `tool`,
-              ref: e.id,
-              r: p(1, m[t]),
-              k: m[t],
-            }),
-          ),
+        (c.slice(0, b).forEach((e, t) =>
+          v.push({
+            key: `t:${e.id}`,
+            kind: `tool`,
+            ref: e.id,
+            r: p(1, m[t]),
+            k: m[t],
+          }),
+        ),
           c.length > b &&
             v.push({
               key: `more:tool`,
@@ -1950,31 +1948,29 @@ function D({
                                   (0, r.jsx)(`span`, {
                                     className: `ui-mg__more-logos`,
                                     "aria-hidden": `true`,
-                                    children: n
-                                      .slice(0, 3)
-                                      .map((t) =>
-                                        e.kind === `tool`
-                                          ? (0, r.jsx)(
-                                              `span`,
-                                              {
-                                                className: `ui-mg__more-logo`,
-                                                children: (0, r.jsx)(v, { t }),
-                                              },
-                                              t.id,
-                                            )
-                                          : (0, r.jsx)(
-                                              `span`,
-                                              {
-                                                className: `ui-mg__more-logo`,
-                                                children: t.artifact
-                                                  ? (0, r.jsx)(_, {
-                                                      a: t.artifact,
-                                                    })
-                                                  : g.file,
-                                              },
-                                              t.id,
-                                            ),
-                                      ),
+                                    children: n.slice(0, 3).map((t) =>
+                                      e.kind === `tool`
+                                        ? (0, r.jsx)(
+                                            `span`,
+                                            {
+                                              className: `ui-mg__more-logo`,
+                                              children: (0, r.jsx)(v, { t }),
+                                            },
+                                            t.id,
+                                          )
+                                        : (0, r.jsx)(
+                                            `span`,
+                                            {
+                                              className: `ui-mg__more-logo`,
+                                              children: t.artifact
+                                                ? (0, r.jsx)(_, {
+                                                    a: t.artifact,
+                                                  })
+                                                : g.file,
+                                            },
+                                            t.id,
+                                          ),
+                                    ),
                                   }),
                                   (0, r.jsxs)(`span`, {
                                     className: `ui-mg__more-who`,

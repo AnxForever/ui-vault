@@ -2,8 +2,8 @@
 
 A fine line grid that drifts slowly behind your content and fades out towards the edges
 
-- Page: https://www.affectui.com/motion/grid-background
-- Section: Motion · Backgrounds
+- Page: https://www.affectui.com/components/grid-background
+- Section: Screens · Backgrounds
 - Install: `npx shadcn@latest add https://www.affectui.com/r/grid-background.json`
 - Import: `@/components/ui/grid-background`
 

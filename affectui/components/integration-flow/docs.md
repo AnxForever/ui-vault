@@ -2,8 +2,8 @@
 
 Integration pills rotating along a dashed arc, each beaming its data into a central analysis hub
 
-- Page: https://www.affectui.com/illustrations/integration-flow
-- Section: Illustrations · Product scenes
+- Page: https://www.affectui.com/components/integration-flow
+- Section: Screens · Product scenes
 - Install: `npx shadcn@latest add https://www.affectui.com/r/integration-flow.json` (needs the Pro access key)
 - Import: `@/components/ui/integration-flow`
 
@@ -30,6 +30,20 @@ export function IntegrationsSection() {
     </section>
   );
 }
+```
+
+### Example: Your own integrations
+
+```tsx
+<IntegrationFlow
+  items={[
+    { name: "GitHub", mono: true, icon: <GitHubIcon /> },
+    { name: "Notion", mono: true, icon: <NotionIcon /> },
+    { name: "HubSpot", icon: <HubSpotIcon /> },
+    { name: "Stripe", icon: <StripeIcon /> },
+    { name: "Linear", icon: <LinearIcon />, title: "Webhook" },
+  ]}
+/>
 ```
 
 ### Props

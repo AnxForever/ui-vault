@@ -1,37 +1,28 @@
-# Integration Picker (Pro)
+# Integrations (Pro)
 
-Integrations page of a command menu – search, a list of services and the picked one with its connection on two tiles
+App directory with a sticky header, categories, search and connect states
 
-- Page: https://www.affectui.com/components/integration-picker
-- Section: Components · Navigation
-- Install: `npx shadcn@latest add https://www.affectui.com/r/integration-picker.json` (needs the Pro access key)
-- Import: `@/components/ui/integration-picker`
+- Page: https://www.affectui.com/screens/integrations
+- Section: Screens · App screens
+- Install: `npx shadcn@latest add https://www.affectui.com/r/integrations.json` (needs the Pro access key)
+- Import: `@/components/ui/integrations`
 
 ### When to use
 
-- The integrations step of a command menu or settings dialog
-- Letting people find a service quickly and switch it on without leaving what they're doing
+- Settings or marketplace pages that list apps to connect
+- Showing which tools are connected at a glance
 
 ### When not to use
 
-- A full marketplace with categories and many details per app – use a page instead
-- Two or three integrations – a simple list with switches is enough
+- Fewer than six apps – a simple list is enough
 
 ### Usage
 
 ```tsx
-import { IntegrationPicker } from "@/components/ui/integration-picker";
+import { IntegrationsScreen } from "@/components/ui/integrations";
 
-export function Integrations() {
-  return (
-    <IntegrationPicker
-      appName="affectUI"
-      onToggle={(id, connected) => saveIntegration(id, connected)}
-      onExplore={(id) => router.push(`/integrations/${id}`)}
-      onBack={() => setPage("root")}
-      onClose={closeMenu}
-    />
-  );
+export default function Page() {
+  return <IntegrationsScreen workspace="Acme" user={{ name: "Alex Morgan" }} onNavigate={(label) => router.push(routes[label])} />;
 }
 ```
 
@@ -39,44 +30,28 @@ export function Integrations() {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| integrations | `Integration[]` | `10 sample services` | Each { id, name, domain, category, description, features, path + color or icon, connected } |
-| appName | `string` | `"affectUI"` | Your product's name in the title, e.g. “affectUI + Linear” |
-| appIcon | `ReactNode` | `the affectUI mark` | Your product's mark on the black tile |
-| defaultSelected | `string` | `the first item` | Id of the integration that is picked first |
-| onToggle | `(id: string, connected: boolean) => void` |  | Called when an integration is switched on or off |
-| onExplore | `(id: string) => void` |  | Called by “Explore integration” |
-| onBack | `() => void` |  | Shows the back button and runs on ← in an empty search |
-| onClose | `() => void` |  | Runs on Esc in an empty search |
+| onNavigate | `(label: string) => void` |  | Called with the label of a sidebar item or project |
+| workspace | `string` | `"Acme"` | Workspace name in the sidebar |
+| user | `{ name: string; avatar?: string }` | `{ name: "Alex Morgan" }` | Account at the bottom of the sidebar |
+| loading | `boolean` |  | While your data loads: two sections of gray rows in the shape of the integrations (the shared Skeleton), so nothing jumps when the data lands |
+| empty | `boolean` |  | No integrations at all: the title, tabs, search and Request stay, the list shows “No integrations yet” with a short line and a Request integration button that opens the request form; loading wins when both are on |
 | className | `string` |  | Extra class on the root |
-
-### Keyboard
-
-- ↑ / ↓: Move through the list
-- ↵: Switch the picked integration on or off
-- Esc: Clear the search, then close
-- ←: Back to the parent page when the search is empty
-- ⌘ / /: Jump into the search from anywhere (Ctrl / on Windows)
 
 ### Accessibility
 
-- The search is a combobox that controls the list; the picked row is announced as the active option
-- The connection switch is a real switch with a label that says what it will do
-- Details update in a polite live region when the pick changes
-
-### Motion
-
-- The gray highlight glides from row to row, also across the Connected and Available groups
-- The service tile swaps in with a short blur and lift; the arrows between the tiles turn once when connected
-- While connected, a ring keeps spreading out from the tiles – paused when the picker is off screen
-- With prefers-reduced-motion everything switches instantly
+- Sidebar items, projects and the collapse toggle are real buttons with labels
+- Icons are decorative and hidden from screen readers
 
 ### Responsive
 
-- Follows its own width: below 560px the list sits above the details; the illustration and capabilities are left out
-- Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
+- Fills its container – give it the full viewport height in your app
+- Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"; colors are CSS variables on .ui-as
 
 ### Requirements
 
 - React 19
+- @hugeicons/react
+- @hugeicons/core-free-icons
+- App Shell (installed with it)
 
 ---

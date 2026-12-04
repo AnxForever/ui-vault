@@ -3,7 +3,7 @@
 Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
 
 - Page: https://www.affectui.com/components/combobox
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/combobox.json` (needs the Pro access key)
 - Import: `@/components/ui/combobox`
 
@@ -45,6 +45,27 @@ export function Reviewers() {
 }
 ```
 
+### Example: Labels with color dots, new ones on the fly
+
+```tsx
+<Combobox
+  label="Labels"
+  options={[
+    { value: "bug", label: "Bug", color: "#e5484d" },
+    { value: "feature", label: "Feature", color: "#2f6bff" },
+    { value: "docs", label: "Docs", color: "#8f8f8f" },
+  ]}
+  creatable
+  onCreate={(text) => ({ value: text.toLowerCase(), label: text, color: "#b5b5b5" })}
+/>
+```
+
+### Example: Single choice
+
+```tsx
+<Combobox label="Owner" multiple={false} options={people} defaultValue={["sara"]} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -66,11 +87,13 @@ export function Reviewers() {
 
 ### Keyboard
 
-- ↑ / ↓: Open the list, then move between rows
-- ↵: Pick or unpick the active row (or create)
-- ⌫: In the empty field: highlight the last chip, press again to remove it
-- Esc: Close the list; when closed, clear the typed text
-- Tab: Close the list and move on
+| Keys | Action |
+| --- | --- |
+| ↑ / ↓ | Open the list, then move between rows |
+| ↵ | Pick or unpick the active row (or create) |
+| ⌫ | In the empty field: highlight the last chip, press again to remove it |
+| Esc | Close the list; when closed, clear the typed text |
+| Tab | Close the list and move on |
 
 ### Accessibility
 
@@ -97,6 +120,8 @@ export function Reviewers() {
 
 - React 19
 
-Related: filter-menu, command-menu, integration-picker
+### Related
+
+`filter-menu` · `command-menu` · `integration-picker`
 
 ---

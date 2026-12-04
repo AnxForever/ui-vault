@@ -1,9 +1,9 @@
 # Agent Queue (Pro)
 
-The work waiting for your agents, and how fast it moves – jobs drop into a live queue, glide into free worker slots as growing bars and land in Done or Failed, while a depth chart shows the backlog build up when a rate limit pauses the workers and drain when they resume
+The work waiting for your agents, and how fast it moves – jobs glide into worker slots and land in Done or Failed, while a depth chart shows the backlog build up and drain
 
 - Page: https://www.affectui.com/components/agent-queue
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-queue.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-queue`
 
@@ -43,6 +43,40 @@ export function Jobs() {
 }
 ```
 
+### Example: A rate limit
+
+```tsx
+// While a limit is active the workers show as paused, with a countdown; the chart shades the stretch
+<AgentQueue jobs={jobs} workers={workers} rateLimits={[{ from: hitAt, until: hitAt + 12_000, label: "429 from the model API" }]} />
+```
+
+### Example: Pause and the number of workers
+
+```tsx
+<AgentQueue
+  jobs={jobs}
+  workers={workers}
+  paused={paused}
+  onPausedChange={setPaused}
+  onConcurrencyChange={(n) => setWorkers(pool.slice(0, n))}
+  maxConcurrency={pool.length}
+/>
+```
+
+### Example: Actions on a job
+
+```tsx
+// Shown in a job's pinned card
+<AgentQueue jobs={jobs} workers={workers} onPromote={(job) => promote(job.id)} onCancel={(job) => cancel(job.id)} />
+```
+
+### Example: Only the recent jobs
+
+```tsx
+// Keep finished jobs for as long as the chart looks back – and pass the totals for Done and Failed
+<AgentQueue jobs={recent} workers={workers} window={5 * 60_000} totals={{ done, failed }} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -69,10 +103,12 @@ export function Jobs() {
 
 ### Keyboard
 
-- Tab: Moves into the jobs (one job is in the tab order), then to the card's buttons
-- ArrowUp / ArrowDown / ArrowLeft / ArrowRight: Walks through the running jobs, slot by slot, then the queue from the front; Home and End jump to the ends
-- Enter / Space: Pins or closes the focused job's card
-- Esc: Closes the card
+| Keys | Action |
+| --- | --- |
+| Tab | Moves into the jobs (one job is in the tab order), then to the card's buttons |
+| ArrowUp / ArrowDown / ArrowLeft / ArrowRight | Walks through the running jobs, slot by slot, then the queue from the front; Home and End jump to the ends |
+| Enter / Space | Pins or closes the focused job's card |
+| Esc | Closes the card |
 
 ### Accessibility
 
@@ -99,7 +135,7 @@ export function Jobs() {
 - The four numbers wrap to two columns; under 440px Pause and the stepper get a row of their own
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass the whole list every time something changes – ids keep jobs in place and every change glides
 - All times are on one clock – epoch ms, or your own (then pass now)
@@ -113,6 +149,8 @@ export function Jobs() {
 
 - React 19
 
-Related: agent-lanes, delegate-board, agent-inbox, trace-waterfall
+### Related
+
+`agent-lanes` · `delegate-board` · `agent-inbox` · `trace-waterfall`
 
 ---

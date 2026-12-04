@@ -3,7 +3,7 @@
 Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 
 - Page: https://www.affectui.com/components/agent-tree
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-tree.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-tree`
 
@@ -38,6 +38,20 @@ export function Run() {
 }
 ```
 
+### Example: Fold finished branches
+
+```tsx
+// Done branches fold to one line ("+2") – the cost of the whole branch stays on the card
+const [folded, setFolded] = useState<string[]>([]);
+<AgentTree root={run} collapsed={folded} onCollapsedChange={setFolded} />
+```
+
+### Example: Credits instead of dollars
+
+```tsx
+<AgentTree root={run} formatCost={(n) => `${Math.round(n * 100)} credits`} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -57,9 +71,11 @@ export function Run() {
 
 ### Keyboard
 
-- Tab: Moves between the fold buttons – and the cards, when onSelect is set
-- Enter: On a card: selects it (onSelect)
-- Enter / Space: Folds or opens the focused branch
+| Keys | Action |
+| --- | --- |
+| Tab | Moves between the fold buttons – and the cards, when onSelect is set |
+| Enter | On a card: selects it (onSelect) |
+| Enter / Space | Folds or opens the focused branch |
 
 ### Accessibility
 
@@ -84,7 +100,7 @@ export function Run() {
 - The connectors are measured from the cards, so any width or zoom works
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass the whole tree every time something changes – ids keep the cards in place, new ids grow in with a drawn connector
 - cost is the agent's own spend; the component adds the children up, so don't pre-sum it
@@ -96,6 +112,8 @@ export function Run() {
 
 - React 19
 
-Related: agent-lanes, agent-plan, delegate-board, agent-steering
+### Related
+
+`agent-lanes` · `agent-plan` · `delegate-board` · `agent-steering`
 
 ---

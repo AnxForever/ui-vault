@@ -2,8 +2,8 @@
 
 Kanban board with drag and drop, quick add, a detail panel, search, label filters and a compact view
 
-- Page: https://www.affectui.com/blocks/task-board
-- Section: Blocks · Productivity
+- Page: https://www.affectui.com/components/task-board
+- Section: Screens · Productivity
 - Install: `npx shadcn@latest add https://www.affectui.com/r/task-board.json` (needs the Pro access key)
 - Import: `@/components/ui/task-board`
 
@@ -49,13 +49,18 @@ export function Sprint({ tasks }) {
 
 ### Keyboard
 
-- Tab: Move through the toolbar, columns and cards
-- Enter / Space: Open the focused card in the detail panel
-- Escape: Close the detail panel or cancel a new task
+| Keys | Action |
+| --- | --- |
+| Tab | Move through the toolbar, columns and cards; inside the open panel, Tab stays in the panel |
+| Enter / Space | Open the focused card in the detail panel |
+| ↑ / ↓ | On the filter button: open the label menu; in the menu: move between labels, Home and End jump to the ends |
+| ← / → | In the panel's status and priority: pick the previous or next one – this moves the card to another column without dragging |
+| Enter | In a new task: add it and put focus on the new card |
+| Escape | Close the menu or the detail panel and return focus to its button or card, or cancel a new task and return to its + |
 
 ### Accessibility
 
-- Every card is focusable and opens a panel where status, priority, labels and assignee are plain toggle buttons – no dragging needed
+- Every card is focusable and opens a dialog panel where status and priority are radio groups (one Tab stop, arrow keys) and labels and assignee are toggle buttons – no dragging needed; deleting a card moves focus to its neighbour
 - The star, compact view and filter are pressed or checked toggles; the breadcrumb marks the current page
 
 ### Motion

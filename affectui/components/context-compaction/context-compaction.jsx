@@ -769,29 +769,27 @@ function _({
                           s.length > 0 &&
                             (0, r.jsx)(`ul`, {
                               className: `ui-cpx__card-list`,
-                              children: s
-                                .slice(0, 8)
-                                .map((e) =>
-                                  (0, r.jsxs)(
-                                    `li`,
-                                    {
-                                      style: { "--ui-cpx-c": i[e.kind].color },
-                                      children: [
-                                        Y(e.kind, e.label),
-                                        (0, r.jsx)(`span`, {
-                                          className: `ui-cpx__card-name`,
-                                          dir: `auto`,
-                                          children: e.label || i[e.kind].name,
-                                        }),
-                                        (0, r.jsx)(`span`, {
-                                          className: `ui-cpx__card-num`,
-                                          children: a(e.tokens),
-                                        }),
-                                      ],
-                                    },
-                                    e.id,
-                                  ),
+                              children: s.slice(0, 8).map((e) =>
+                                (0, r.jsxs)(
+                                  `li`,
+                                  {
+                                    style: { "--ui-cpx-c": i[e.kind].color },
+                                    children: [
+                                      Y(e.kind, e.label),
+                                      (0, r.jsx)(`span`, {
+                                        className: `ui-cpx__card-name`,
+                                        dir: `auto`,
+                                        children: e.label || i[e.kind].name,
+                                      }),
+                                      (0, r.jsx)(`span`, {
+                                        className: `ui-cpx__card-num`,
+                                        children: a(e.tokens),
+                                      }),
+                                    ],
+                                  },
+                                  e.id,
                                 ),
+                              ),
                             }),
                           s.length > 8 &&
                             (0, r.jsxs)(`span`, {
@@ -822,24 +820,22 @@ function _({
                           }),
                           (0, r.jsx)(`ul`, {
                             className: `ui-cpx__card-apps`,
-                            children: e
-                              .slice(0, 24)
-                              .map((e) =>
-                                (0, r.jsxs)(
-                                  `li`,
-                                  {
-                                    children: [
-                                      (0, r.jsx)(ie, { app: e }),
-                                      (0, r.jsx)(`span`, {
-                                        className: `ui-cpx__card-name`,
-                                        dir: `auto`,
-                                        children: e.name,
-                                      }),
-                                    ],
-                                  },
-                                  e.name,
-                                ),
+                            children: e.slice(0, 24).map((e) =>
+                              (0, r.jsxs)(
+                                `li`,
+                                {
+                                  children: [
+                                    (0, r.jsx)(ie, { app: e }),
+                                    (0, r.jsx)(`span`, {
+                                      className: `ui-cpx__card-name`,
+                                      dir: `auto`,
+                                      children: e.name,
+                                    }),
+                                  ],
+                                },
+                                e.name,
                               ),
+                            ),
                           }),
                           t > Math.min(e.length, 24) &&
                             (0, r.jsxs)(`span`, {

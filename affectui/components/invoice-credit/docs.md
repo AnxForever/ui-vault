@@ -2,8 +2,8 @@
 
 An invoice and its credit note stacked like paper – switch between them, pick lines to credit, adjust amounts and issue
 
-- Page: https://www.affectui.com/blocks/invoice-credit
-- Section: Blocks · Billing
+- Page: https://www.affectui.com/components/invoice-credit
+- Section: Screens · Billing
 - Install: `npx shadcn@latest add https://www.affectui.com/r/invoice-credit.json` (needs the Pro access key)
 - Import: `@/components/ui/invoice-credit`
 
@@ -51,12 +51,18 @@ export function Billing() {
 
 ### Keyboard
 
-- Tab: Moves through the switch, the actions, every line and amount
-- Enter: Confirms an amount
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through the switch (one stop), the actions, every line and amount |
+| ← / → | On the switch: moves between Invoice and Credit note |
+| Home / End | On the switch: jumps to Invoice or Credit note |
+| Space | Picks or drops a line to credit |
+| Enter | Confirms an amount |
+| Esc | In an amount: throws the typed amount away |
 
 ### Accessibility
 
-- The switch is a tablist; the sheet in the back is hidden from screen readers and can't be focused
+- The switch is a tablist with one tab stop and its sheets are tabpanels; buttons that send you to the other sheet move focus to its tab, and Issue and Edit hand focus to each other; the sheet in the back is hidden from screen readers and can't be focused
 - Credit lines are checkboxes with labels; amounts are labelled per line and stay within the line total
 
 ### Motion

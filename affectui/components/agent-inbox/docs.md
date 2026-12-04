@@ -1,9 +1,9 @@
 # Agent Inbox (Pro)
 
-All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place
+All your background agent tasks in one calm list – live status tags, filter tabs, and rows that unfold to the last steps with Approve, Reject, Retry or Open
 
 - Page: https://www.affectui.com/components/agent-inbox
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-inbox.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-inbox`
 
@@ -50,6 +50,29 @@ export function Tasks() {
 }
 ```
 
+### Example: Wired to your task queue
+
+```tsx
+const { tasks, approve, reject, retry } = useAgentTasks();
+
+<AgentInbox
+  tasks={tasks}
+  // With handlers the board shows exactly what you pass – update the status and the card moves on its own
+  onApprove={(task) => approve(task.id)}
+  onReject={(task) => reject(task.id)}
+  onRetry={(task) => retry(task.id)}
+  onOpen={(task) => router.push(`/tasks/${task.id}`)}
+  title="Background tasks"
+/>
+```
+
+### Example: As a list in a side panel
+
+```tsx
+// Narrow containers get the list on their own – or pick it
+<AgentInbox tasks={initialTasks} defaultView="list" />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -68,9 +91,11 @@ export function Tasks() {
 
 ### Keyboard
 
-- Tab: Through the layout switch, the cards and the buttons inside an open card
-- Enter / Space: Opens or closes a card, presses Approve, Reject, Retry or Open
-- Esc: Closes the open card and puts focus back on it
+| Keys | Action |
+| --- | --- |
+| Tab | Through the layout switch, the cards and the buttons inside an open card |
+| Enter / Space | Opens or closes a card, presses Approve, Reject, Retry or Open |
+| Esc | Closes the open card and puts focus back on it |
 
 ### Accessibility
 
@@ -91,7 +116,7 @@ export function Tasks() {
 - Touch screens: taller cards and buttons
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass startedAt for running and waiting tasks so the clock ticks; pass elapsed for finished ones
 - Columns: Needs you holds waiting and failed tasks, then Running and Done; inside a column the cards keep your order
@@ -102,6 +127,8 @@ export function Tasks() {
 
 - React 19
 
-Related: approval-card, agent-plan, tool-call-card, decision-inbox
+### Related
+
+`approval-card` · `agent-plan` · `tool-call-card` · `decision-inbox`
 
 ---

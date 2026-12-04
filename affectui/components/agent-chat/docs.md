@@ -1,4 +1,4 @@
-# Agent Chat (Pro)
+# AI Chat / Agents (Pro)
 
 Chat with an orchestrating agent, the agents at work, and a brief to fill in beside it
 
@@ -33,10 +33,14 @@ export default function Page() {
 | onNavigate | `(label: string) => void` |  | Called with the label of a sidebar item |
 | workspace | `string` | `"Acme"` | Workspace name in the sidebar |
 | user | `{ name: string; avatar?: string }` | `{ name: "Alex Morgan" }` | Account at the bottom of the sidebar |
+| loading | `boolean` |  | While the chat opens from history: the chat's name, the thread (your message, the answer's lines, the agents at work) and the brief's sections show gray placeholders in the shape of the real ones (the shared Skeleton), so nothing jumps when the data lands; the composer stays and sending waits |
+| empty | `boolean` |  | No chat yet: the sidebar lists no chats, the thread shows “No chats yet” with a short line and a Start a chat button (onNavigate("New chat")), and the brief’s Brief, Assets and Activity each say what will show up there; the composer stays and sending waits; loading wins when both are on |
 | className | `string` |  | Extra class on the root |
 
 ### Accessibility
 
+- The brief is the first tab of the App Shell's work area; its Files – brand-guide.md, launch-budget.csv and the product-photos folder – open in tabs of their own, in the shared viewers (a document to write in, a sheet with formulas, a folder with Quick Look); + opens a New tab with them under Suggested
+- The tabs are a tablist – ← → move, Delete closes the focused tab, every × is labelled; closing the last folds the work area and the brief comes back when it opens again
 - Sidebar items, tabs and toolbar actions are real buttons with labels
 - Icons are decorative and hidden from screen readers
 
@@ -50,6 +54,6 @@ export default function Page() {
 - React 19
 - @hugeicons/react
 - @hugeicons/core-free-icons
-- App Shell, Assistant Home (for its composer) and Button (installed with it)
+- App Shell, AI Chat / Start (for its chat thread), Chat Composer, Thinking State and Button (installed with it)
 
 ---

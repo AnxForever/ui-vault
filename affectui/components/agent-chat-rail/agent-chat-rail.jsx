@@ -2550,26 +2550,24 @@ function Ke({
               {
                 className: `ui-th-text`,
                 dir: `auto`,
-                children: t.text
-                  .split(/\n{2,}/)
-                  .map((t, n, r) =>
-                    (0, w.jsxs)(
-                      `p`,
-                      {
-                        children: [
-                          t,
-                          e.streaming &&
-                            i === u &&
-                            n === r.length - 1 &&
-                            (0, w.jsx)(`span`, {
-                              className: `ui-th-caret`,
-                              "aria-hidden": `true`,
-                            }),
-                        ],
-                      },
-                      n,
-                    ),
+                children: t.text.split(/\n{2,}/).map((t, n, r) =>
+                  (0, w.jsxs)(
+                    `p`,
+                    {
+                      children: [
+                        t,
+                        e.streaming &&
+                          i === u &&
+                          n === r.length - 1 &&
+                          (0, w.jsx)(`span`, {
+                            className: `ui-th-caret`,
+                            "aria-hidden": `true`,
+                          }),
+                      ],
+                    },
+                    n,
                   ),
+                ),
               },
               d,
             );
@@ -3384,20 +3382,18 @@ function ot({
         e.facts.length > 0 &&
         (0, w.jsx)(`dl`, {
           className: `ui-th-dock__facts`,
-          children: e.facts
-            .slice(0, 3)
-            .map((e) =>
-              (0, w.jsxs)(
-                `div`,
-                {
-                  children: [
-                    (0, w.jsx)(`dt`, { children: e.label }),
-                    (0, w.jsx)(`dd`, { dir: `auto`, children: e.value }),
-                  ],
-                },
-                e.label,
-              ),
+          children: e.facts.slice(0, 3).map((e) =>
+            (0, w.jsxs)(
+              `div`,
+              {
+                children: [
+                  (0, w.jsx)(`dt`, { children: e.label }),
+                  (0, w.jsx)(`dd`, { dir: `auto`, children: e.value }),
+                ],
+              },
+              e.label,
             ),
+          ),
         }),
       (0, w.jsx)(`div`, {
         className: g ? `ui-th-dock__tiles` : `ui-th-dock__rows`,

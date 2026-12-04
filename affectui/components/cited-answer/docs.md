@@ -3,7 +3,7 @@
 An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
 
 - Page: https://www.affectui.com/components/cited-answer
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/cited-answer.json` (needs the Pro access key)
 - Import: `@/components/ui/cited-answer`
 
@@ -46,6 +46,35 @@ export function Answer() {
 }
 ```
 
+### Example: From your model's citations
+
+```tsx
+// Most APIs return text blocks with the passages they cite – map them onto segments
+const segments = blocks.map((b) => ({
+  text: b.text,
+  cite: b.citations?.map((c) => c.sourceId),
+}));
+
+<CitedAnswer
+  segments={segments}
+  sources={sources}
+  pagesRead={searchResults.length}
+  onOpenSource={(s) => openSidePanel(s.url)}
+  action={{ label: "Follow up", onClick: focusComposer }}
+/>
+```
+
+### Example: Start with a source open, track what people check
+
+```tsx
+<CitedAnswer
+  segments={segments}
+  sources={sources}
+  defaultOpen="caching"
+  onPreviewChange={(id) => id && track("source_previewed", { id })}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -61,10 +90,12 @@ export function Answer() {
 
 ### Keyboard
 
-- Tab: Through the citation markers in reading order, the preview's buttons, the source chips and the action
-- Enter / Space: Opens or closes the preview of a marker or chip
-- ← / → / Home / End: Move between the source chips
-- Esc: Closes the preview and puts focus on its chip
+| Keys | Action |
+| --- | --- |
+| Tab | Through the citation markers in reading order, the preview's buttons, the source chips and the action |
+| Enter / Space | Opens or closes the preview of a marker or chip |
+| ← / → / Home / End | Move between the source chips |
+| Esc | Closes the preview and puts focus on its chip |
 
 ### Accessibility
 
@@ -86,7 +117,7 @@ export function Answer() {
 - Touch screens: larger hit areas around the markers and taller chips and buttons
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Numbers come from the order of sources, not from the text – cite by id, and reorder sources to renumber
 - The last word of a cited sentence stays on the line with its markers, so a marker never starts a line on its own
@@ -98,6 +129,8 @@ export function Answer() {
 
 - React 19
 
-Related: ai-answer, tool-call-card, thinking-state
+### Related
+
+`ai-answer` · `tool-call-card` · `thinking-state`
 
 ---

@@ -2,8 +2,8 @@
 
 Slim gradient panels with one open product screen in the middle – pick a panel and it glides open
 
-- Page: https://www.affectui.com/blocks/agent-gallery
-- Section: Blocks · Feature sections
+- Page: https://www.affectui.com/components/agent-gallery
+- Section: Screens · Feature sections
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-gallery.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-gallery`
 
@@ -39,8 +39,10 @@ export function AgentsSection() {
 
 ### Keyboard
 
-- ← / →: With focus in the panels, opens the previous or next one
-- Tab: Moves through the side panels and the arrow buttons
+| Keys | Action |
+| --- | --- |
+| ← / → | With focus in the panels, opens the previous or next one |
+| Tab | Moves through the side panels and the arrow buttons |
 
 ### Accessibility
 

@@ -500,36 +500,34 @@ function f({
                   role: `group`,
                   "aria-label": `Agents – Enter opens an agent's card`,
                   children: [
-                    e
-                      .slice(1)
-                      .map((e, t) =>
-                        (0, r.jsxs)(
-                          `span`,
-                          {
-                            className: `ui-hr__seg`,
-                            "data-lit": De(t) ? `` : void 0,
-                            style: { "--i": t },
-                            "aria-hidden": `true`,
-                            children: [
-                              (0, r.jsx)(`span`, { className: `ui-hr__fill` }),
-                              De(t) &&
-                                (0, r.jsx)(`span`, {
+                    e.slice(1).map((e, t) =>
+                      (0, r.jsxs)(
+                        `span`,
+                        {
+                          className: `ui-hr__seg`,
+                          "data-lit": De(t) ? `` : void 0,
+                          style: { "--i": t },
+                          "aria-hidden": `true`,
+                          children: [
+                            (0, r.jsx)(`span`, { className: `ui-hr__fill` }),
+                            De(t) &&
+                              (0, r.jsx)(`span`, {
+                                className: `ui-hr__spark`,
+                              }),
+                            t === Oe &&
+                              (0, r.jsx)(
+                                `span`,
+                                {
                                   className: `ui-hr__spark`,
-                                }),
-                              t === Oe &&
-                                (0, r.jsx)(
-                                  `span`,
-                                  {
-                                    className: `ui-hr__spark`,
-                                    "data-burst": ``,
-                                  },
-                                  N,
-                                ),
-                            ],
-                          },
-                          t,
-                        ),
+                                  "data-burst": ``,
+                                },
+                                N,
+                              ),
+                          ],
+                        },
+                        t,
                       ),
+                    ),
                     e.map((e, t) => {
                       let n = ue(t);
                       return (0, r.jsxs)(

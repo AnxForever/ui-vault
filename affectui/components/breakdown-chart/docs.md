@@ -3,7 +3,7 @@
 Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 
 - Page: https://www.affectui.com/components/breakdown-chart
-- Section: Components · Data display
+- Section: Screens · Data display
 - Install: `npx shadcn@latest add https://www.affectui.com/r/breakdown-chart.json` (needs the Pro access key)
 - Import: `@/components/ui/breakdown-chart`
 
@@ -51,9 +51,11 @@ export function Sprint({ tasks }) {
 
 ### Keyboard
 
-- Tab: Move through the pickers, the bars and the legend
-- ↑ / ↓: Move through an open picker
-- Escape: Close a picker
+| Keys | Action |
+| --- | --- |
+| Tab | Move through the pickers, the bars and the legend |
+| ↑ / ↓ | Move through an open picker |
+| Escape | Close a picker |
 
 ### Accessibility
 
@@ -74,6 +76,8 @@ export function Sprint({ tasks }) {
 
 - React 19
 
-Related: kpi-chart, data-table, change-summary
+### Related
+
+`kpi-chart` · `data-table` · `change-summary`
 
 ---

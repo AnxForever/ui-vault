@@ -1,9 +1,9 @@
 # Model Picker (Pro)
 
-The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, while the tray rolls the first-token time and price
+The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, with first-token time and price
 
 - Page: https://www.affectui.com/components/model-picker
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/model-picker.json` (needs the Pro access key)
 - Import: `@/components/ui/model-picker`
 
@@ -40,6 +40,38 @@ export function ComposerToolbar() {
 }
 ```
 
+### Example: Wired to your chat settings
+
+```tsx
+const [settings, setSettings] = useState({ model: "sonnet", thinking: false, effort: "medium", web: true });
+
+<ModelPicker
+  models={models}
+  value={settings.model}
+  onChange={(model) => setSettings((s) => ({ ...s, model }))}
+  thinking={settings.thinking}
+  onThinkingChange={(thinking) => setSettings((s) => ({ ...s, thinking }))}
+  effort={settings.effort}
+  onEffortChange={(effort) => setSettings((s) => ({ ...s, effort }))}
+  webSearch={settings.web}
+  onWebSearchChange={(web) => setSettings((s) => ({ ...s, web }))}
+/>
+```
+
+### Example: Composer at the bottom, with a router option
+
+```tsx
+<ModelPicker
+  side="top"
+  align="end"
+  models={[
+    { id: "auto", name: "Auto", description: "Picks a model per message", icon: <SparkleIcon /> },
+    ...models,
+  ]}
+  defaultValue="auto"
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -66,12 +98,14 @@ export function ComposerToolbar() {
 
 ### Keyboard
 
-- Enter / Space / ↓: On the trigger: opens the menu and moves into the model list
-- ↑ / ↓ / Home / End: In the list: moves between models – the tray follows
-- Enter / Space: In the list: picks the model and closes the menu
-- Tab: From the list to Extended thinking, Effort and Web search
-- ← / →: In Effort: Low, Medium, High
-- Esc: Closes the menu and returns to the trigger
+| Keys | Action |
+| --- | --- |
+| Enter / Space / ↓ | On the trigger: opens the menu and moves into the model list |
+| ↑ / ↓ / Home / End | In the list: moves between models – the tray follows |
+| Enter / Space | In the list: picks the model and closes the menu |
+| Tab | From the list to Extended thinking, Effort and Web search |
+| ← / → | In Effort: Low, Medium, High |
+| Esc | Closes the menu and returns to the trigger |
 
 ### Accessibility
 
@@ -94,7 +128,7 @@ export function ComposerToolbar() {
 - Touch screens: taller trigger, rows, switches and effort buttons; the key hints are hidden
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - The menu is positioned absolutely from the trigger – keep the composer's overflow visible, or the menu gets cut
 - Pick side="top" when the composer sits at the bottom of the viewport, and align="end" when the trigger is on the right
@@ -105,6 +139,8 @@ export function ComposerToolbar() {
 
 - React 19
 
-Related: chat-composer, combobox, segmented-control, context-window
+### Related
+
+`chat-composer` · `combobox` · `segmented-control` · `context-window`
 
 ---

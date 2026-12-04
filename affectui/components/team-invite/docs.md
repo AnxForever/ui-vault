@@ -2,8 +2,8 @@
 
 Connected teammates – a cursor drags a new one into the empty slot, the line turns solid and they go online
 
-- Page: https://www.affectui.com/illustrations/team-invite
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/team-invite
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/team-invite.json`
 - Import: `@/components/ui/team-invite`
 

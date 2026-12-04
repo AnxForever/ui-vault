@@ -2,8 +2,8 @@
 
 World map with one highlighted continent and a pastel band along its coastline, switchable between all six
 
-- Page: https://www.affectui.com/illustrations/world-map
-- Section: Illustrations · Maps
+- Page: https://www.affectui.com/components/world-map
+- Section: Screens · Maps
 - Install: `npx shadcn@latest add https://www.affectui.com/r/world-map.json` (needs the Pro access key)
 - Import: `@/components/ui/world-map`
 
@@ -31,6 +31,21 @@ export function MarketSection() {
 }
 ```
 
+### Example: Start on another continent
+
+```tsx
+<WorldMap defaultContinent="asia" />
+```
+
+### Example: Controlled, without the menu
+
+```tsx
+const [continent, setContinent] = useState<Continent>("africa");
+
+<WorldMap continent={continent} showSwitcher={false} />
+<button onClick={() => setContinent("oceania")}>Oceania</button>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -44,11 +59,13 @@ export function MarketSection() {
 
 ### Keyboard
 
-- Enter / Space: On the menu button: open the continent list. In the list: pick the highlighted continent
-- ArrowDown / ArrowUp: On the menu button: open the list. In the list: move through the continents
-- Home / End: Jump to the first or last continent
-- Escape: Close the list and return focus to the menu button
-- Tab: Close the list and move on
+| Keys | Action |
+| --- | --- |
+| Enter / Space | On the menu button: open the continent list. In the list: pick the highlighted continent |
+| ArrowDown / ArrowUp | On the menu button: open the list. In the list: move through the continents |
+| Home / End | Jump to the first or last continent |
+| Escape | Close the list and return focus to the menu button |
+| Tab | Close the list and move on |
 
 ### Accessibility
 

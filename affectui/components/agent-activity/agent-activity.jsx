@@ -9336,35 +9336,30 @@ function Lr({ entry: e, artifact: t, inside: n, onClose: r }) {
                     className: `ui-asw-ql__sheet`,
                     children: (0, Y.jsx)(`table`, {
                       children: (0, Y.jsx)(`tbody`, {
-                        children: a
-                          .slice(0, 8)
-                          .map((e, t) =>
-                            (0, Y.jsx)(
-                              `tr`,
-                              {
-                                "data-head": t === 0 || void 0,
-                                children: e
-                                  .slice(0, 6)
-                                  .map((e, n) =>
-                                    (0, Y.jsx)(
-                                      `td`,
-                                      {
-                                        "data-num":
-                                          typeof o(t, n) == `number` || void 0,
-                                        children: lr(
-                                          e,
-                                          o(t, n),
-                                          i.sheet?.styles?.[`${t}:${n}`]
-                                            ?.format,
-                                        ),
-                                      },
-                                      n,
+                        children: a.slice(0, 8).map((e, t) =>
+                          (0, Y.jsx)(
+                            `tr`,
+                            {
+                              "data-head": t === 0 || void 0,
+                              children: e.slice(0, 6).map((e, n) =>
+                                (0, Y.jsx)(
+                                  `td`,
+                                  {
+                                    "data-num":
+                                      typeof o(t, n) == `number` || void 0,
+                                    children: lr(
+                                      e,
+                                      o(t, n),
+                                      i.sheet?.styles?.[`${t}:${n}`]?.format,
                                     ),
-                                  ),
-                              },
-                              t,
-                            ),
+                                  },
+                                  n,
+                                ),
+                              ),
+                            },
+                            t,
                           ),
+                        ),
                       }),
                     }),
                   })

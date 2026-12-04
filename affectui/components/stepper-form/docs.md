@@ -3,7 +3,7 @@
 A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state
 
 - Page: https://www.affectui.com/components/stepper-form
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/stepper-form.json` (needs the Pro access key)
 - Import: `@/components/ui/stepper-form`
 
@@ -106,10 +106,12 @@ export function Onboarding() {
 
 ### Keyboard
 
-- ↵: Continues (in a chip field: adds the typed entry first, Continue when it's empty)
-- Tab: Moves through the fields, then Back and Continue
-- ← / →: In the plan cards: moves and selects; ↵ picks and continues
-- , / ⌫: In a chip field: comma adds, Backspace in the empty field removes the last chip
+| Keys | Action |
+| --- | --- |
+| ↵ | Continues (in a chip field: adds the typed entry first, Continue when it's empty) |
+| Tab | Moves through the fields, then Back and Continue |
+| ← / → | In the plan cards: moves and selects; ↵ picks and continues |
+| , / ⌫ | In a chip field: comma adds, Backspace in the empty field removes the last chip |
 
 ### Accessibility
 
@@ -139,6 +141,8 @@ export function Onboarding() {
 
 - React 19
 
-Related: setup-guide, progress-tracker, combobox, segmented-control
+### Related
+
+`setup-guide` · `progress-tracker` · `combobox` · `segmented-control`
 
 ---

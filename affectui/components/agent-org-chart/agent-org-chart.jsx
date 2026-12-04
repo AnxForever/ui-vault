@@ -412,23 +412,21 @@ function se({
         className: `ui-aoc__tiles`,
         "aria-hidden": `true`,
         children: [
-          e
-            .slice(0, t)
-            .map((e, n) =>
-              (0, r.jsx)(
-                `span`,
-                {
-                  className: `ui-aoc__tile`,
-                  style: { zIndex: t - n },
-                  children:
-                    e.logo ??
-                    (0, r.jsx)(`b`, {
-                      children: Array.from(g(e.name))[0]?.toUpperCase(),
-                    }),
-                },
-                `${e.name}-${n}`,
-              ),
+          e.slice(0, t).map((e, n) =>
+            (0, r.jsx)(
+              `span`,
+              {
+                className: `ui-aoc__tile`,
+                style: { zIndex: t - n },
+                children:
+                  e.logo ??
+                  (0, r.jsx)(`b`, {
+                    children: Array.from(g(e.name))[0]?.toUpperCase(),
+                  }),
+              },
+              `${e.name}-${n}`,
             ),
+          ),
           e.length > t &&
             (0, r.jsxs)(`span`, {
               className: `ui-aoc__more`,
@@ -1013,24 +1011,22 @@ function se({
               }),
               (0, r.jsx)(`ul`, {
                 className: `ui-aoc__pop-tools`,
-                children: u
-                  .slice(0, 8)
-                  .map((e, t) =>
-                    (0, r.jsxs)(
-                      `li`,
-                      {
-                        children: [
-                          Ke([e], 1),
-                          (0, r.jsx)(`span`, {
-                            className: `ui-aoc__pop-item`,
-                            dir: `auto`,
-                            children: g(e.name),
-                          }),
-                        ],
-                      },
-                      `${e.name}-${t}`,
-                    ),
+                children: u.slice(0, 8).map((e, t) =>
+                  (0, r.jsxs)(
+                    `li`,
+                    {
+                      children: [
+                        Ke([e], 1),
+                        (0, r.jsx)(`span`, {
+                          className: `ui-aoc__pop-item`,
+                          dir: `auto`,
+                          children: g(e.name),
+                        }),
+                      ],
+                    },
+                    `${e.name}-${t}`,
                   ),
+                ),
               }),
               u.length > 8 &&
                 (0, r.jsxs)(`span`, {
@@ -1051,36 +1047,34 @@ function se({
               }),
               (0, r.jsx)(`ul`, {
                 className: `ui-aoc__pop-list`,
-                children: a
-                  .slice(0, 5)
-                  .map((e) =>
-                    (0, r.jsxs)(
-                      `li`,
-                      {
-                        children: [
-                          Q(e, `tiny`),
-                          (0, r.jsx)(`span`, {
-                            className: `ui-aoc__pop-item`,
-                            dir: `auto`,
-                            children: Z(e),
-                          }),
-                          e.logo
-                            ? (0, r.jsx)(`span`, {
-                                className: `ui-aoc__logo`,
-                                "aria-hidden": `true`,
-                                children: e.logo,
-                              })
-                            : null,
-                          (0, r.jsx)(`span`, {
-                            className: `ui-aoc__status`,
-                            "data-status": M(e),
-                            children: l[M(e)],
-                          }),
-                        ],
-                      },
-                      e.id,
-                    ),
+                children: a.slice(0, 5).map((e) =>
+                  (0, r.jsxs)(
+                    `li`,
+                    {
+                      children: [
+                        Q(e, `tiny`),
+                        (0, r.jsx)(`span`, {
+                          className: `ui-aoc__pop-item`,
+                          dir: `auto`,
+                          children: Z(e),
+                        }),
+                        e.logo
+                          ? (0, r.jsx)(`span`, {
+                              className: `ui-aoc__logo`,
+                              "aria-hidden": `true`,
+                              children: e.logo,
+                            })
+                          : null,
+                        (0, r.jsx)(`span`, {
+                          className: `ui-aoc__status`,
+                          "data-status": M(e),
+                          children: l[M(e)],
+                        }),
+                      ],
+                    },
+                    e.id,
                   ),
+                ),
               }),
               a.length > 5 &&
                 (0, r.jsxs)(`span`, {

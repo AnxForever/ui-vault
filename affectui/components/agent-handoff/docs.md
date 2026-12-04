@@ -3,7 +3,7 @@
 A task passed from agent to agent like a relay – at every handoff what went along to the next one, and what got lost on the way
 
 - Page: https://www.affectui.com/components/agent-handoff
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-handoff.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-handoff`
 
@@ -56,16 +56,18 @@ const handoffs: Handoff[] = [
 | --- | --- | --- | --- |
 | agents | `HandoffAgent[]` |  | In relay order: { id, name, model?, avatar?, description? } – each card shows what it's for and the task it's on, taken from tasks |
 | handoffs | `Handoff[]` |  | What was handed over: { id, from, to, task, items } – each lands as a card in the column between from and to, latest on top; a new id sends light along its lines |
-| items | `HandoffItem[]` |  | Per handoff: { id, label, kind?: "file" | "source" | "fact" | "decision" | "note", lost?, why? } – lost ones are struck through, why shows on hover |
-| tasks | `HandoffTask[]` |  | Every task: { id, title, logo?, status: "todo" | "working" | "done" | "warning", agent?, note? } – handoffs refer to them by title for the logo and where the task is now; the first agent shows the next todo one as up next |
+| items | `HandoffItem[]` |  | Per handoff: { id, label, kind?: "file" \| "source" \| "fact" \| "decision" \| "note", lost?, why? } – lost ones are struck through, why shows on hover |
+| tasks | `HandoffTask[]` |  | Every task: { id, title, logo?, status: "todo" \| "working" \| "done" \| "warning", agent?, note? } – handoffs refer to them by title for the logo and where the task is now; the first agent shows the next todo one as up next |
 | onAssign | `(task, agent) => void` |  | A handoff card was dropped on an agent to the right of its column – give that task to it and keep handoffs and tasks up to date. Cards only move on down the relay, never back |
 | onRestore | `(handoff, item) => void` |  | Adds "Add back" to a lost item's card – pass it on after all |
 | className | `string` |  | Extra class on the root |
 
 ### Keyboard
 
-- Tab: Moves through the waiting tasks, the agents (while a task is picked up) and the handed-over items
-- Enter / Space: Opens a card or an agent's task; with a card picked up, gives it to the focused agent; on a lost item: shows why, and Add back
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through the waiting tasks, the agents (while a task is picked up) and the handed-over items |
+| Enter / Space | Opens a card or an agent's task; with a card picked up, gives it to the focused agent; on a lost item: shows why, and Add back |
 
 ### Accessibility
 
@@ -85,7 +87,7 @@ const handoffs: Handoff[] = [
 - Below about 760px the status shows as an icon only; below 620px the relay stacks into one column – an agent, its handoff, the next agent 
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - The component draws – your code runs the relay: on onAssign, set that task to working with the agent; when it finishes, push a Handoff to the next agent and move the task on (or to done / warning at the end)
 - Mark what didn't make it with lost: true and a short why – that's the point of the component
@@ -94,6 +96,8 @@ const handoffs: Handoff[] = [
 
 - React 19
 
-Related: agent-lanes, agent-tree, context-map, trace-waterfall
+### Related
+
+`agent-lanes` · `agent-tree` · `context-map` · `trace-waterfall`
 
 ---

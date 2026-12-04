@@ -764,21 +764,19 @@ function b({
                                       className: `ui-rsh__cites`,
                                       "aria-label": `${n.length} citations`,
                                       children: [
-                                        n
-                                          .slice(-3)
-                                          .map((e) =>
-                                            (0, r.jsx)(
-                                              `span`,
-                                              {
-                                                className: `ui-rsh__cite`,
-                                                children: (0, r.jsx)(h, {
-                                                  src: e,
-                                                  small: !0,
-                                                }),
-                                              },
-                                              e.id,
-                                            ),
+                                        n.slice(-3).map((e) =>
+                                          (0, r.jsx)(
+                                            `span`,
+                                            {
+                                              className: `ui-rsh__cite`,
+                                              children: (0, r.jsx)(h, {
+                                                src: e,
+                                                small: !0,
+                                              }),
+                                            },
+                                            e.id,
                                           ),
+                                        ),
                                         n.length > re
                                           ? (0, r.jsxs)(`span`, {
                                               className: `ui-rsh__more`,

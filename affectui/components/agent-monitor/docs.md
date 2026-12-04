@@ -1,9 +1,9 @@
 # Agent Monitor (Pro)
 
-One agent at work, as a card – its current step with a clock and the bill so far, a time strip and the finished steps with the logo of each tool, a click on any of them for the details; the exact command when it needs your OK; folds into a small bar with the tools it has used
+One agent at work, as a card – its current step with a clock and the bill so far, the finished steps with each tool's logo, and the exact command when it needs your OK
 
 - Page: https://www.affectui.com/components/agent-monitor
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-monitor.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-monitor`
 
@@ -53,7 +53,7 @@ import { AgentMonitor } from "@/components/ui/agent-monitor";
 | --- | --- | --- | --- |
 | state | `"idle" \| "running" \| "waiting" \| "paused" \| "finished" \| "failed" \| "cancelled"` | `"idle"` | Where the run is – a small pill next to the cost: blue Running, amber Needs you, green Finished, red Failed |
 | agent | `{ name: string; role?: string; mark?: ReactNode }` | `{ name: "Agent" }` | Who's working: a name, a role or model, and a 16px logo – without one, the name's first letter |
-| steps | `AgentRunStep[]` |  | Every step, oldest first: { id, label, kind?, icon?, state: "queued" | "running" | "done" | "failed", since?, took? } – the running one fills the well, finished ones become bars and rows (three rows tall, the rest scroll), queued ones count toward "3/6" |
+| steps | `AgentRunStep[]` |  | Every step, oldest first: { id, label, kind?, icon?, state: "queued" \| "running" \| "done" \| "failed", since?, took? } – the running one fills the well, finished ones become bars and rows (three rows tall, the rest scroll), queued ones count toward "3/6" |
 | icon (step) | `ReactNode` |  | The logo of the tool the step used – GitHub, Linear, Slack, Notion… – shown in its row and in the well |
 | tool / detail / output (step) | `string` |  | Fill the step's info card: the tool's name, a sentence on what happened, and the command it ran or the place it touched – a click on the row or its bar opens it |
 | kind (step) | `"read" \| "search" \| "edit" \| "run" \| "think" \| "web"` |  | A plain icon for steps without a logo |
@@ -73,11 +73,13 @@ import { AgentMonitor } from "@/components/ui/agent-monitor";
 
 ### Keyboard
 
-- Tab: Fold away, the step list when it scrolls, then the controls at the foot
-- ↑ / ↓: On the focused step list: scroll through the finished steps
-- Enter: Waiting, with the card focused: Allow
-- Escape: Waiting, with the card focused: Decline – with an info card open, it closes the info card and puts the focus back on its row
-- Enter / Space: On a step row: open or close its info card, the focus moving to its close button – on the folded bar: open the card, the focus landing on Fold away
+| Keys | Action |
+| --- | --- |
+| Tab | Fold away, the step list when it scrolls, then the controls at the foot |
+| ↑ / ↓ | On the focused step list: scroll through the finished steps |
+| Enter | Waiting, with the card focused: Allow |
+| Escape | Waiting, with the card focused: Decline – with an info card open, it closes the info card and puts the focus back on its row |
+| Enter / Space | On a step row: open or close its info card, the focus moving to its close button – on the folded bar: open the card, the focus landing on Fold away |
 
 ### Accessibility
 
@@ -103,7 +105,7 @@ import { AgentMonitor } from "@/components/ui/agent-monitor";
 - 372px wide (a white card on a gray tray, the controls on the tray), or narrower with its container – long steps and commands end in an ellipsis
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - The component only draws – update state, steps, since, pausedFor and cost from your agent's events
 - Fill tool, detail and output on each step – a click on it should answer what it did, with what, and how long it took
@@ -114,6 +116,8 @@ import { AgentMonitor } from "@/components/ui/agent-monitor";
 
 - React 19
 
-Related: trace-waterfall, agent-lanes, permission-request, tool-call-card
+### Related
+
+`trace-waterfall` · `agent-lanes` · `permission-request` · `tool-call-card`
 
 ---

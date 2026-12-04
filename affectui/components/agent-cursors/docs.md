@@ -1,9 +1,9 @@
 # Agent Cursors (Pro)
 
-Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter, images they resize, code they fix and comments beside the page
+Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter and comments beside the page
 
 - Page: https://www.affectui.com/components/agent-cursors
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-cursors.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-cursors`
 
@@ -52,12 +52,72 @@ export function Brief() {
 }
 ```
 
+### Example: An agent typing a suggestion
+
+```tsx
+// Start the suggestion empty, then grow insert as the tokens arrive – the caret follows every letter
+suggestions: [{ id: "s1", agent: "writer", block: "list", at: 31, insert: " – one page, every Friday" }]
+cursors: { writer: { block: "list", at: 25, in: "s1", doing: "Adding detail", typing: true } }
+```
+
+### Example: A rewrite: remove and insert at once
+
+```tsx
+{ id: "s2", agent: "research", block: "why", at: 16, remove: 9, insert: "38%", note: "Q3 survey of 1,240 teams" }
+```
+
+### Example: An image that loads, then gets resized
+
+```tsx
+// A shimmer while loading; an agent on it with select holds it (frame, handles, size) – change width and it resizes smoothly
+{ id: "hero", kind: "image", loading: false, src: "/hero.png", ratio: 1200 / 460, width: 0.62 }
+cursors: { designer: { block: "hero", point: "corner", select: 1, doing: "Resizing the hero" } }
+```
+
+### Example: Code and comment pins
+
+```tsx
+// Code blocks take suggestions like text; a comment stays open while its agent types, then folds into a pin
+blocks: [{ id: "config", kind: "code", text: 'everyone: "second week of November"' }]
+comments: [{ id: "n1", agent: "research", block: "why", x: 0.66, text: "Q3 survey of 1,240 teams", open: true }]
+cursors: { research: { block: "n1", at: 24, typing: true } }  // a cursor in a comment: its id as block
+<AgentCursors onResolveComment={(c) => removeComment(c.id)} onReply={(c, text) => sendReply(c.id, text)} … />
+```
+
+### Example: Tables and tabs
+
+```tsx
+// A table is a block of rows; every cell is a block of its own, so cursors, suggestions and pins work in it
+{ id: "tasks", kind: "table", rows: [
+  [{ id: "h0", text: "Task" }, { id: "h1", text: "Status" }],
+  [{ id: "c0", text: "Write the post" }, { id: "c1", text: "To do", tone: "gray" }],
+] }
+cursors: { planner: { block: "c1", at: 0, select: 5, doing: "Updating the status" } }
+
+// Tabs above the page – switch the blocks yourself, e.g. between the brief and its tasks
+<AgentCursors tabs={[{ id: "doc", label: "Doc" }, { id: "table", label: "Table" }]} tab={tab} onTabChange={setTab} … />
+```
+
+### Example: A window onto a long document
+
+```tsx
+// A fixed height: the page fades out towards the bottom
+<AgentCursors height={620} … />
+```
+
+### Example: Follow one agent
+
+```tsx
+// The others fade back; clicking a face in the header does the same
+<AgentCursors following="writer" onFollowingChange={setFollowing} … />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | agents | `CursorAgent[]` |  | { id, name, color?, avatar?, tint?, cost? } – everyone who can be in the document; without a color every agent shares one ink (near-black, light in dark mode) and the logos tell them apart |
-| blocks | `DocBlock[]` |  | { id, kind?: "title" | "heading" | "paragraph" | "item" | "code" | "image", text?, … } – the document; consecutive items form one list. Images take width (0–1), ratio, float ("left" | "right" – the next text runs beside them), loading, src and alt; their text is the caption. Tables take rows of cell blocks (the first row is the header); a cell with a tone shows as a status pill |
+| blocks | `DocBlock[]` |  | { id, kind?: "title" \| "heading" \| "paragraph" \| "item" \| "code" \| "image", text?, … } – the document; consecutive items form one list. Images take width (0–1), ratio, float ("left" \| "right" – the next text runs beside them), loading, src and alt; their text is the caption. Tables take rows of cell blocks (the first row is the header); a cell with a tone shows as a status pill |
 | cursors | `Record<string, AgentCursor \| null>` |  | Per agent: { block, at?, in?, select?, point?, doing?, typing? } – where it is (a block or a comment), a selected passage or a held image, the corner or middle of an image, what it's doing (on its flag) and whether it types; null or missing means it left |
 | comments | `DocComment[]` |  | { id, agent, block, at?, x?, y?, text, open? } – comment pins on the page: on a character of the block (at), or at its top edge x along the page (0–1); y moves it down; open keeps the window open (e.g. while the agent writes), otherwise a dark round pin with the agent's mark that grows into the window on hover |
 | onResolveComment | `(comment: DocComment) => void` |  | The black check in a comment's window – remove it from your list |
@@ -77,9 +137,11 @@ export function Brief() {
 
 ### Keyboard
 
-- Tab: Moves to the faces in the header, then from suggestion to suggestion – a focused suggestion opens its window
-- Enter / Space: On a face: follow that agent, or stop following
-- Esc: Closes the window of a suggestion
+| Keys | Action |
+| --- | --- |
+| Tab | Moves to the faces in the header, then from suggestion to suggestion – a focused suggestion opens its window |
+| Enter / Space | On a face: follow that agent, or stop following |
+| Esc | Closes the window of a suggestion |
 
 ### Accessibility
 
@@ -108,18 +170,20 @@ export function Brief() {
 - Below 520px the page gets tighter margins and the suggestion count in the header gives way to the faces
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Offsets are character indexes into the block's current text – after accepting a suggestion, use the text that acceptSuggestion returns
 - A cursor inside a suggestion (in: id) counts its offset in that suggestion's insert text
 - Pass new cursors as your agents stream – the component animates between any two states, it doesn't need every step
-- Flags and comment pins are dark cards with a pink-to-blue bottom edge (--ui-agc-flag, --ui-agc-edge); in dark mode they turn light
+- Flags and comment pins are dark cards with a pink-to-blue bottom edge (--ui-acu-flag, --ui-acu-edge); in dark mode they turn light
 - The pointer is the soft, rounded arrow from the affectUI videos, filled in the agent's color
 
 ### Requirements
 
 - React 19
 
-Related: writing-assistant, inline-diff, agent-tree, comment-thread
+### Related
+
+`writing-assistant` · `inline-diff` · `agent-tree` · `comment-thread`
 
 ---

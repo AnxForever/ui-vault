@@ -2,8 +2,8 @@
 
 A prompt types itself and branches out into three agents, each with a role and overlapping tool logos
 
-- Page: https://www.affectui.com/illustrations/agent-team
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/agent-team
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-team.json`
 - Import: `@/components/ui/agent-team`
 

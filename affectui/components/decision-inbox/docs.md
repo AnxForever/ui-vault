@@ -3,7 +3,7 @@
 Open decisions with two quick answers each – answered ones confirm and fold away
 
 - Page: https://www.affectui.com/components/decision-inbox
-- Section: Components · Feedback
+- Section: Screens · Feedback
 - Install: `npx shadcn@latest add https://www.affectui.com/r/decision-inbox.json`
 - Import: `@/components/ui/decision-inbox`
 
@@ -47,8 +47,10 @@ export function Inbox() {
 
 ### Keyboard
 
-- Tab: Move between the answers and folded decisions
-- Enter / Space: Pick an answer or open a folded decision
+| Keys | Action |
+| --- | --- |
+| Tab | Move between the answers and folded decisions |
+| Enter / Space | Pick an answer or open a folded decision |
 
 ### Accessibility
 
@@ -68,6 +70,8 @@ export function Inbox() {
 
 - React 19
 
-Related: change-summary, setup-guide
+### Related
+
+`change-summary` · `setup-guide`
 
 ---

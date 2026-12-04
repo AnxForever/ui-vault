@@ -3,7 +3,7 @@
 Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 
 - Page: https://www.affectui.com/components/segmented-control
-- Section: Components · Navigation
+- Section: Screens · Navigation
 - Install: `npx shadcn@latest add https://www.affectui.com/r/segmented-control.json`
 - Import: `@/components/ui/segmented-control`
 
@@ -42,6 +42,36 @@ export function DashboardTabs() {
 }
 ```
 
+### Example: View switch with icons
+
+```tsx
+<SegmentedControl
+  size="sm"
+  aria-label="Layout"
+  defaultValue="board"
+  options={[
+    { value: "list", label: "List", icon: <ListIcon /> },
+    { value: "board", label: "Board", icon: <BoardIcon /> },
+    { value: "calendar", label: "Calendar", icon: <CalendarIcon /> },
+  ]}
+/>
+```
+
+### Example: Underline with a badge
+
+```tsx
+<SegmentedControl
+  variant="underline"
+  aria-label="Billing period"
+  value={period}
+  onChange={setPeriod}
+  options={[
+    { value: "monthly", label: "Monthly" },
+    { value: "yearly", label: "Yearly", badge: "Save 20%" },
+  ]}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -60,10 +90,12 @@ export function DashboardTabs() {
 
 ### Keyboard
 
-- Tab: Focuses the active option (one tab stop for the whole control)
-- ← / →: Moves to and selects the previous or next option, wrapping around; ↑ ↓ too as a radiogroup
-- Home / End: Selects the first or last option
-- ↵: Selects the focused option (Space works too)
+| Keys | Action |
+| --- | --- |
+| Tab | Focuses the active option (one tab stop for the whole control) |
+| ← / → | Moves to and selects the previous or next option, wrapping around; ↑ ↓ too as a radiogroup |
+| Home / End | Selects the first or last option |
+| ↵ | Selects the focused option (Space works too) |
 
 ### Accessibility
 
@@ -90,6 +122,8 @@ export function DashboardTabs() {
 
 - React 19
 
-Related: date-range-picker, filter-menu, data-table
+### Related
+
+`date-range-picker` · `filter-menu` · `data-table`
 
 ---

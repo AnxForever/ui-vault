@@ -2,8 +2,8 @@
 
 Overlapping browser windows where the highlight follows the hovered tab
 
-- Page: https://www.affectui.com/illustrations/tab-overload
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/tab-overload
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/tab-overload.json`
 - Import: `@/components/ui/tab-overload`
 

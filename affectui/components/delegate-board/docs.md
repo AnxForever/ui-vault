@@ -3,7 +3,7 @@
 Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first
 
 - Page: https://www.affectui.com/components/delegate-board
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/delegate-board.json` (needs the Pro access key)
 - Import: `@/components/ui/delegate-board`
 
@@ -36,6 +36,20 @@ export function Dispatch({ agents, tasks }: { agents: DelegateAgent[]; tasks: De
 }
 ```
 
+### Example: Suggest a hand-off
+
+```tsx
+// Your router proposes the Writer – the row lights up and previews "+12m · until 14:44"
+<DelegateBoard agents={agents} tasks={tasks} onAssign={assign} suggestion={{ taskId: "notes", agentId: "writer" }} />
+```
+
+### Example: Uncontrolled
+
+```tsx
+// Without onAssign the board keeps the moves itself – handy for prototypes
+<DelegateBoard agents={agents} tasks={tasks} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -53,10 +67,12 @@ export function Dispatch({ agents, tasks }: { agents: DelegateAgent[]; tasks: De
 
 ### Keyboard
 
-- Enter: Picks up the focused task; Enter again hands it to the highlighted agent
-- ↑ / ↓: Chooses the agent while a task is picked up
-- 1–9: Hands the focused task to that agent at once (the numbers show next to the names)
-- Esc: Puts a picked-up task back
+| Keys | Action |
+| --- | --- |
+| Enter | Picks up the focused task; Enter again hands it to the highlighted agent |
+| ↑ / ↓ | Chooses the agent while a task is picked up |
+| 1–9 | Hands the focused task to that agent at once (the numbers show next to the names) |
+| Esc | Puts a picked-up task back |
 
 ### Accessibility
 
@@ -77,7 +93,7 @@ export function Dispatch({ agents, tasks }: { agents: DelegateAgent[]; tasks: De
 - Works with touch: cards and chips can be dragged with a finger
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - estimate is in minutes; Busy until adds the agent's current (or its first task's estimate) and every queued task's estimate to now
 - To route automatically, set suggestion first so people see it, then call your own assign
@@ -86,6 +102,8 @@ export function Dispatch({ agents, tasks }: { agents: DelegateAgent[]; tasks: De
 
 - React 19
 
-Related: agent-lanes, agent-inbox, agent-steering, autonomy-dial
+### Related
+
+`agent-lanes` · `agent-inbox` · `agent-steering` · `autonomy-dial`
 
 ---

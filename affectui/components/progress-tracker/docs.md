@@ -3,7 +3,7 @@
 Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 - Page: https://www.affectui.com/components/progress-tracker
-- Section: Components · Feedback
+- Section: Screens · Feedback
 - Install: `npx shadcn@latest add https://www.affectui.com/r/progress-tracker.json`
 - Import: `@/components/ui/progress-tracker`
 
@@ -34,6 +34,23 @@ export function Onboarding() {
 }
 ```
 
+### Example: Plays by itself
+
+```tsx
+<ProgressTracker steps={steps} autoPlay interval={2500} />
+```
+
+### Example: With app icons
+
+```tsx
+<ProgressTracker
+  steps={[
+    { id: "updates", label: "Catch up on blockers", icon: <SlackLogo /> },
+    { id: "notes", label: "Summarize priorities", icon: <NotionLogo /> },
+  ]}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -47,8 +64,10 @@ export function Onboarding() {
 
 ### Keyboard
 
-- Tab: Move between the steps
-- Space / Enter: Tick or untick the focused step
+| Keys | Action |
+| --- | --- |
+| Tab | Move between the steps |
+| Space / Enter | Tick or untick the focused step |
 
 ### Accessibility
 
@@ -72,6 +91,8 @@ export function Onboarding() {
 
 - React 19
 
-Related: button, chat-composer
+### Related
+
+`button` · `chat-composer`
 
 ---

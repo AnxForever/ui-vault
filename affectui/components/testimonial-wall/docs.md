@@ -2,8 +2,8 @@
 
 The landing-page wall of quotes – columns that scroll endlessly in opposite directions, ease to a stop on hover and scrub with inertia
 
-- Page: https://www.affectui.com/blocks/testimonial-wall
-- Section: Blocks · Social proof
+- Page: https://www.affectui.com/components/testimonial-wall
+- Section: Screens · Social proof
 - Install: `npx shadcn@latest add https://www.affectui.com/r/testimonial-wall.json`
 - Import: `@/components/ui/testimonial-wall`
 
@@ -66,8 +66,10 @@ export function Testimonials() {
 
 ### Keyboard
 
-- Tab: Moves through the quotes; the focused card's column stops and the card is nudged into view
-- Shift / Tab: Moves back; leaving the wall lets the columns run again
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through the quotes; the focused card's column stops and the card is nudged into view |
+| Shift / Tab | Moves back; leaving the wall lets the columns run again |
 
 ### Accessibility
 
@@ -86,6 +88,11 @@ export function Testimonials() {
 - The hovered card lifts 3px with a soft shadow while the rest of the wall dims a little
 - Only runs while on screen; top and bottom edges fade out with a mask
 
+### Performance
+
+- Transforms only – no layout work per frame, and no React re-renders while it runs
+- Avatars load lazily; the loop pauses while the wall is off screen
+
 ### Responsive
 
 - Columns follow the wall's own width (3 / 2 / 1), so it works in a sidebar as well as full width
@@ -97,6 +104,8 @@ export function Testimonials() {
 
 - React 19
 
-Related: logo-marquee, tilt-card, text-reveal
+### Related
+
+`logo-marquee` · `tilt-card` · `text-reveal`
 
 ---

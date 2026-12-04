@@ -1,9 +1,9 @@
 # Trace Waterfall (Pro)
 
-Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
+Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with cost per step and the slowest call marked
 
 - Page: https://www.affectui.com/components/trace-waterfall
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/trace-waterfall.json` (needs the Pro access key)
 - Import: `@/components/ui/trace-waterfall`
 
@@ -40,6 +40,34 @@ export function Run({ startedAt }: { startedAt: number }) {
 }
 ```
 
+### Example: Your own clock
+
+```tsx
+// e.g. a replay: pass where you are in the run, in ms
+<TraceWaterfall root={run} now={position} />
+```
+
+### Example: Fold finished branches
+
+```tsx
+// Folded spans close up – their calls show as small marks on the parent bar
+const [folded, setFolded] = useState<string[]>(["research"]);
+<TraceWaterfall root={run} collapsed={folded} onCollapsedChange={setFolded} />
+```
+
+### Example: Open a span from outside
+
+```tsx
+const [open, setOpen] = useState<string | null>(null);
+<TraceWaterfall root={run} openId={open} onOpenChange={(id) => setOpen(id)} />
+```
+
+### Example: Credits instead of dollars
+
+```tsx
+<TraceWaterfall root={run} formatCost={(n) => `${Math.round(n * 1000)} credits`} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -66,12 +94,14 @@ export function Run({ startedAt }: { startedAt: number }) {
 
 ### Keyboard
 
-- Tab: Moves into the waterfall (one row is in the tab order) and on to the details window
-- ArrowUp / ArrowDown: Moves between the rows; Home and End jump to the first and the last
-- ArrowRight: Opens a folded span, or moves to its first child
-- ArrowLeft: Folds an open span, or moves to its parent
-- Enter / Space: Opens or closes the details of the focused span
-- Esc: Closes the details
+| Keys | Action |
+| --- | --- |
+| Tab | Moves into the waterfall (one row is in the tab order) and on to the details window |
+| ArrowUp / ArrowDown | Moves between the rows; Home and End jump to the first and the last |
+| ArrowRight | Opens a folded span, or moves to its first child |
+| ArrowLeft | Folds an open span, or moves to its parent |
+| Enter / Space | Opens or closes the details of the focused span |
+| Esc | Closes the details |
 
 ### Accessibility
 
@@ -99,20 +129,22 @@ export function Run({ startedAt }: { startedAt: number }) {
 - Under 360px the muted detail after each name drops out, so names keep their room
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass the whole tree every time something changes – ids keep rows in place, new ids slide in and grow
 - start and end are ms from the run's start, not timestamps – subtract the run's start time from your span times
 - cost and tokens are the span's own; agents and sub-agents add their children up
 - A retried call is a new span with its own id – keep the failed one, it tells the story
 - For a live run pass startedAt (the component ticks) or drive now yourself; once nothing runs, the axis settles on the last end
-- Colors are variables on .ui-tw, e.g. --ui-tw-llm-bg / --ui-tw-llm-edge for LLM calls
+- Colors are variables on .ui-trw, e.g. --ui-trw-llm-bg / --ui-trw-llm-edge for LLM calls
 - The chevron, warning and close icons are Hugeicons Free (MIT) – keep the credit comment when you copy the file
 
 ### Requirements
 
 - React 19
 
-Related: agent-tree, agent-lanes, agent-plan, agent-steering
+### Related
+
+`agent-tree` · `agent-lanes` · `agent-plan` · `agent-steering`
 
 ---

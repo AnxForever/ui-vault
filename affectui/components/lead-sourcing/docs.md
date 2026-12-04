@@ -2,8 +2,8 @@
 
 ChatGPT tile linked to Gmail and Grok, with a shine running along the connection
 
-- Page: https://www.affectui.com/illustrations/lead-sourcing
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/lead-sourcing
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/lead-sourcing.json`
 - Import: `@/components/ui/lead-sourcing`
 

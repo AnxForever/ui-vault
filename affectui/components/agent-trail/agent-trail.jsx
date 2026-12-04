@@ -877,14 +877,12 @@ var D = () =>
           state: t ? `done` : `running`,
           status: `Writing`,
           duration: t ? 11e3 : void 0,
-          substeps: z
-            .slice(0, e)
-            .map(([n, r], i) => ({
-              id: `n${i}`,
-              title: n,
-              detail: r || void 0,
-              state: t || i < e - 1 ? `done` : `running`,
-            })),
+          substeps: z.slice(0, e).map(([n, r], i) => ({
+            id: `n${i}`,
+            title: n,
+            detail: r || void 0,
+            state: t || i < e - 1 ? `done` : `running`,
+          })),
         }),
   V = `Open PR #482 “Fix crash on empty cart” against main – 3 files, 214 tests passing`,
   H = (e = !1) =>

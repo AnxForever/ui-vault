@@ -33,6 +33,9 @@ export default function Page() {
 | onNavigate | `(label: string) => void` |  | Called with the label of a sidebar item |
 | workspace | `string` | `"Acme"` | Workspace name in the sidebar |
 | user | `{ name: string; avatar?: string }` | `{ name: "Alex Morgan" }` | Account at the bottom of the sidebar |
+| loading | `boolean` |  | While your data loads: gray key figures, chart, prompt change and test case rows in the shape of the real ones; the header, filters and Run eval stay |
+| empty | `boolean` |  | A new prompt with no test cases: the header stays at v1, key figures, chart and prompt change hide, and the test cases show “No test cases yet” with an Add test case button |
+| onAddCase | `() => void` |  | Called by the empty state’s Add test case button |
 | className | `string` |  | Extra class on the root |
 
 ### Accessibility

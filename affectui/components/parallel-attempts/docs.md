@@ -1,9 +1,9 @@
 # Parallel Attempts (Pro)
 
-An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model, approach and live bar, then gets a score; the best is marked and picked, and you can switch to another
+An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model and live bar, gets a score, and the best is picked
 
 - Page: https://www.affectui.com/components/parallel-attempts
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/parallel-attempts.json` (needs the Pro access key)
 - Import: `@/components/ui/parallel-attempts`
 
@@ -36,6 +36,19 @@ export function Fix() {
 }
 ```
 
+### Example: Your own pick
+
+```tsx
+const [picked, setPicked] = useState<string | null>(null);
+<ParallelAttempts attempts={attempts} picked={picked} onPick={(a) => setPicked(a.id)} />
+```
+
+### Example: Model logos
+
+```tsx
+{ id: "a", name: "Opus 5.5", icon: <ClaudeLogo />, ... }
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -55,8 +68,10 @@ export function Fix() {
 
 ### Keyboard
 
-- Tab: Moves to the finished attempts' "Use this one" buttons
-- Enter / Space: Uses the focused attempt
+| Keys | Action |
+| --- | --- |
+| Tab | Moves to the finished attempts' "Use this one" buttons |
+| Enter / Space | Uses the focused attempt |
 
 ### Accessibility
 
@@ -77,7 +92,7 @@ export function Fix() {
 - Under 560px the bar moves under the name, the approach drops out and the score sits beside the name
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass every attempt every time something changes – ids keep rows in place
 - progress is 0–1; a failed attempt keeps the progress where it stopped
@@ -89,6 +104,8 @@ export function Fix() {
 
 - React 19
 
-Related: fan-out-grid, agent-lanes, trace-waterfall, decision-tree
+### Related
+
+`fan-out-grid` · `agent-lanes` · `trace-waterfall` · `decision-tree`
 
 ---

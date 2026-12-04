@@ -3,7 +3,7 @@
 One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 
 - Page: https://www.affectui.com/components/comment-thread
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/comment-thread.json`
 - Import: `@/components/ui/comment-thread`
 
@@ -48,8 +48,10 @@ export function Thread({ messages, me }) {
 
 ### Keyboard
 
-- Enter: Send the reply
-- Tab: Reach the status lines to fold their details open
+| Keys | Action |
+| --- | --- |
+| Enter | Send the reply |
+| Tab | Reach the status lines to fold their details open |
 
 ### Accessibility
 
@@ -68,6 +70,8 @@ export function Thread({ messages, me }) {
 
 - React 19
 
-Related: comments-panel, chat-composer
+### Related
+
+`comments-panel` · `chat-composer`
 
 ---

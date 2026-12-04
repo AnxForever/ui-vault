@@ -2,8 +2,8 @@
 
 Isometric stack of five layers with a list beside it – the chosen entry lifts its layer out in color
 
-- Page: https://www.affectui.com/illustrations/layer-stack
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/layer-stack
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/layer-stack.json`
 - Import: `@/components/ui/layer-stack`
 
@@ -51,8 +51,10 @@ export function PlatformSection() {
 
 ### Keyboard
 
-- Tab: Moves focus to the chosen entry
-- ↑ / ↓: Picks the previous or next entry
+| Keys | Action |
+| --- | --- |
+| Tab | Moves focus to the chosen entry |
+| ↑ / ↓ | Picks the previous or next entry |
 
 ### Accessibility
 

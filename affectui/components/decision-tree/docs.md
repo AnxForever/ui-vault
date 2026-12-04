@@ -1,9 +1,9 @@
 # Decision Tree (Pro)
 
-An agent stuck on a decision lays out its options as a tree – the consequences of each branch, the risky ones marked, its own pick highlighted – and you choose a path or write your own
+An agent stuck on a decision lays out its options as a tree – consequences of each branch, risky ones marked, its pick highlighted – and you choose a path or write your own
 
 - Page: https://www.affectui.com/components/decision-tree
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/decision-tree.json` (needs the Pro access key)
 - Import: `@/components/ui/decision-tree`
 
@@ -53,6 +53,32 @@ export function Decisions() {
 }
 ```
 
+### Example: Without "Other…"
+
+```tsx
+// Only the agent's options – no free-text branch
+<DecisionTree decisions={decisions} allowOther={false} />
+```
+
+### Example: The agent answers your instruction
+
+```tsx
+// Return a short answer – it appears in the outcome card under your branch
+<DecisionTree
+  decisions={decisions}
+  onChoose={(d, choice) => ("other" in choice ? "Got it – re-running with only EU customers" : undefined)}
+/>
+```
+
+### Example: Drive it from outside
+
+```tsx
+const tree = useRef<DecisionTreeHandle>(null);
+<DecisionTree ref={tree} decisions={decisions} />
+// e.g. your own shortcut
+tree.current?.choose(0);
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -69,11 +95,13 @@ export function Decisions() {
 
 ### Keyboard
 
-- 1 / 2 / 3 / 4: Picks a branch; the number after the last option opens "Other…"
-- Enter: In "Other…": sends your instruction – Shift+Enter starts a new line
-- ArrowRight / ArrowLeft: Next and previous decision (J and K too)
-- F: Shows the agent's note on the next flagged consequence
-- Esc: Closes "Other…" or a note
+| Keys | Action |
+| --- | --- |
+| 1 / 2 / 3 / 4 | Picks a branch; the number after the last option opens "Other…" |
+| Enter | In "Other…": sends your instruction – Shift+Enter starts a new line |
+| ArrowRight / ArrowLeft | Next and previous decision (J and K too) |
+| F | Shows the agent's note on the next flagged consequence |
+| Esc | Closes "Other…" or a note |
 
 ### Accessibility
 
@@ -97,7 +125,7 @@ export function Decisions() {
 - Under 640px it runs top to bottom – the branches hang off a rail under the question, each with its consequences below it; nothing scrolls sideways
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Ask a real question in one sentence and give two to four options – the label says what to do, the effects say what changes
 - Write effects as plain consequences with numbers ("Refunds $147 · not reversible"); flag only the part that worries the agent, with a one-line note and, if you have it, a source
@@ -110,6 +138,8 @@ export function Decisions() {
 
 - React 19
 
-Related: review-center, approval-card, decision-inbox, agent-tree
+### Related
+
+`review-center` · `approval-card` · `decision-inbox` · `agent-tree`
 
 ---

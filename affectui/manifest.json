@@ -1,8 +1,88 @@
 [
  {
+  "slug": "agent-activity",
+  "pro": 1,
+  "cssBlocks": 10,
+  "files": [
+   "agent-activity.css",
+   "agent-activity.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-analytics",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-analytics.css",
+   "agent-analytics.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-branches",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-branches.css",
+   "agent-branches.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-chat",
+  "pro": 1,
+  "cssBlocks": 0,
+  "files": [
+   "agent-chat.demo.jsx",
+   "agent-chat.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-chat-progress",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-chat-progress.css",
+   "agent-chat-progress.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-chat-rail",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-chat-rail.css",
+   "agent-chat-rail.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-checkpoints",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-checkpoints.css",
+   "agent-checkpoints.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-crew",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "agent-crew.css",
+   "agent-crew.jsx",
+   "docs.md"
+  ]
+ },
+ {
   "slug": "agent-cursors",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 3,
   "files": [
    "agent-cursors.css",
    "agent-cursors.jsx",
@@ -10,9 +90,29 @@
   ]
  },
  {
-  "slug": "agent-findings",
+  "slug": "agent-executions",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "agent-executions.css",
+   "agent-executions.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-finder",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-finder.css",
+   "agent-finder.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-findings",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-findings.css",
    "agent-findings.jsx",
@@ -20,9 +120,39 @@
   ]
  },
  {
+  "slug": "agent-flame-graph",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-flame-graph.css",
+   "agent-flame-graph.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-fleet",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-fleet.css",
+   "agent-fleet.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-gallery",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-gallery.css",
+   "agent-gallery.jsx",
+   "docs.md"
+  ]
+ },
+ {
   "slug": "agent-graph",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-graph.css",
    "agent-graph.jsx",
@@ -30,9 +160,19 @@
   ]
  },
  {
+  "slug": "agent-guardrails",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "agent-guardrails.css",
+   "agent-guardrails.jsx",
+   "docs.md"
+  ]
+ },
+ {
   "slug": "agent-handoff",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-handoff.css",
    "agent-handoff.jsx",
@@ -40,9 +180,19 @@
   ]
  },
  {
-  "slug": "agent-inbox",
+  "slug": "agent-handoffs",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "agent-handoffs.css",
+   "agent-handoffs.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-inbox",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-inbox.css",
    "agent-inbox.jsx",
@@ -50,9 +200,29 @@
   ]
  },
  {
-  "slug": "agent-lanes",
+  "slug": "agent-inbox-board",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "agent-inbox-board.css",
+   "agent-inbox-board.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-issue-stack",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-issue-stack.css",
+   "agent-issue-stack.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-lanes",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-lanes.css",
    "agent-lanes.jsx",
@@ -62,7 +232,7 @@
  {
   "slug": "agent-ledger",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-ledger.css",
    "agent-ledger.jsx",
@@ -70,9 +240,49 @@
   ]
  },
  {
-  "slug": "agent-monitor",
+  "slug": "agent-loop",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-loop.css",
+   "agent-loop.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-memory",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "agent-memory.css",
+   "agent-memory.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-metro-map",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-metro-map.css",
+   "agent-metro-map.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-mode",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-mode.css",
+   "agent-mode.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-monitor",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-monitor.css",
    "agent-monitor.jsx",
@@ -80,9 +290,59 @@
   ]
  },
  {
-  "slug": "agent-plan",
+  "slug": "agent-orchestration",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-orchestration.css",
+   "agent-orchestration.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-org-chart",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-org-chart.css",
+   "agent-org-chart.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-overlap-map",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-overlap-map.css",
+   "agent-overlap-map.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-overview",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-overview.css",
+   "agent-overview.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-permissions",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "agent-permissions.css",
+   "agent-permissions.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-plan",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-plan.css",
    "agent-plan.demo.jsx",
@@ -101,9 +361,91 @@
   ]
  },
  {
-  "slug": "agent-steering",
+  "slug": "agent-recap",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-recap.css",
+   "agent-recap.demo.jsx",
+   "agent-recap.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-router",
+  "pro": 1,
+  "cssBlocks": 5,
+  "files": [
+   "agent-router.css",
+   "agent-router.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-run",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-run.css",
+   "agent-run.demo.jsx",
+   "agent-run.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-run-detail",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "agent-run-detail.css",
+   "agent-run-detail.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-schedules",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "agent-schedules.css",
+   "agent-schedules.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-sequence",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "agent-sequence.css",
+   "agent-sequence.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-skills",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "agent-skills.css",
+   "agent-skills.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-state-machine",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-state-machine.css",
+   "agent-state-machine.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-steering",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-steering.css",
    "agent-steering.jsx",
@@ -111,9 +453,91 @@
   ]
  },
  {
-  "slug": "agent-tree",
+  "slug": "agent-step-inspector",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-step-inspector.css",
+   "agent-step-inspector.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-tasks",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "agent-tasks.css",
+   "agent-tasks.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-team",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "agent-team.css",
+   "agent-team.jsx",
+   "agent-team.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-thread",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-thread.css",
+   "agent-thread.demo.jsx",
+   "agent-thread.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-time-split",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-time-split.css",
+   "agent-time-split.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-timing",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-timing.css",
+   "agent-timing.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-tool-calls",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "agent-tool-calls.css",
+   "agent-tool-calls.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-trail",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "agent-trail.css",
+   "agent-trail.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-tree",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "agent-tree.css",
    "agent-tree.jsx",
@@ -121,9 +545,39 @@
   ]
  },
  {
-  "slug": "ai-answer",
+  "slug": "agent-usage",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "agent-usage.css",
+   "agent-usage.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agent-workbench",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "agent-workbench.css",
+   "agent-workbench.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "agents",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "agents.css",
+   "agents.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "ai-answer",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "ai-answer.css",
    "ai-answer.jsx",
@@ -131,586 +585,42 @@
   ]
  },
  {
-  "slug": "approval-card",
+  "slug": "ai-chat-agents",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 6,
   "files": [
-   "approval-card.css",
-   "approval-card.demo.jsx",
-   "approval-card.jsx",
+   "ai-chat-agents.css",
+   "ai-chat-agents.jsx",
    "docs.md"
   ]
  },
  {
-  "slug": "autonomy-dial",
+  "slug": "ai-chat-revenue",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 3,
   "files": [
-   "autonomy-dial.css",
-   "autonomy-dial.jsx",
+   "ai-chat-revenue.css",
+   "ai-chat-revenue.jsx",
    "docs.md"
   ]
  },
  {
-  "slug": "billing-schedule",
+  "slug": "ai-chat-spend",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 3,
   "files": [
-   "billing-schedule.css",
-   "billing-schedule.jsx",
+   "ai-chat-spend.css",
+   "ai-chat-spend.jsx",
    "docs.md"
   ]
  },
  {
-  "slug": "breakdown-chart",
+  "slug": "ai-chat-workflow",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 4,
   "files": [
-   "breakdown-chart.css",
-   "breakdown-chart.demo.jsx",
-   "breakdown-chart.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "button",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "button.css",
-   "button.demo.jsx",
-   "button.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "change-summary",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "change-summary.css",
-   "change-summary.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "chat-composer",
-  "pro": 1,
-  "cssBlocks": 0,
-  "files": [
-   "chat-composer.css",
-   "chat-composer.demo.jsx",
-   "chat-composer.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "cited-answer",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "cited-answer.css",
-   "cited-answer.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "combobox",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "combobox.css",
-   "combobox.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "command-menu",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "command-menu.css",
-   "command-menu.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "comment-thread",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "comment-thread.css",
-   "comment-thread.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "comments-panel",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "comments-panel.css",
-   "comments-panel.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "compact-breakdown",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "compact-breakdown.css",
-   "compact-breakdown.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "conflict-radar",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "conflict-radar.css",
-   "conflict-radar.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "context-map",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "context-map.css",
-   "context-map.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "context-window",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "context-window.css",
-   "context-window.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "data-table",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "data-table.css",
-   "data-table.demo.jsx",
-   "data-table.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "date-range-picker",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "date-range-picker.css",
-   "date-range-picker.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "decision-inbox",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "decision-inbox.css",
-   "decision-inbox.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "decision-tree",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "decision-tree.css",
-   "decision-tree.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "delegate-board",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "delegate-board.css",
-   "delegate-board.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "dropzone",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "dropzone.css",
-   "dropzone.jsx"
-  ]
- },
- {
-  "slug": "email-draft",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "email-draft.css",
-   "email-draft.jsx"
-  ]
- },
- {
-  "slug": "experiment-card",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "experiment-card.css",
-   "experiment-card.jsx"
-  ]
- },
- {
-  "slug": "fallback-chain",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "fallback-chain.css",
-   "fallback-chain.jsx"
-  ]
- },
- {
-  "slug": "fan-out-grid",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "fan-out-grid.css",
-   "fan-out-grid.jsx"
-  ]
- },
- {
-  "slug": "filter-menu",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "filter-menu.css",
-   "filter-menu.demo.jsx",
-   "filter-menu.jsx"
-  ]
- },
- {
-  "slug": "inline-diff",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "inline-diff.css",
-   "inline-diff.demo.jsx",
-   "inline-diff.jsx"
-  ]
- },
- {
-  "slug": "integration-picker",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "integration-picker.css",
-   "integration-picker.jsx"
-  ]
- },
- {
-  "slug": "integration-settings",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "integration-settings.css",
-   "integration-settings.jsx"
-  ]
- },
- {
-  "slug": "kpi-chart",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "kpi-chart.css",
-   "kpi-chart.demo.jsx",
-   "kpi-chart.jsx"
-  ]
- },
- {
-  "slug": "memory-panel",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "memory-panel.css",
-   "memory-panel.jsx"
-  ]
- },
- {
-  "slug": "message-actions",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "message-actions.css",
-   "message-actions.jsx"
-  ]
- },
- {
-  "slug": "model-picker",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "model-picker.css",
-   "model-picker.jsx"
-  ]
- },
- {
-  "slug": "notification-stack",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "notification-stack.css",
-   "notification-stack.jsx"
-  ]
- },
- {
-  "slug": "otp-input",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "otp-input.css",
-   "otp-input.jsx"
-  ]
- },
- {
-  "slug": "parallel-attempts",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "parallel-attempts.css",
-   "parallel-attempts.jsx"
-  ]
- },
- {
-  "slug": "permission-request",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "permission-request.css",
-   "permission-request.jsx"
-  ]
- },
- {
-  "slug": "profile-menu",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "profile-menu.css",
-   "profile-menu.jsx"
-  ]
- },
- {
-  "slug": "progress-tracker",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "progress-tracker.css",
-   "progress-tracker.jsx"
-  ]
- },
- {
-  "slug": "project-card",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "project-card.css",
-   "project-card.jsx"
-  ]
- },
- {
-  "slug": "prompt-library",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "prompt-library.css",
-   "prompt-library.jsx"
-  ]
- },
- {
-  "slug": "reaction-bar",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "reaction-bar.css",
-   "reaction-bar.jsx"
-  ]
- },
- {
-  "slug": "review-center",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "review-center.css",
-   "review-center.jsx"
-  ]
- },
- {
-  "slug": "segmented-control",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "segmented-control.css",
-   "segmented-control.demo.jsx",
-   "segmented-control.jsx"
-  ]
- },
- {
-  "slug": "setup-guide",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "setup-guide.css",
-   "setup-guide.demo.jsx",
-   "setup-guide.jsx"
-  ]
- },
- {
-  "slug": "smart-recommendation",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "smart-recommendation.css",
-   "smart-recommendation.jsx"
-  ]
- },
- {
-  "slug": "stepper-form",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "stepper-form.css",
-   "stepper-form.jsx"
-  ]
- },
- {
-  "slug": "thinking-loader",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "thinking-loader.css",
-   "thinking-loader.demo.jsx",
-   "thinking-loader.jsx"
-  ]
- },
- {
-  "slug": "thinking-state",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "thinking-state.css",
-   "thinking-state.demo.jsx",
-   "thinking-state.jsx"
-  ]
- },
- {
-  "slug": "tips-panel",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "tips-panel.css",
-   "tips-panel.jsx"
-  ]
- },
- {
-  "slug": "toaster",
-  "pro": 1,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "toaster.css",
-   "toaster.jsx"
-  ]
- },
- {
-  "slug": "tool-call-card",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "tool-call-card.css",
-   "tool-call-card.demo.jsx",
-   "tool-call-card.jsx"
-  ]
- },
- {
-  "slug": "trace-waterfall",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "trace-waterfall.css",
-   "trace-waterfall.jsx"
-  ]
- },
- {
-  "slug": "usage-meter",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "usage-meter.css",
-   "usage-meter.demo.jsx",
-   "usage-meter.jsx"
-  ]
- },
- {
-  "slug": "writing-assistant",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "writing-assistant.css",
-   "writing-assistant.jsx"
-  ]
- },
- {
-  "slug": "agent-gallery",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "agent-gallery.css",
-   "agent-gallery.jsx",
+   "ai-chat-workflow.css",
+   "ai-chat-workflow.jsx",
    "docs.md"
   ]
  },
@@ -726,359 +636,6 @@
   ]
  },
  {
-  "slug": "app-directory",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "app-directory.css",
-   "app-directory.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "client-context",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "client-context.css",
-   "client-context.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "invoice-credit",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "invoice-credit.css",
-   "invoice-credit.jsx"
-  ]
- },
- {
-  "slug": "kpi-board",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "kpi-board.css",
-   "kpi-board.jsx"
-  ]
- },
- {
-  "slug": "logo-marquee",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "logo-marquee.css",
-   "logo-marquee.jsx"
-  ]
- },
- {
-  "slug": "metrics-dashboard",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "metrics-dashboard.css",
-   "metrics-dashboard.jsx"
-  ]
- },
- {
-  "slug": "pricing-plans",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "pricing-plans.css",
-   "pricing-plans.jsx"
-  ]
- },
- {
-  "slug": "task-board",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "task-board.css",
-   "task-board.demo.jsx",
-   "task-board.jsx"
-  ]
- },
- {
-  "slug": "testimonial-wall",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "testimonial-wall.css",
-   "testimonial-wall.jsx"
-  ]
- },
- {
-  "slug": "agent-team",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "agent-team.css",
-   "agent-team.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "cover-flow",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "cover-flow.css",
-   "cover-flow.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "empty-calendar",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "empty-calendar.css",
-   "empty-calendar.jsx"
-  ]
- },
- {
-  "slug": "enrichment-orbit",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "enrichment-orbit.css",
-   "enrichment-orbit.jsx"
-  ]
- },
- {
-  "slug": "frost-cloud",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "frost-cloud.css",
-   "frost-cloud.jsx"
-  ]
- },
- {
-  "slug": "ghosted-chat",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "ghosted-chat.css",
-   "ghosted-chat.jsx"
-  ]
- },
- {
-  "slug": "glass-folder",
-  "pro": 1,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "glass-folder.css",
-   "glass-folder.jsx"
-  ]
- },
- {
-  "slug": "glow-cloud",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "glow-cloud.css",
-   "glow-cloud.jsx"
-  ]
- },
- {
-  "slug": "glow-keyboard",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "glow-keyboard.css",
-   "glow-keyboard.jsx"
-  ]
- },
- {
-  "slug": "integration-beam",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "integration-beam.css",
-   "integration-beam.jsx"
-  ]
- },
- {
-  "slug": "integration-flow",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "integration-flow.css",
-   "integration-flow.jsx"
-  ]
- },
- {
-  "slug": "integration-grid",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "integration-grid.css",
-   "integration-grid.demo.jsx",
-   "integration-grid.jsx"
-  ]
- },
- {
-  "slug": "layer-stack",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "layer-stack.css",
-   "layer-stack.jsx"
-  ]
- },
- {
-  "slug": "lead-sourcing",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "lead-sourcing.css",
-   "lead-sourcing.jsx"
-  ]
- },
- {
-  "slug": "logo-cluster",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "logo-cluster.css",
-   "logo-cluster.jsx"
-  ]
- },
- {
-  "slug": "model-wheel",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "model-wheel.css",
-   "model-wheel.jsx"
-  ]
- },
- {
-  "slug": "outreach-branches",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "outreach-branches.css",
-   "outreach-branches.jsx"
-  ]
- },
- {
-  "slug": "project-flow",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "project-flow.css",
-   "project-flow.jsx"
-  ]
- },
- {
-  "slug": "region-dach",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "region-dach.css",
-   "region-dach.jsx"
-  ]
- },
- {
-  "slug": "side-folder",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "side-folder.css",
-   "side-folder.jsx"
-  ]
- },
- {
-  "slug": "tab-overload",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "tab-overload.css",
-   "tab-overload.jsx"
-  ]
- },
- {
-  "slug": "team-invite",
-  "pro": 0,
-  "cssBlocks": 0,
-  "files": [
-   "docs.md",
-   "team-invite.css",
-   "team-invite.jsx"
-  ]
- },
- {
-  "slug": "voice-orb",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "voice-orb.css",
-   "voice-orb.jsx"
-  ]
- },
- {
-  "slug": "world-map",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "docs.md",
-   "world-map.css",
-   "world-map.jsx"
-  ]
- },
- {
-  "slug": "agent-chat",
-  "pro": 1,
-  "cssBlocks": 0,
-  "files": [
-   "agent-chat.demo.jsx",
-   "agent-chat.jsx",
-   "docs.md"
-  ]
- },
- {
-  "slug": "agent-run",
-  "pro": 1,
-  "cssBlocks": 1,
-  "files": [
-   "agent-run.css",
-   "agent-run.demo.jsx",
-   "agent-run.jsx",
-   "docs.md"
-  ]
- },
- {
   "slug": "analytics",
   "pro": 1,
   "cssBlocks": 0,
@@ -1089,9 +646,19 @@
   ]
  },
  {
+  "slug": "app-directory",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "app-directory.css",
+   "app-directory.jsx",
+   "docs.md"
+  ]
+ },
+ {
   "slug": "app-shell",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 17,
   "files": [
    "app-shell.css",
    "app-shell.demo.jsx",
@@ -1102,7 +669,7 @@
  {
   "slug": "app-shell-flat",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 17,
   "files": [
    "app-shell-flat.css",
    "app-shell-flat.demo.jsx",
@@ -1113,7 +680,7 @@
  {
   "slug": "app-shell-workspace",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 17,
   "files": [
    "app-shell-workspace.css",
    "app-shell-workspace.demo.jsx",
@@ -1124,11 +691,42 @@
  {
   "slug": "app-shell-workspace-flat",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 17,
   "files": [
    "app-shell-workspace-flat.css",
    "app-shell-workspace-flat.demo.jsx",
    "app-shell-workspace-flat.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "approval-card",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "approval-card.css",
+   "approval-card.demo.jsx",
+   "approval-card.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "approval-gates",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "approval-gates.css",
+   "approval-gates.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "apricot-gradient",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "apricot-gradient.css",
+   "apricot-gradient.jsx",
    "docs.md"
   ]
  },
@@ -1143,9 +741,461 @@
   ]
  },
  {
-  "slug": "crm",
+  "slug": "assistant-overview",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "assistant-overview.css",
+   "assistant-overview.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "autonomy-dial",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "autonomy-dial.css",
+   "autonomy-dial.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "avatar",
   "pro": 1,
   "cssBlocks": 1,
+  "files": [
+   "avatar.css",
+   "avatar.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "avatar-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "avatar-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "away-summary",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "away-summary.css",
+   "away-summary.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "badge",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "badge.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "badge-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "badge-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "billing-schedule",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "billing-schedule.css",
+   "billing-schedule.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "blur-crossfade",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "blur-crossfade.css",
+   "blur-crossfade.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "brand-regions",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "brand-regions.css",
+   "brand-regions.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "breadcrumb",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "breadcrumb.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "breadcrumb-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "breadcrumb-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "breakdown-chart",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "breakdown-chart.css",
+   "breakdown-chart.demo.jsx",
+   "breakdown-chart.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "button",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "button.css",
+   "button.demo.jsx",
+   "button.jsx",
+   "button.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "button-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "button-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "card",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "card.css",
+   "card.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "card-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "card-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "case-model",
+  "pro": 1,
+  "cssBlocks": 6,
+  "files": [
+   "case-model.css",
+   "case-model.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "change-summary",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "change-summary.css",
+   "change-summary.jsx",
+   "change-summary.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "change-summary-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "change-summary-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "chat-composer",
+  "pro": 1,
+  "cssBlocks": 0,
+  "files": [
+   "chat-composer.css",
+   "chat-composer.demo.jsx",
+   "chat-composer.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "checkbox",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "checkbox.css",
+   "checkbox.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "checkbox-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "checkbox-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "cited-answer",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "cited-answer.css",
+   "cited-answer.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "client-context",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "client-context.css",
+   "client-context.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "code-block",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "code-block.css",
+   "code-block.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "code-block-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "code-block-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "collaboration-stream",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "collaboration-stream.css",
+   "collaboration-stream.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "color-picker",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "color-picker.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "color-picker-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "color-picker-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "combobox",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "combobox.css",
+   "combobox.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "command-menu",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "command-menu.css",
+   "command-menu.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "comment-thread",
+  "pro": 0,
+  "cssBlocks": 6,
+  "files": [
+   "comment-thread.css",
+   "comment-thread.jsx",
+   "comment-thread.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "comment-thread-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "comment-thread-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "comments-panel",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "comments-panel.css",
+   "comments-panel.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "commit-trail",
+  "pro": 1,
+  "cssBlocks": 5,
+  "files": [
+   "commit-trail.css",
+   "commit-trail.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "compact-breakdown",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "compact-breakdown.css",
+   "compact-breakdown.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "conflict-radar",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "conflict-radar.css",
+   "conflict-radar.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "context-compaction",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "context-compaction.css",
+   "context-compaction.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "context-map",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "context-map.css",
+   "context-map.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "context-menu",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "context-menu.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "context-menu-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "context-menu-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "context-window",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "context-window.css",
+   "context-window.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "cost-waterfall",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "cost-waterfall.css",
+   "cost-waterfall.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "cover-flow",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "cover-flow.css",
+   "cover-flow.jsx",
+   "cover-flow.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "critical-path",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "critical-path.css",
+   "critical-path.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "crm",
+  "pro": 1,
+  "cssBlocks": 2,
   "files": [
    "crm.css",
    "crm.demo.jsx",
@@ -1154,14 +1204,290 @@
   ]
  },
  {
+  "slug": "data-table",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "data-table.css",
+   "data-table.demo.jsx",
+   "data-table.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "date-picker",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "date-picker.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "date-picker-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "date-picker-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "date-range-picker",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "date-range-picker.css",
+   "date-range-picker.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "decision-card",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "decision-card.css",
+   "decision-card.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "decision-inbox",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "decision-inbox.css",
+   "decision-inbox.jsx",
+   "decision-inbox.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "decision-inbox-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "decision-inbox-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "decision-loop",
+  "pro": 1,
+  "cssBlocks": 5,
+  "files": [
+   "decision-loop.css",
+   "decision-loop.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "decision-pipeline",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "decision-pipeline.css",
+   "decision-pipeline.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "decision-table",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "decision-table.css",
+   "decision-table.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "decision-tree",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "decision-tree.css",
+   "decision-tree.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "deep-research-progress",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "deep-research-progress.css",
+   "deep-research-progress.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "delegate-board",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "delegate-board.css",
+   "delegate-board.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "dialog",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "dialog.css",
+   "dialog.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "dialog-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "dialog-clean.tsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "diff-timeline",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "diff-timeline.css",
+   "diff-timeline.jsx",
+   "docs.md"
+  ]
+ },
+ {
+  "slug": "dropdown-menu",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "dropdown-menu.tsx"
+  ]
+ },
+ {
+  "slug": "dropdown-menu-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "dropdown-menu-clean.tsx"
+  ]
+ },
+ {
+  "slug": "dropzone",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "dropzone.css",
+   "dropzone.jsx"
+  ]
+ },
+ {
+  "slug": "email-draft",
+  "pro": 0,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "email-draft.css",
+   "email-draft.jsx",
+   "email-draft.tsx"
+  ]
+ },
+ {
+  "slug": "email-draft-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "email-draft-clean.tsx"
+  ]
+ },
+ {
+  "slug": "empty-calendar",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "empty-calendar.css",
+   "empty-calendar.jsx",
+   "empty-calendar.tsx"
+  ]
+ },
+ {
+  "slug": "empty-state",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "empty-state.tsx"
+  ]
+ },
+ {
+  "slug": "empty-state-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "empty-state-clean.tsx"
+  ]
+ },
+ {
+  "slug": "enrichment-orbit",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "enrichment-orbit.css",
+   "enrichment-orbit.jsx",
+   "enrichment-orbit.tsx"
+  ]
+ },
+ {
   "slug": "evals",
   "pro": 1,
-  "cssBlocks": 0,
+  "cssBlocks": 5,
   "files": [
    "docs.md",
    "evals.css",
    "evals.demo.jsx",
    "evals.jsx"
+  ]
+ },
+ {
+  "slug": "experiment-card",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "experiment-card.css",
+   "experiment-card.jsx"
+  ]
+ },
+ {
+  "slug": "fallback-chain",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "fallback-chain.css",
+   "fallback-chain.jsx"
+  ]
+ },
+ {
+  "slug": "fan-out-grid",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "fan-out-grid.css",
+   "fan-out-grid.jsx"
   ]
  },
  {
@@ -1175,6 +1501,37 @@
   ]
  },
  {
+  "slug": "filter-menu",
+  "pro": 0,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "filter-menu.css",
+   "filter-menu.demo.jsx",
+   "filter-menu.jsx",
+   "filter-menu.tsx"
+  ]
+ },
+ {
+  "slug": "filter-menu-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "filter-menu-clean.tsx"
+  ]
+ },
+ {
+  "slug": "flow-builder",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "flow-builder.css",
+   "flow-builder.jsx"
+  ]
+ },
+ {
   "slug": "folder",
   "pro": 1,
   "cssBlocks": 0,
@@ -1185,51 +1542,81 @@
   ]
  },
  {
-  "slug": "integrations",
+  "slug": "form-field",
   "pro": 1,
-  "cssBlocks": 0,
+  "cssBlocks": 2,
   "files": [
    "docs.md",
-   "integrations.demo.jsx",
-   "integrations.jsx"
+   "form-field.css",
+   "form-field.jsx"
   ]
  },
  {
-  "slug": "onboarding",
-  "pro": 1,
+  "slug": "form-field-clean",
+  "pro": 0,
   "cssBlocks": 0,
   "files": [
    "docs.md",
-   "onboarding.css",
-   "onboarding.demo.jsx",
-   "onboarding.jsx"
+   "form-field-clean.tsx"
   ]
  },
  {
-  "slug": "settings-billing",
-  "pro": 1,
+  "slug": "frost-cloud",
+  "pro": 0,
   "cssBlocks": 0,
   "files": [
    "docs.md",
-   "settings-billing.css",
-   "settings-billing.demo.jsx",
-   "settings-billing.jsx"
+   "frost-cloud.css",
+   "frost-cloud.jsx",
+   "frost-cloud.tsx"
   ]
  },
  {
-  "slug": "blur-crossfade",
+  "slug": "ghosted-chat",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "ghosted-chat.css",
+   "ghosted-chat.jsx",
+   "ghosted-chat.tsx"
+  ]
+ },
+ {
+  "slug": "glass-folder",
   "pro": 1,
   "cssBlocks": 1,
   "files": [
-   "blur-crossfade.css",
-   "blur-crossfade.jsx",
-   "docs.md"
+   "docs.md",
+   "glass-folder.css",
+   "glass-folder.jsx"
+  ]
+ },
+ {
+  "slug": "glow-cloud",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "glow-cloud.css",
+   "glow-cloud.jsx",
+   "glow-cloud.tsx"
+  ]
+ },
+ {
+  "slug": "glow-keyboard",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "glow-keyboard.css",
+   "glow-keyboard.jsx"
   ]
  },
  {
   "slug": "gradient-floor",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 2,
   "files": [
    "docs.md",
    "gradient-floor.css",
@@ -1239,7 +1626,7 @@
  {
   "slug": "gradient-text",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 2,
   "files": [
    "docs.md",
    "gradient-text.css",
@@ -1253,7 +1640,520 @@
   "files": [
    "docs.md",
    "grid-background.css",
-   "grid-background.jsx"
+   "grid-background.jsx",
+   "grid-background.tsx"
+  ]
+ },
+ {
+  "slug": "guardrail-funnel",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "guardrail-funnel.css",
+   "guardrail-funnel.jsx"
+  ]
+ },
+ {
+  "slug": "handoff-relay",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "handoff-relay.css",
+   "handoff-relay.jsx"
+  ]
+ },
+ {
+  "slug": "handoff-swimlanes",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "handoff-swimlanes.css",
+   "handoff-swimlanes.jsx"
+  ]
+ },
+ {
+  "slug": "hover-card",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "hover-card.tsx"
+  ]
+ },
+ {
+  "slug": "hover-card-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "hover-card-clean.tsx"
+  ]
+ },
+ {
+  "slug": "icon-button",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "icon-button.tsx"
+  ]
+ },
+ {
+  "slug": "icon-button-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "icon-button-clean.tsx"
+  ]
+ },
+ {
+  "slug": "inbox",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "inbox.css",
+   "inbox.jsx"
+  ]
+ },
+ {
+  "slug": "inline-diff",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "inline-diff.css",
+   "inline-diff.demo.jsx",
+   "inline-diff.jsx"
+  ]
+ },
+ {
+  "slug": "inspect-agent-card",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "inspect-agent-card.css",
+   "inspect-agent-card.jsx"
+  ]
+ },
+ {
+  "slug": "inspect-composer",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "inspect-composer.css",
+   "inspect-composer.jsx"
+  ]
+ },
+ {
+  "slug": "integration-beam",
+  "pro": 0,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "integration-beam.css",
+   "integration-beam.jsx",
+   "integration-beam.tsx"
+  ]
+ },
+ {
+  "slug": "integration-flow",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "integration-flow.css",
+   "integration-flow.jsx"
+  ]
+ },
+ {
+  "slug": "integration-grid",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "integration-grid.css",
+   "integration-grid.demo.jsx",
+   "integration-grid.jsx",
+   "integration-grid.tsx"
+  ]
+ },
+ {
+  "slug": "integration-picker",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "integration-picker.css",
+   "integration-picker.jsx"
+  ]
+ },
+ {
+  "slug": "integration-settings",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "integration-settings.css",
+   "integration-settings.jsx"
+  ]
+ },
+ {
+  "slug": "integrations",
+  "pro": 1,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "integrations.demo.jsx",
+   "integrations.jsx"
+  ]
+ },
+ {
+  "slug": "invoice-credit",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "invoice-credit.css",
+   "invoice-credit.jsx"
+  ]
+ },
+ {
+  "slug": "iris-gradient",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "iris-gradient.css",
+   "iris-gradient.jsx"
+  ]
+ },
+ {
+  "slug": "judge-bracket",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "judge-bracket.css",
+   "judge-bracket.jsx"
+  ]
+ },
+ {
+  "slug": "kanban",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "kanban.css",
+   "kanban.jsx"
+  ]
+ },
+ {
+  "slug": "kbd",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "kbd.css",
+   "kbd.jsx"
+  ]
+ },
+ {
+  "slug": "kbd-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "kbd-clean.tsx"
+  ]
+ },
+ {
+  "slug": "kpi-board",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "kpi-board.css",
+   "kpi-board.jsx"
+  ]
+ },
+ {
+  "slug": "kpi-chart",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "kpi-chart.css",
+   "kpi-chart.demo.jsx",
+   "kpi-chart.jsx"
+  ]
+ },
+ {
+  "slug": "lagoon-gradient",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "lagoon-gradient.css",
+   "lagoon-gradient.jsx"
+  ]
+ },
+ {
+  "slug": "latency-range",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "latency-range.css",
+   "latency-range.jsx"
+  ]
+ },
+ {
+  "slug": "layer-stack",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "layer-stack.css",
+   "layer-stack.jsx",
+   "layer-stack.tsx"
+  ]
+ },
+ {
+  "slug": "lead-sourcing",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "lead-sourcing.css",
+   "lead-sourcing.jsx",
+   "lead-sourcing.tsx"
+  ]
+ },
+ {
+  "slug": "live-session",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "live-session.css",
+   "live-session.jsx"
+  ]
+ },
+ {
+  "slug": "logo-cluster",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "logo-cluster.css",
+   "logo-cluster.jsx",
+   "logo-cluster.tsx"
+  ]
+ },
+ {
+  "slug": "logo-marquee",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "logo-marquee.css",
+   "logo-marquee.jsx",
+   "logo-marquee.tsx"
+  ]
+ },
+ {
+  "slug": "logo-marquee-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "logo-marquee-clean.tsx"
+  ]
+ },
+ {
+  "slug": "memory-graph",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "memory-graph.css",
+   "memory-graph.jsx"
+  ]
+ },
+ {
+  "slug": "memory-panel",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "memory-panel.css",
+   "memory-panel.jsx"
+  ]
+ },
+ {
+  "slug": "message-actions",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "message-actions.css",
+   "message-actions.jsx",
+   "message-actions.tsx"
+  ]
+ },
+ {
+  "slug": "message-actions-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "message-actions-clean.tsx"
+  ]
+ },
+ {
+  "slug": "metering-chart",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "metering-chart.css",
+   "metering-chart.jsx"
+  ]
+ },
+ {
+  "slug": "metrics-dashboard",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "metrics-dashboard.css",
+   "metrics-dashboard.jsx"
+  ]
+ },
+ {
+  "slug": "mission-control",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "mission-control.css",
+   "mission-control.jsx"
+  ]
+ },
+ {
+  "slug": "mission-timeline",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "mission-timeline.css",
+   "mission-timeline.jsx"
+  ]
+ },
+ {
+  "slug": "model-menu",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "model-menu.css",
+   "model-menu.jsx"
+  ]
+ },
+ {
+  "slug": "model-orbit",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "model-orbit.css",
+   "model-orbit.jsx"
+  ]
+ },
+ {
+  "slug": "model-picker",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "model-picker.css",
+   "model-picker.jsx"
+  ]
+ },
+ {
+  "slug": "model-router",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "model-router.css",
+   "model-router.jsx"
+  ]
+ },
+ {
+  "slug": "model-usage",
+  "pro": 1,
+  "cssBlocks": 5,
+  "files": [
+   "docs.md",
+   "model-usage.css",
+   "model-usage.jsx"
+  ]
+ },
+ {
+  "slug": "model-wheel",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "model-wheel.css",
+   "model-wheel.jsx",
+   "model-wheel.tsx"
+  ]
+ },
+ {
+  "slug": "notification-stack",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "notification-stack.css",
+   "notification-stack.jsx",
+   "notification-stack.tsx"
+  ]
+ },
+ {
+  "slug": "notification-stack-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "notification-stack-clean.tsx"
+  ]
+ },
+ {
+  "slug": "number-input",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "number-input.tsx"
+  ]
+ },
+ {
+  "slug": "number-input-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "number-input-clean.tsx"
   ]
  },
  {
@@ -1263,7 +2163,663 @@
   "files": [
    "docs.md",
    "number-ticker.css",
-   "number-ticker.jsx"
+   "number-ticker.jsx",
+   "number-ticker.tsx"
+  ]
+ },
+ {
+  "slug": "onboarding",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "onboarding.css",
+   "onboarding.demo.jsx",
+   "onboarding.jsx"
+  ]
+ },
+ {
+  "slug": "onboarding-brand",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "onboarding-brand.css",
+   "onboarding-brand.jsx"
+  ]
+ },
+ {
+  "slug": "onboarding-ready",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "onboarding-ready.css",
+   "onboarding-ready.jsx"
+  ]
+ },
+ {
+  "slug": "onboarding-tone",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "onboarding-tone.css",
+   "onboarding-tone.jsx"
+  ]
+ },
+ {
+  "slug": "onboarding-website",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "onboarding-website.css",
+   "onboarding-website.demo.jsx",
+   "onboarding-website.jsx"
+  ]
+ },
+ {
+  "slug": "otp-input",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "otp-input.css",
+   "otp-input.jsx",
+   "otp-input.tsx"
+  ]
+ },
+ {
+  "slug": "otp-input-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "otp-input-clean.tsx"
+  ]
+ },
+ {
+  "slug": "outreach-branches",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "outreach-branches.css",
+   "outreach-branches.jsx"
+  ]
+ },
+ {
+  "slug": "pagination",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "pagination.tsx"
+  ]
+ },
+ {
+  "slug": "pagination-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "pagination-clean.tsx"
+  ]
+ },
+ {
+  "slug": "parallel-attempts",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "parallel-attempts.css",
+   "parallel-attempts.jsx"
+  ]
+ },
+ {
+  "slug": "permission-request",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "permission-request.css",
+   "permission-request.jsx"
+  ]
+ },
+ {
+  "slug": "petri-net",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "petri-net.css",
+   "petri-net.jsx"
+  ]
+ },
+ {
+  "slug": "plan-vs-actual",
+  "pro": 1,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "plan-vs-actual.jsx"
+  ]
+ },
+ {
+  "slug": "popover",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "popover.tsx"
+  ]
+ },
+ {
+  "slug": "popover-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "popover-clean.tsx"
+  ]
+ },
+ {
+  "slug": "pricing-plans",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "pricing-plans.css",
+   "pricing-plans.jsx"
+  ]
+ },
+ {
+  "slug": "profile-menu",
+  "pro": 0,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "profile-menu.css",
+   "profile-menu.jsx",
+   "profile-menu.tsx"
+  ]
+ },
+ {
+  "slug": "profile-menu-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "profile-menu-clean.tsx"
+  ]
+ },
+ {
+  "slug": "progress-pill",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "progress-pill.css",
+   "progress-pill.jsx"
+  ]
+ },
+ {
+  "slug": "progress-tracker",
+  "pro": 0,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "progress-tracker.css",
+   "progress-tracker.jsx",
+   "progress-tracker.tsx"
+  ]
+ },
+ {
+  "slug": "progress-tracker-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "progress-tracker-clean.tsx"
+  ]
+ },
+ {
+  "slug": "project-card",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "project-card.css",
+   "project-card.jsx"
+  ]
+ },
+ {
+  "slug": "project-flow",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "project-flow.css",
+   "project-flow.jsx"
+  ]
+ },
+ {
+  "slug": "prompt-explorer",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "prompt-explorer.css",
+   "prompt-explorer.jsx"
+  ]
+ },
+ {
+  "slug": "prompt-library",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "prompt-library.css",
+   "prompt-library.jsx"
+  ]
+ },
+ {
+  "slug": "rate-limit-planner",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "rate-limit-planner.css",
+   "rate-limit-planner.jsx"
+  ]
+ },
+ {
+  "slug": "rating",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "rating.tsx"
+  ]
+ },
+ {
+  "slug": "rating-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "rating-clean.tsx"
+  ]
+ },
+ {
+  "slug": "reaction-bar",
+  "pro": 0,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "reaction-bar.css",
+   "reaction-bar.jsx",
+   "reaction-bar.tsx"
+  ]
+ },
+ {
+  "slug": "reaction-bar-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "reaction-bar-clean.tsx"
+  ]
+ },
+ {
+  "slug": "reasoning-summary",
+  "pro": 1,
+  "cssBlocks": 5,
+  "files": [
+   "docs.md",
+   "reasoning-summary.css",
+   "reasoning-summary.jsx"
+  ]
+ },
+ {
+  "slug": "region-dach",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "region-dach.css",
+   "region-dach.jsx",
+   "region-dach.tsx"
+  ]
+ },
+ {
+  "slug": "repo-map",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "repo-map.css",
+   "repo-map.jsx"
+  ]
+ },
+ {
+  "slug": "rerank-list",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "rerank-list.css",
+   "rerank-list.jsx"
+  ]
+ },
+ {
+  "slug": "resizable",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "resizable.css",
+   "resizable.jsx"
+  ]
+ },
+ {
+  "slug": "resizable-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "resizable-clean.tsx"
+  ]
+ },
+ {
+  "slug": "response-stream",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "response-stream.css",
+   "response-stream.jsx"
+  ]
+ },
+ {
+  "slug": "revenue-chat",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "revenue-chat.css",
+   "revenue-chat.jsx"
+  ]
+ },
+ {
+  "slug": "review-center",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "review-center.css",
+   "review-center.jsx"
+  ]
+ },
+ {
+  "slug": "root-cause-tree",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "root-cause-tree.css",
+   "root-cause-tree.jsx"
+  ]
+ },
+ {
+  "slug": "run-controls",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "run-controls.css",
+   "run-controls.jsx"
+  ]
+ },
+ {
+  "slug": "run-inspector",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "run-inspector.css",
+   "run-inspector.jsx"
+  ]
+ },
+ {
+  "slug": "run-transit",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "run-transit.css",
+   "run-transit.jsx"
+  ]
+ },
+ {
+  "slug": "run-window",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "run-window.css",
+   "run-window.jsx"
+  ]
+ },
+ {
+  "slug": "running-now",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "running-now.css",
+   "running-now.jsx"
+  ]
+ },
+ {
+  "slug": "scheduled-runs",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "scheduled-runs.css",
+   "scheduled-runs.jsx"
+  ]
+ },
+ {
+  "slug": "scroll-area",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "scroll-area.tsx"
+  ]
+ },
+ {
+  "slug": "scroll-area-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "scroll-area-clean.tsx"
+  ]
+ },
+ {
+  "slug": "segmented-control",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "segmented-control.css",
+   "segmented-control.demo.jsx",
+   "segmented-control.jsx",
+   "segmented-control.tsx"
+  ]
+ },
+ {
+  "slug": "segmented-control-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "segmented-control-clean.tsx"
+  ]
+ },
+ {
+  "slug": "select",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "select.css",
+   "select.jsx"
+  ]
+ },
+ {
+  "slug": "select-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "select-clean.tsx"
+  ]
+ },
+ {
+  "slug": "separator",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "separator.tsx"
+  ]
+ },
+ {
+  "slug": "separator-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "separator-clean.tsx"
+  ]
+ },
+ {
+  "slug": "settings-billing",
+  "pro": 1,
+  "cssBlocks": 5,
+  "files": [
+   "docs.md",
+   "settings-billing.css",
+   "settings-billing.demo.jsx",
+   "settings-billing.jsx"
+  ]
+ },
+ {
+  "slug": "settings-general",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "settings-general.css",
+   "settings-general.jsx"
+  ]
+ },
+ {
+  "slug": "settings-members",
+  "pro": 1,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "settings-members.css",
+   "settings-members.jsx"
+  ]
+ },
+ {
+  "slug": "settings-models",
+  "pro": 1,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "settings-models.css",
+   "settings-models.jsx"
+  ]
+ },
+ {
+  "slug": "settings-notifications",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "settings-notifications.css",
+   "settings-notifications.jsx"
+  ]
+ },
+ {
+  "slug": "settings-preferences",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "settings-preferences.css",
+   "settings-preferences.jsx"
+  ]
+ },
+ {
+  "slug": "settings-privacy",
+  "pro": 1,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "settings-privacy.css",
+   "settings-privacy.jsx"
+  ]
+ },
+ {
+  "slug": "settings-profile",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "settings-profile.css",
+   "settings-profile.demo.jsx",
+   "settings-profile.jsx"
+  ]
+ },
+ {
+  "slug": "settings-security",
+  "pro": 1,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "settings-security.css",
+   "settings-security.demo.jsx",
+   "settings-security.jsx"
+  ]
+ },
+ {
+  "slug": "settings-subscription",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "settings-subscription.css",
+   "settings-subscription.jsx"
+  ]
+ },
+ {
+  "slug": "setup-guide",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "setup-guide.css",
+   "setup-guide.demo.jsx",
+   "setup-guide.jsx"
   ]
  },
  {
@@ -1273,7 +2829,235 @@
   "files": [
    "docs.md",
    "shimmer-loader.css",
-   "shimmer-loader.jsx"
+   "shimmer-loader.jsx",
+   "shimmer-loader.tsx"
+  ]
+ },
+ {
+  "slug": "side-folder",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "side-folder.css",
+   "side-folder.jsx",
+   "side-folder.tsx"
+  ]
+ },
+ {
+  "slug": "skeleton",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "skeleton.tsx"
+  ]
+ },
+ {
+  "slug": "skeleton-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "skeleton-clean.tsx"
+  ]
+ },
+ {
+  "slug": "smart-recommendation",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "smart-recommendation.css",
+   "smart-recommendation.jsx",
+   "smart-recommendation.tsx"
+  ]
+ },
+ {
+  "slug": "smart-recommendation-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "smart-recommendation-clean.tsx"
+  ]
+ },
+ {
+  "slug": "source-map",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "source-map.css",
+   "source-map.jsx"
+  ]
+ },
+ {
+  "slug": "spinner",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "spinner.css",
+   "spinner.jsx"
+  ]
+ },
+ {
+  "slug": "spinner-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "spinner-clean.tsx"
+  ]
+ },
+ {
+  "slug": "stat-card",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "stat-card.css",
+   "stat-card.jsx"
+  ]
+ },
+ {
+  "slug": "stepper-form",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "stepper-form.css",
+   "stepper-form.jsx"
+  ]
+ },
+ {
+  "slug": "switch",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "switch.css",
+   "switch.jsx"
+  ]
+ },
+ {
+  "slug": "switch-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "switch-clean.tsx"
+  ]
+ },
+ {
+  "slug": "tab-overload",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "tab-overload.css",
+   "tab-overload.jsx",
+   "tab-overload.tsx"
+  ]
+ },
+ {
+  "slug": "tag-input",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "tag-input.css",
+   "tag-input.jsx"
+  ]
+ },
+ {
+  "slug": "tag-input-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "tag-input-clean.tsx"
+  ]
+ },
+ {
+  "slug": "task-board",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "task-board.css",
+   "task-board.demo.jsx",
+   "task-board.jsx"
+  ]
+ },
+ {
+  "slug": "team-invite",
+  "pro": 0,
+  "cssBlocks": 1,
+  "files": [
+   "docs.md",
+   "team-invite.css",
+   "team-invite.jsx",
+   "team-invite.tsx"
+  ]
+ },
+ {
+  "slug": "testimonial-wall",
+  "pro": 0,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "testimonial-wall.css",
+   "testimonial-wall.jsx",
+   "testimonial-wall.tsx"
+  ]
+ },
+ {
+  "slug": "testimonial-wall-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "testimonial-wall-clean.tsx"
+  ]
+ },
+ {
+  "slug": "text-area",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "text-area.css",
+   "text-area.jsx"
+  ]
+ },
+ {
+  "slug": "text-area-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "text-area-clean.tsx"
+  ]
+ },
+ {
+  "slug": "text-field",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "text-field.css",
+   "text-field.jsx"
+  ]
+ },
+ {
+  "slug": "text-field-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "text-field-clean.tsx"
   ]
  },
  {
@@ -1283,13 +3067,56 @@
   "files": [
    "docs.md",
    "text-reveal.css",
-   "text-reveal.jsx"
+   "text-reveal.jsx",
+   "text-reveal.tsx"
+  ]
+ },
+ {
+  "slug": "thinking-loader",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "thinking-loader.css",
+   "thinking-loader.demo.jsx",
+   "thinking-loader.jsx",
+   "thinking-loader.tsx"
+  ]
+ },
+ {
+  "slug": "thinking-loader-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "thinking-loader-clean.tsx"
+  ]
+ },
+ {
+  "slug": "thinking-state",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "thinking-state.css",
+   "thinking-state.demo.jsx",
+   "thinking-state.jsx"
+  ]
+ },
+ {
+  "slug": "threat-model",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "threat-model.css",
+   "threat-model.jsx"
   ]
  },
  {
   "slug": "tilt-card",
   "pro": 1,
-  "cssBlocks": 1,
+  "cssBlocks": 2,
   "files": [
    "docs.md",
    "tilt-card.css",
@@ -1297,20 +3124,268 @@
   ]
  },
  {
-  "slug": "plan-vs-actual",
-  "pro": true,
-  "cssBlocks": 1,
+  "slug": "time-picker",
+  "pro": 0,
+  "cssBlocks": 0,
   "files": [
-   "plan-vs-actual.jsx"
+   "docs.md",
+   "time-picker.tsx"
   ]
  },
  {
-  "slug": "scheduled-runs",
-  "pro": true,
+  "slug": "time-picker-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "time-picker-clean.tsx"
+  ]
+ },
+ {
+  "slug": "tips-panel",
+  "pro": 0,
+  "cssBlocks": 10,
+  "files": [
+   "docs.md",
+   "tips-panel.css",
+   "tips-panel.jsx",
+   "tips-panel.tsx"
+  ]
+ },
+ {
+  "slug": "tips-panel-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "tips-panel-clean.tsx"
+  ]
+ },
+ {
+  "slug": "toaster",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "toaster.css",
+   "toaster.jsx"
+  ]
+ },
+ {
+  "slug": "toggle-group",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "toggle-group.css",
+   "toggle-group.jsx"
+  ]
+ },
+ {
+  "slug": "toggle-group-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "toggle-group-clean.tsx"
+  ]
+ },
+ {
+  "slug": "token-budget",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "token-budget.css",
+   "token-budget.jsx"
+  ]
+ },
+ {
+  "slug": "token-flow",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "token-flow.css",
+   "token-flow.jsx"
+  ]
+ },
+ {
+  "slug": "tool-access-map",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "tool-access-map.css",
+   "tool-access-map.jsx"
+  ]
+ },
+ {
+  "slug": "tool-activity",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "tool-activity.css",
+   "tool-activity.jsx"
+  ]
+ },
+ {
+  "slug": "tool-call-card",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "tool-call-card.css",
+   "tool-call-card.demo.jsx",
+   "tool-call-card.jsx",
+   "tool-call-card.tsx"
+  ]
+ },
+ {
+  "slug": "tool-call-card-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "tool-call-card-clean.tsx"
+  ]
+ },
+ {
+  "slug": "tool-calls-network",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "tool-calls-network.css",
+   "tool-calls-network.jsx"
+  ]
+ },
+ {
+  "slug": "tooltip",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "tooltip.tsx"
+  ]
+ },
+ {
+  "slug": "tooltip-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "tooltip-clean.tsx"
+  ]
+ },
+ {
+  "slug": "trace-waterfall",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "trace-waterfall.css",
+   "trace-waterfall.jsx"
+  ]
+ },
+ {
+  "slug": "tree-view",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "tree-view.css",
+   "tree-view.jsx"
+  ]
+ },
+ {
+  "slug": "tree-view-clean",
+  "pro": 0,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "tree-view-clean.tsx"
+  ]
+ },
+ {
+  "slug": "trend-chart",
+  "pro": 1,
+  "cssBlocks": 0,
+  "files": [
+   "docs.md",
+   "trend-chart.jsx"
+  ]
+ },
+ {
+  "slug": "usage-meter",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "usage-meter.css",
+   "usage-meter.demo.jsx",
+   "usage-meter.jsx"
+  ]
+ },
+ {
+  "slug": "voice-capture",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "voice-capture.css",
+   "voice-capture.jsx"
+  ]
+ },
+ {
+  "slug": "voice-orb",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "voice-orb.css",
+   "voice-orb.jsx"
+  ]
+ },
+ {
+  "slug": "voice-session",
+  "pro": 1,
+  "cssBlocks": 4,
+  "files": [
+   "docs.md",
+   "voice-session.css",
+   "voice-session.jsx"
+  ]
+ },
+ {
+  "slug": "workflow-builder",
+  "pro": 1,
+  "cssBlocks": 3,
+  "files": [
+   "docs.md",
+   "workflow-builder.css",
+   "workflow-builder.jsx"
+  ]
+ },
+ {
+  "slug": "world-map",
+  "pro": 1,
   "cssBlocks": 1,
   "files": [
-   "scheduled-runs.css",
-   "scheduled-runs.jsx"
+   "docs.md",
+   "world-map.css",
+   "world-map.jsx"
+  ]
+ },
+ {
+  "slug": "writing-assistant",
+  "pro": 1,
+  "cssBlocks": 2,
+  "files": [
+   "docs.md",
+   "writing-assistant.css",
+   "writing-assistant.jsx"
   ]
  }
 ]

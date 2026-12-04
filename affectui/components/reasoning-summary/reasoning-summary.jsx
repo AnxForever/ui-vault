@@ -468,23 +468,21 @@ function f({
                   (0, r.jsx)(`span`, {
                     className: `ui-rs__stack`,
                     "aria-hidden": `true`,
-                    children: i
-                      .slice(0, 4)
-                      .map((e) =>
-                        (0, r.jsx)(
-                          `span`,
-                          {
-                            className: `ui-rs__src`,
-                            title: e.name,
-                            children:
-                              e.logo ??
-                              (0, r.jsx)(`b`, {
-                                children: Array.from(e.name)[0]?.toUpperCase(),
-                              }),
-                          },
-                          e.id,
-                        ),
+                    children: i.slice(0, 4).map((e) =>
+                      (0, r.jsx)(
+                        `span`,
+                        {
+                          className: `ui-rs__src`,
+                          title: e.name,
+                          children:
+                            e.logo ??
+                            (0, r.jsx)(`b`, {
+                              children: Array.from(e.name)[0]?.toUpperCase(),
+                            }),
+                        },
+                        e.id,
                       ),
+                    ),
                   }),
                   (0, r.jsxs)(`span`, {
                     children: [

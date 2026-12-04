@@ -3,7 +3,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - Page: https://www.affectui.com/components/context-window
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/context-window.json` (needs the Pro access key)
 - Import: `@/components/ui/context-window`
 
@@ -47,6 +47,27 @@ export function SessionContext() {
 }
 ```
 
+### Example: Wired to your session
+
+```tsx
+const { parts, limit, detach, compact } = useSession();
+
+<ContextWindow
+  parts={parts}
+  limit={limit}
+  onRemoveItem={(partId, itemId) => detach(itemId)}
+  // The cells shimmer until the promise settles; then pass the smaller part back in
+  onCompact={() => compact()}
+  action={{ label: "New chat", onClick: startOver }}
+/>
+```
+
+### Example: Warn earlier, coarser field
+
+```tsx
+<ContextWindow parts={parts} limit={1_000_000} warnAt={0.6} cells={120} columns={24} title="Context" />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -66,8 +87,10 @@ export function SessionContext() {
 
 ### Keyboard
 
-- Tab: Through the parts that can be opened, the Compact button, the items' remove buttons and the action
-- Enter / Space: Opens or closes a part with items, presses Compact or removes an item
+| Keys | Action |
+| --- | --- |
+| Tab | Through the parts that can be opened, the Compact button, the items' remove buttons and the action |
+| Enter / Space | Opens or closes a part with items, presses Compact or removes an item |
 
 ### Accessibility
 
@@ -90,7 +113,7 @@ export function SessionContext() {
 - Touch screens: taller rows and buttons
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - A part with items takes its tokens from the items' sum – leave tokens out there
 - One cell stands for limit / cells tokens; any part with tokens gets at least one cell so it never disappears
@@ -100,6 +123,8 @@ export function SessionContext() {
 
 - React 19
 
-Related: usage-meter, tool-call-card, chat-composer
+### Related
+
+`usage-meter` · `tool-call-card` · `chat-composer`
 
 ---

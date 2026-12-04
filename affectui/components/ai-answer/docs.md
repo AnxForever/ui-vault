@@ -3,7 +3,7 @@
 Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 - Page: https://www.affectui.com/components/ai-answer
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/ai-answer.json` (needs the Pro access key)
 - Import: `@/components/ui/ai-answer`
 
@@ -37,6 +37,8 @@ export function Answer({ text, done }: { text: string; done: boolean }) {
       streaming={!done}
       onRegenerate={() => regenerate()}
       onFeedback={(value, reason) => track("answer_feedback", { value, reason })}
+      // No surface of its own – add framed when it stands alone on the page
+      framed
     />
   );
 }
@@ -59,12 +61,15 @@ export function Answer({ text, done }: { text: string; done: boolean }) {
 | onFeedback | `(value: "up" \| "down", reason?: string) => void` |  | Thumbs up, or thumbs down with the reason that was picked |
 | feedbackReasons | `string[]` | `["Not accurate", "Wrong source", "Too long", "Out of date"]` | Reasons offered after a thumbs down |
 | onCopy | `(text: string) => void` |  | Called with the copied text: the answer without markup plus a numbered source list |
+| framed | `boolean` | `false` | Puts the answer on its own white card in a gray tray. Off, it has no background, shadow or padding and takes on the thread, panel or sheet it sits in |
 | className | `string` |  | Extra class on the root |
 
 ### Keyboard
 
-- Tab: Moves through source cards, citation chips, follow-ups and actions
-- Esc: Closes the source preview of the focused chip
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through source cards, citation chips, follow-ups and actions |
+| Esc | Closes the source preview of the focused chip |
 
 ### Accessibility
 
@@ -76,12 +81,12 @@ export function Answer({ text, done }: { text: string; done: boolean }) {
 
 - Source cards pop in one after another while the label reads "Reading 6 sources"
 - Words fade in out of a light blur, citation chips pop in, a pulsing dot marks where the text grows
-- Hovering a chip lights up its source card, hovering a card lights up its chips
-- The card glides to its new height; with prefers-reduced-motion the answer appears at once
+- Hovering a chip lights up its source card (or the "+N" tile), hovering a card or the tile lights up its chips
+- The answer glides to its new height; with prefers-reduced-motion the answer appears at once
 
 ### Responsive
 
-- Fills its container up to 640px; source cards scroll sideways on narrow screens
+- Fills its container up to 640px; up to three source cards fit the row, the rest are a "+N" tile – two cards below 480px
 - Tap a citation chip to open its preview on touch screens
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
@@ -89,6 +94,8 @@ export function Answer({ text, done }: { text: string; done: boolean }) {
 
 - React 19
 
-Related: thinking-state, chat-composer, comment-thread
+### Related
+
+`thinking-state` · `chat-composer` · `comment-thread`
 
 ---

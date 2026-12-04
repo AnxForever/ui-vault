@@ -2,8 +2,8 @@
 
 AI model names on a turning drum – the rows bend away at the edges and each model lands on a soft gray fill
 
-- Page: https://www.affectui.com/illustrations/model-wheel
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/model-wheel
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/model-wheel.json`
 - Import: `@/components/ui/model-wheel`
 
@@ -32,6 +32,17 @@ export function FeatureCard() {
 }
 ```
 
+### Example: Slower, with your own models
+
+```tsx
+import { ModelWheel, defaultModels } from "@/components/ui/model-wheel";
+
+<ModelWheel
+  hold={2400}
+  models={defaultModels.filter((m) => m.name !== "Llama")}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -53,14 +64,14 @@ export function FeatureCard() {
 - Every turn runs on a soft spring: the drum gathers speed, overshoots a touch and locks onto the next model like a magnet
 - Grab the wheel and drag it up or down to spin it; a quick flick keeps it turning, then it snaps onto the closest model
 - The wheel turns downwards; the model in the middle sits on a gray fill that grows or shrinks to its name
-- Runs only while on screen; with prefers-reduced-motion it doesn't turn by itself, but can still be spun by hand
+- Runs only while on screen; with prefers-reduced-motion it doesn't turn by itself; spun by hand it follows the finger and lands on the closest model without swinging
 
 ### Responsive
 
 - Fixed height of seven rows; the width follows its container
 - Light and dark mode via a .dark class or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Brand marks belong to their owners – check you may show them before you ship
 
@@ -68,6 +79,8 @@ export function FeatureCard() {
 
 - React 19
 
-Related: glow-keyboard, chat-composer
+### Related
+
+`glow-keyboard` · `chat-composer`
 
 ---

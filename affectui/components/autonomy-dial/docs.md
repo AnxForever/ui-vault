@@ -3,7 +3,7 @@
 How much an agent may do on its own – a three-stop dial, and its real actions gliding between “Runs on its own” and “Asks you first”, with a lock for what always asks
 
 - Page: https://www.affectui.com/components/autonomy-dial
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/autonomy-dial.json` (needs the Pro access key)
 - Import: `@/components/ui/autonomy-dial`
 
@@ -49,11 +49,27 @@ export function AgentPermissions() {
 }
 ```
 
+### Example: Check an action at run time
+
+```tsx
+import { asksFirst } from "@/components/ui/autonomy-dial";
+
+// The same rule the dial shows – use it where the agent decides whether to pause
+if (asksFirst(action, settings.level, settings.pinned)) await requestApproval(action);
+else await run(action);
+```
+
+### Example: Uncontrolled
+
+```tsx
+<AutonomyDial actions={actions} defaultLevel={0} defaultPinned={["spend"]} onLevelChange={save} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| actions | `AgentAction[]` |  | The agent's actions: { id, label, detail?, risk: "safe" | "risky" | "destructive", icon? } |
+| actions | `AgentAction[]` |  | The agent's actions: { id, label, detail?, risk: "safe" \| "risky" \| "destructive", icon? } |
 | level | `0 \| 1 \| 2` |  | Controlled level: 0 Always ask, 1 If risky (safe actions run), 2 Full auto |
 | defaultLevel | `0 \| 1 \| 2` | `1` | Starting level when uncontrolled |
 | onLevelChange | `(level: AutonomyLevel) => void` |  | Another level was picked |
@@ -66,9 +82,11 @@ export function AgentPermissions() {
 
 ### Keyboard
 
-- ← / →: Picks the previous or next level (also ↑ ↓)
-- Tab: Moves from the levels to the locks of the actions
-- Space: Sets or removes the focused lock
+| Keys | Action |
+| --- | --- |
+| ← / → | Picks the previous or next level (also ↑ ↓) |
+| Tab | Moves from the levels to the locks of the actions |
+| Space | Sets or removes the focused lock |
 
 ### Accessibility
 
@@ -89,7 +107,7 @@ export function AgentPermissions() {
 - Without hover (touch) the locks are always visible; touch screens get taller rows
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - asksFirst(action, level, pinned) is exported – use the same rule when the agent runs, so the setting and the behaviour never drift apart
 - Rule: pinned always asks; level 0 asks for everything; level 1 runs only "safe" actions; level 2 runs everything not pinned
@@ -100,6 +118,8 @@ export function AgentPermissions() {
 
 - React 19
 
-Related: approval-card, agent-steering, integration-settings, agent-plan
+### Related
+
+`approval-card` · `agent-steering` · `integration-settings` · `agent-plan`
 
 ---

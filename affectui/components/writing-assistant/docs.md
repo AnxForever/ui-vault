@@ -3,7 +3,7 @@
 AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 
 - Page: https://www.affectui.com/components/writing-assistant
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/writing-assistant.json` (needs the Pro access key)
 - Import: `@/components/ui/writing-assistant`
 
@@ -14,7 +14,7 @@ AI chat card with a soft gradient glow, suggestions, streaming replies and live 
 
 ### When not to use
 
-- Long conversations with files, tools and model settings – use the Chat Composer or the AI Workspace block
+- Long conversations with files, tools and model settings – use the Chat Composer or the AI Chat / Start screen
 - When you can't send voice to the browser's speech service – set speech="simulate" or hide the mic
 
 ### Usage
@@ -52,9 +52,11 @@ export function Helper() {
 
 ### Keyboard
 
-- Enter: Sends what's in the prompt field
-- Shift / Enter: Starts a new line – the field grows up to four lines, then scrolls
-- Tab: Moves through the suggestions, the field, Send, the mic and New chat
+| Keys | Action |
+| --- | --- |
+| Enter | Sends what's in the prompt field |
+| Shift / Enter | Starts a new line – the field grows up to four lines, then scrolls |
+| Tab | Moves through the suggestions, the field, Send, the mic and New chat |
 
 ### Accessibility
 

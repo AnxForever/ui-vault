@@ -3,7 +3,7 @@
 AI working panel with a live timer, searched sources and thinking steps that appear one by one
 
 - Page: https://www.affectui.com/components/thinking-state
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/thinking-state.json` (needs the Pro access key)
 - Import: `@/components/ui/thinking-state`
 
@@ -33,6 +33,32 @@ export function AssistantMessage() {
 }
 ```
 
+### Example: Sources with icons
+
+```tsx
+<ThinkingState
+  steps={[
+    {
+      kind: "search",
+      label: "Searched",
+      activeLabel: "Searching the web",
+      sources: [
+        { label: "Slack – #launch", icon: <SlackIcon />, href: "https://slack.com" },
+        { label: "Notion – Roadmap", icon: <NotionIcon />, href: "https://notion.so", tooltip: "Team roadmap" },
+      ],
+      moreSources: [{ label: "Wikipedia – Product launch", href: "https://en.wikipedia.org" }],
+    },
+    { kind: "step", label: "Comparing the results" },
+  ]}
+/>
+```
+
+### Example: Faster, looping preview
+
+```tsx
+<ThinkingState steps={steps} stepMs={800} loop />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -46,8 +72,10 @@ export function AssistantMessage() {
 
 ### Keyboard
 
-- Enter / Space: Collapse or expand the steps (on the header), or show more sources
-- Tab: Move through the source links – each shows its tooltip on focus
+| Keys | Action |
+| --- | --- |
+| Enter / Space | Collapse or expand the steps (on the header), or show more sources |
+| Tab | Move through the source links – each shows its tooltip on focus |
 
 ### Accessibility
 
@@ -71,6 +99,8 @@ export function AssistantMessage() {
 
 - React 19
 
-Related: chat-composer, progress-tracker
+### Related
+
+`chat-composer` · `progress-tracker`
 
 ---

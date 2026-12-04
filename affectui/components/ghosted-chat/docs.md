@@ -2,8 +2,8 @@
 
 Unanswered chat messages marked as read, with a thumbs-down reply on hover
 
-- Page: https://www.affectui.com/illustrations/ghosted-chat
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/ghosted-chat
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/ghosted-chat.json`
 - Import: `@/components/ui/ghosted-chat`
 

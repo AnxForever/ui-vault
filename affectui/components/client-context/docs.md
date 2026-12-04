@@ -2,8 +2,8 @@
 
 A client workspace with live numbers and a shared context timeline – switch clients, search, filter and add notes or files
 
-- Page: https://www.affectui.com/blocks/client-context
-- Section: Blocks · Productivity
+- Page: https://www.affectui.com/components/client-context
+- Section: Screens · Productivity
 - Install: `npx shadcn@latest add https://www.affectui.com/r/client-context.json` (needs the Pro access key)
 - Import: `@/components/ui/client-context`
 
@@ -46,10 +46,12 @@ export function ClientPage() {
 
 ### Keyboard
 
-- ⌘ / Enter: Adds the context you typed
-- @: Suggests the client's reports – Enter or Tab inserts the first
-- Esc: Closes the switcher, the filter and the mention suggestions
-- Tab: Moves through the switcher, tabs, search, filter and composer
+| Keys | Action |
+| --- | --- |
+| ⌘ / Enter | Adds the context you typed |
+| @ | Suggests the client's reports – Enter or Tab inserts the first |
+| Esc | Closes the switcher, the filter and the mention suggestions |
+| Tab | Moves through the switcher, tabs, search, filter and composer |
 
 ### Accessibility
 

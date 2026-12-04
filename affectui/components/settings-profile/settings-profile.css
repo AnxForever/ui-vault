@@ -1,0 +1,30 @@
+
+/* Loading: the same cards and rows, gray shapes in place of the data – nothing moves when it lands */
+.ui-as [data-skel] { pointer-events: none; }
+.ui-sp-skel-line { display: flex; align-items: center; min-width: 0; max-width: 100%; }
+.ui-sp-skel-line--inline { display: inline-flex; vertical-align: top; }
+.ui-sp-skel-control { display: flex; flex: none; height: 32px; max-width: 100%; }
+.ui-sp-skel-control--button { height: 24px; }
+.ui-sp-skel-switch { display: flex; flex: none; width: 32px; height: 20px; }
+@media (pointer: coarse) {
+  .ui-sp-skel-control { height: 38px; }
+  .ui-sp-skel-control--button { height: 32px; }
+  .ui-sp-skel-switch { width: 40px; height: 24px; }
+}
+.ui-sp-skel-ghost { position: relative; display: inline-flex; flex: none; vertical-align: top; }
+/* In running text: the control stays inline, so the line keeps its height */
+.ui-sp-skel-ghost--inline { display: inline-block; vertical-align: baseline; }
+.ui-sp-skel-ghost > :not(.ui-as-skel, style) { visibility: hidden; }
+.ui-sp-skel-ghost__fill { position: absolute; inset: 0; }
+/* A text area: the empty field keeps its size, the lines sit where its text starts */
+.ui-sp-skel-area { position: relative; }
+.ui-sp-skel-area__lines { position: absolute; top: 7px; right: 40px; left: 10px; display: grid; }
+.ui-sp-skel-area[data-labelled] .ui-sp-skel-area__lines { top: 33px; }
+.ui-sp-skel-area .ui-tac__count, .ui-sp-skel-area .ui-tac__expand { visibility: hidden; }
+/* Narrow: a switch stays next to its label, like the real one */
+@container ui-as-main (max-width: 600px) {
+  .ui-sg-row:has(> .ui-sp-skel-switch) { flex-direction: row; align-items: center; }
+}
+
+
+.ui-sp{max-width: 760px;margin: 0 auto}.ui-sp-note{display: flex;align-items: center;gap: 8px;margin: 24px 0 0;padding: 10px 12px;border-radius: var(--aui-radius-lg, 10px);background: var(--frame);box-shadow: inset 0 0 0 0.5px var(--line);font-size: 13px;line-height: 20px;color: var(--text)}.ui-sp-note svg{flex: none;color: var(--muted)}.ui-sp-head{margin-top: 36px}.ui-sp-head h2{margin: 0;font-size: 14px;line-height: 20px;font-weight: 500;color: var(--strong)}.ui-sp-head p{margin: 2px 0 0;font-size: 13px;line-height: 20px;color: var(--muted)}.ui-sp-card{position: relative;margin-top: 12px;border-radius: calc(var(--aui-radius-lg, 10px) + 2px);background: var(--card);box-shadow: var(--card-shadow)}.ui-sp-note + .ui-sp-card{margin-top: 16px}.ui-sp-card--alone{margin-top: 24px}.ui-sp-row{display: flex;align-items: center;justify-content: space-between;gap: 24px;min-height: 60px;padding: 10px 12px 10px 16px}.ui-sp-row + .ui-sp-row{box-shadow: inset 0 0.5px 0 var(--line)}.ui-sp-label{display: grid;min-width: 0}.ui-sp-label b{font-size: 13px;line-height: 20px;font-weight: 500;color: var(--strong)}.ui-sp-label b, .ui-sp-label small{overflow-wrap: anywhere}.ui-sp-label small{overflow: hidden;font-size: 12px;line-height: 16px;color: var(--muted);text-overflow: ellipsis}.ui-sp-control{display: flex;flex: none;align-items: center;gap: 8px;min-width: 0}.ui-sp-row > :is(.ui-buttonc, .ui-as-anchor), .ui-sp-control > .ui-buttonc{flex: none}.ui-sp-field{flex: none;width: 240px}.ui-sp-field--quiet{width: 200px}.ui-sp-avatar{position: relative;display: grid;flex: none;place-items: center;width: 40px;height: 40px;border-radius: 50%;background: var(--accent-soft);font-size: 13px;font-weight: 500;color: var(--accent)}.ui-sp-avatar img{width: 100%;height: 100%;object-fit: cover;border-radius: inherit}.ui-sp-avatar__remove{position: absolute;top: -3px;right: -3px;display: grid;place-items: center;width: 18px;height: 18px;border-radius: 50%;background: var(--card);box-shadow: var(--card-shadow);color: var(--muted)}.ui-sp-avatar__remove:hover{color: var(--ink)}.ui-sp-avatar__remove::before{content: "";position: absolute;inset: -7px}.ui-sp-avatar__remove:focus-visible{outline: 2px solid var(--ui-as-focus);outline-offset: 2px;box-shadow: var(--card-shadow);color: var(--ink)}@container ui-as-main (max-width: 600px){.ui-sp-row{flex-direction: column;align-items: stretch;gap: 10px;padding: 12px 14px}.ui-sp-field{width: 100%}.ui-sp-control{flex: 1}.ui-sp-control .ui-sp-field{flex: 1;width: auto;min-width: 0}}

@@ -3,7 +3,7 @@
 Account card with the signed-in user, menu actions and profile setup progress
 
 - Page: https://www.affectui.com/components/profile-menu
-- Section: Components · Navigation
+- Section: Screens · Navigation
 - Install: `npx shadcn@latest add https://www.affectui.com/r/profile-menu.json`
 - Import: `@/components/ui/profile-menu`
 
@@ -50,10 +50,12 @@ export function Account() {
 
 ### Keyboard
 
-- Tab: Move into the menu
-- ↑ / ↓: Move between the actions
-- Home / End: Jump to the first or last action
-- Enter / Space: Run the focused action
+| Keys | Action |
+| --- | --- |
+| Tab | Move into the menu |
+| ↑ / ↓ | Move between the actions |
+| Home / End | Jump to the first or last action |
+| Enter / Space | Run the focused action |
 
 ### Accessibility
 
@@ -73,6 +75,8 @@ export function Account() {
 
 - React 19
 
-Related: progress-tracker
+### Related
+
+`progress-tracker`
 
 ---

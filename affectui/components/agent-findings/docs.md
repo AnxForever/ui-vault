@@ -3,7 +3,7 @@
 A swarm of agents checking something – one calm row per agent with its progress, and their findings sliding into a short feed as they're found
 
 - Page: https://www.affectui.com/components/agent-findings
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-findings.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-findings`
 
@@ -48,8 +48,10 @@ export function Run({ agents, findings }: { agents: FindingAgent[]; findings: Fi
 
 ### Keyboard
 
-- Tab: Moves through the agents and the findings in the feed
-- Enter / Space: On an agent: shows only its findings (again: all); on a finding: opens it
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through the agents and the findings in the feed |
+| Enter / Space | On an agent: shows only its findings (again: all); on a finding: opens it |
 
 ### Accessibility
 

@@ -3,7 +3,7 @@
 Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 
 - Page: https://www.affectui.com/components/agent-steering
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-steering.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-steering`
 
@@ -52,6 +52,26 @@ export function Run({ run }: { run: AgentRun }) {
 }
 ```
 
+### Example: Apply a note right away
+
+```tsx
+// ⌘↵ in the field, or "Now" on a queued note: attach it to the active step and restart that step
+onInterrupt={(text, queuedId) => {
+  if (queuedId) setQueue((q) => q.filter((n) => n.id !== queuedId));
+  setSteps((list) =>
+    list.map((s) => (s.status === "active" ? { ...s, startedAt: Date.now(), notes: [...(s.notes ?? []), { id: queuedId ?? crypto.randomUUID(), text, picked: "now" }] } : s)),
+  );
+  agent.restartStep(text);
+}}
+```
+
+### Example: A note that changes the step
+
+```tsx
+// Rename the step in the same update that moves the note in – both show at once
+{ ...step, title: "Write migration 0042 for Postgres 16", notes: [{ id, text: "Use Postgres 16 syntax", picked: "next" }] }
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -72,11 +92,13 @@ export function Run({ run }: { run: AgentRun }) {
 
 ### Keyboard
 
-- ↵: Queues the note for the next step
-- ⌘ / ↵: Applies the note to the active step right away (Ctrl ↵ on Windows)
-- Shift / ↵: New line in the note
-- Esc: Clears the field
-- Tab: Moves to Pause, the queued notes' Now and ✕ buttons and the send button
+| Keys | Action |
+| --- | --- |
+| ↵ | Queues the note for the next step |
+| ⌘ / ↵ | Applies the note to the active step right away (Ctrl ↵ on Windows) |
+| Shift / ↵ | New line in the note |
+| Esc | Clears the field |
+| Tab | Moves to Pause, the queued notes' Now and ✕ buttons and the send button |
 
 ### Accessibility
 
@@ -99,7 +121,7 @@ export function Run({ run }: { run: AgentRun }) {
 - Touch screens get larger buttons
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - The component never runs anything itself: it shows steps and queue as passed and reports onQueue / onInterrupt / onRemove
 - To show that the agent took a note in, remove it from queue and add it (same id, picked: "next" or "now") to the step's notes in one update
@@ -109,6 +131,8 @@ export function Run({ run }: { run: AgentRun }) {
 
 - React 19
 
-Related: agent-plan, agent-inbox, tool-call-card, thinking-state
+### Related
+
+`agent-plan` · `agent-inbox` · `tool-call-card` · `thinking-state`
 
 ---

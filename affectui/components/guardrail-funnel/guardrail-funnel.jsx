@@ -786,75 +786,73 @@ function x({
                               ? `Pick a check to see what it caught`
                               : `Nothing caught in this range`,
                       })
-                    : V.examples
-                        .slice(0, b)
-                        .map((e) =>
-                          (0, r.jsxs)(
-                            `li`,
-                            {
-                              className: `ui-gdf__ex`,
-                              children: [
-                                e.logo &&
-                                  (0, r.jsx)(`span`, {
-                                    className: `ui-gdf__logo`,
-                                    "aria-hidden": `true`,
-                                    children: e.logo,
-                                  }),
-                                (0, r.jsxs)(`span`, {
-                                  className: `ui-gdf__ex-body`,
-                                  children: [
-                                    (0, r.jsx)(`span`, {
-                                      className: `ui-gdf__ex-text`,
-                                      "data-code": e.code ? `` : void 0,
-                                      dir: `auto`,
-                                      title: e.replace ? void 0 : e.text,
-                                      children: (0, r.jsx)(ne, { ex: e }),
-                                    }),
-                                    (e.rule || e.at) &&
-                                      (0, r.jsxs)(`span`, {
-                                        className: `ui-gdf__ex-meta`,
-                                        children: [
-                                          e.rule &&
-                                            (0, r.jsx)(`span`, {
-                                              className: `ui-gdf__rule`,
-                                              dir: `auto`,
-                                              title: e.rule,
-                                              children: e.rule,
-                                            }),
-                                          e.at &&
-                                            (0, r.jsx)(`span`, {
-                                              className: `ui-gdf__at`,
-                                              children: e.at,
-                                            }),
-                                        ],
-                                      }),
-                                  ],
+                    : V.examples.slice(0, b).map((e) =>
+                        (0, r.jsxs)(
+                          `li`,
+                          {
+                            className: `ui-gdf__ex`,
+                            children: [
+                              e.logo &&
+                                (0, r.jsx)(`span`, {
+                                  className: `ui-gdf__logo`,
+                                  "aria-hidden": `true`,
+                                  children: e.logo,
                                 }),
-                                e.resolved
-                                  ? (0, r.jsxs)(`span`, {
-                                      className: `ui-gdf__done`,
+                              (0, r.jsxs)(`span`, {
+                                className: `ui-gdf__ex-body`,
+                                children: [
+                                  (0, r.jsx)(`span`, {
+                                    className: `ui-gdf__ex-text`,
+                                    "data-code": e.code ? `` : void 0,
+                                    dir: `auto`,
+                                    title: e.replace ? void 0 : e.text,
+                                    children: (0, r.jsx)(ne, { ex: e }),
+                                  }),
+                                  (e.rule || e.at) &&
+                                    (0, r.jsxs)(`span`, {
+                                      className: `ui-gdf__ex-meta`,
                                       children: [
-                                        (0, r.jsx)(g, {}),
-                                        (0, r.jsx)(`span`, {
-                                          dir: `auto`,
-                                          children: e.resolved,
-                                        }),
+                                        e.rule &&
+                                          (0, r.jsx)(`span`, {
+                                            className: `ui-gdf__rule`,
+                                            dir: `auto`,
+                                            title: e.rule,
+                                            children: e.rule,
+                                          }),
+                                        e.at &&
+                                          (0, r.jsx)(`span`, {
+                                            className: `ui-gdf__at`,
+                                            children: e.at,
+                                          }),
                                       ],
+                                    }),
+                                ],
+                              }),
+                              e.resolved
+                                ? (0, r.jsxs)(`span`, {
+                                    className: `ui-gdf__done`,
+                                    children: [
+                                      (0, r.jsx)(g, {}),
+                                      (0, r.jsx)(`span`, {
+                                        dir: `auto`,
+                                        children: e.resolved,
+                                      }),
+                                    ],
+                                  })
+                                : e.action && w
+                                  ? (0, r.jsx)(`button`, {
+                                      type: `button`,
+                                      className: `ui-gdf__act`,
+                                      title: e.action,
+                                      onClick: () => w(V.id, e.id),
+                                      children: e.action,
                                     })
-                                  : e.action && w
-                                    ? (0, r.jsx)(`button`, {
-                                        type: `button`,
-                                        className: `ui-gdf__act`,
-                                        title: e.action,
-                                        onClick: () => w(V.id, e.id),
-                                        children: e.action,
-                                      })
-                                    : null,
-                              ],
-                            },
-                            `${V.id}-${e.id}`,
-                          ),
+                                  : null,
+                            ],
+                          },
+                          `${V.id}-${e.id}`,
                         ),
+                      ),
             }),
           ],
         }),

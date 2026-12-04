@@ -2,8 +2,8 @@
 
 The face of a voice assistant – a sphere of dots that breathes, catches sound, collapses into a spinning ring while thinking and ripples when it speaks
 
-- Page: https://www.affectui.com/illustrations/voice-orb
-- Section: Illustrations · Product scenes
+- Page: https://www.affectui.com/components/voice-orb
+- Section: Screens · Product scenes
 - Install: `npx shadcn@latest add https://www.affectui.com/r/voice-orb.json` (needs the Pro access key)
 - Import: `@/components/ui/voice-orb`
 
@@ -30,6 +30,46 @@ export function VoiceMode() {
 }
 ```
 
+### Example: Driven by the microphone
+
+```tsx
+// level from a Web Audio analyser, 0–1
+const [level, setLevel] = useState(0);
+useEffect(() => {
+  const data = new Uint8Array(analyser.frequencyBinCount);
+  let frame = 0;
+  const read = () => {
+    analyser.getByteTimeDomainData(data);
+    let peak = 0;
+    for (const v of data) peak = Math.max(peak, Math.abs(v - 128) / 128);
+    setLevel(peak);
+    frame = requestAnimationFrame(read);
+  };
+  read();
+  return () => cancelAnimationFrame(frame);
+}, [analyser]);
+
+<VoiceOrb state="listening" level={level} />
+```
+
+### Example: Own color, size and texts
+
+```tsx
+<VoiceOrb
+  state="thinking"
+  size={320}
+  dots={800}
+  accent="#7c5cff"
+  label={{ idle: "Hold space to talk", thinking: "Searching your docs" }}
+/>
+```
+
+### Example: Just the orb
+
+```tsx
+<VoiceOrb state="speaking" label={false} interactive={false} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -47,7 +87,9 @@ export function VoiceMode() {
 
 ### Keyboard
 
-- Enter / Space: With onPress: presses the orb
+| Keys | Action |
+| --- | --- |
+| Enter / Space | With onPress: presses the orb |
 
 ### Accessibility
 
@@ -71,7 +113,7 @@ export function VoiceMode() {
 - Touch screens: no pointer effect, the press works as usual
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Changing state or level never restarts the animation – only size and dots rebuild the canvas
 - Smooth a raw microphone level a little before passing it, or pass it as is: the orb eases towards it anyway
@@ -80,6 +122,8 @@ export function VoiceMode() {
 
 - React 19
 
-Related: thinking-loader, thinking-state, chat-composer
+### Related
+
+`thinking-loader` · `thinking-state` · `chat-composer`
 
 ---

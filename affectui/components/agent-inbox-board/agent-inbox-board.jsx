@@ -947,63 +947,61 @@ function be({
                               ? (0, b.jsx)(p, {
                                   label: `Loading ${e.label}`,
                                   className: `ui-aib-col__cards`,
-                                  children: [0, 1, 2]
-                                    .slice(0, 3 - t)
-                                    .map((e) =>
-                                      (0, b.jsx)(
-                                        `div`,
-                                        {
-                                          className: `ui-aib-card ui-aib-card--skel`,
-                                          "data-skel": ``,
-                                          children: (0, b.jsxs)(`div`, {
-                                            className: `ui-aib-card__main`,
-                                            children: [
-                                              (0, b.jsxs)(`span`, {
-                                                className: `ui-aib-card__title`,
-                                                children: [
-                                                  (0, b.jsx)(d, {
-                                                    width: 16,
-                                                    height: 16,
-                                                    radius: 4,
-                                                  }),
-                                                  (0, b.jsx)(d, {
-                                                    width: [140, 110, 160][e],
-                                                    height: 10,
-                                                  }),
-                                                ],
-                                              }),
-                                              (0, b.jsxs)(`span`, {
-                                                className: `ui-aib-card__text`,
-                                                children: [
-                                                  (0, b.jsx)(d, {
-                                                    width: `92%`,
-                                                    height: 9,
-                                                  }),
-                                                  (0, b.jsx)(d, {
-                                                    width: `64%`,
-                                                    height: 9,
-                                                  }),
-                                                ],
-                                              }),
-                                              (0, b.jsxs)(`span`, {
-                                                className: `ui-aib-foot`,
-                                                children: [
-                                                  (0, b.jsx)(d, {
-                                                    width: 96,
-                                                    height: 8,
-                                                  }),
-                                                  (0, b.jsx)(d, {
-                                                    width: 48,
-                                                    height: 8,
-                                                  }),
-                                                ],
-                                              }),
-                                            ],
-                                          }),
-                                        },
-                                        e,
-                                      ),
+                                  children: [0, 1, 2].slice(0, 3 - t).map((e) =>
+                                    (0, b.jsx)(
+                                      `div`,
+                                      {
+                                        className: `ui-aib-card ui-aib-card--skel`,
+                                        "data-skel": ``,
+                                        children: (0, b.jsxs)(`div`, {
+                                          className: `ui-aib-card__main`,
+                                          children: [
+                                            (0, b.jsxs)(`span`, {
+                                              className: `ui-aib-card__title`,
+                                              children: [
+                                                (0, b.jsx)(d, {
+                                                  width: 16,
+                                                  height: 16,
+                                                  radius: 4,
+                                                }),
+                                                (0, b.jsx)(d, {
+                                                  width: [140, 110, 160][e],
+                                                  height: 10,
+                                                }),
+                                              ],
+                                            }),
+                                            (0, b.jsxs)(`span`, {
+                                              className: `ui-aib-card__text`,
+                                              children: [
+                                                (0, b.jsx)(d, {
+                                                  width: `92%`,
+                                                  height: 9,
+                                                }),
+                                                (0, b.jsx)(d, {
+                                                  width: `64%`,
+                                                  height: 9,
+                                                }),
+                                              ],
+                                            }),
+                                            (0, b.jsxs)(`span`, {
+                                              className: `ui-aib-foot`,
+                                              children: [
+                                                (0, b.jsx)(d, {
+                                                  width: 96,
+                                                  height: 8,
+                                                }),
+                                                (0, b.jsx)(d, {
+                                                  width: 48,
+                                                  height: 8,
+                                                }),
+                                              ],
+                                            }),
+                                          ],
+                                        }),
+                                      },
+                                      e,
                                     ),
+                                  ),
                                 })
                               : (0, b.jsxs)(`ul`, {
                                   className: `ui-aib-col__cards`,

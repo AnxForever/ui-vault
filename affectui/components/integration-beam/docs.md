@@ -2,8 +2,8 @@
 
 Your product between the tools it connects – light pulses flow along curved beams, hover to focus a tool, click to pause it
 
-- Page: https://www.affectui.com/illustrations/integration-beam
-- Section: Illustrations · Product scenes
+- Page: https://www.affectui.com/components/integration-beam
+- Section: Screens · Product scenes
 - Install: `npx shadcn@latest add https://www.affectui.com/r/integration-beam.json`
 - Import: `@/components/ui/integration-beam`
 
@@ -31,6 +31,24 @@ export function IntegrationsSection() {
 }
 ```
 
+### Example: Your own product and tools
+
+```tsx
+<IntegrationBeam
+  center={{ name: "Relay", logo: <RelayMark /> }}
+  left={[
+    { name: "Stripe", logo: <StripeIcon /> },
+    { name: "Shopify", logo: <ShopifyIcon /> },
+    { name: "Intercom", logo: <IntercomIcon /> },
+  ]}
+  right={[
+    { name: "Snowflake", logo: <SnowflakeIcon /> },
+    { name: "Slack", logo: <SlackIcon /> },
+    { name: "Notion", logo: <NotionIcon /> },
+  ]}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -43,8 +61,10 @@ export function IntegrationsSection() {
 
 ### Keyboard
 
-- Tab: Moves between the tool tiles; the focused tool's beam comes forward and its name shows
-- Enter / Space: Pauses or reconnects the focused tool
+| Keys | Action |
+| --- | --- |
+| Tab | Moves between the tool tiles; the focused tool's beam comes forward and its name shows |
+| Enter / Space | Pauses or reconnects the focused tool |
 
 ### Accessibility
 
@@ -73,6 +93,8 @@ export function IntegrationsSection() {
 
 - React 19
 
-Related: integration-grid, integration-flow, logo-cluster, agent-team
+### Related
+
+`integration-grid` · `integration-flow` · `logo-cluster` · `agent-team`
 
 ---

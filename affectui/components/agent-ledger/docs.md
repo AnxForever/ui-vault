@@ -1,9 +1,9 @@
 # Agent Ledger (Pro)
 
-Everything an agent changed in your systems, each change with an undo – before and after per row, and pointing at Undo shows what builds on it: what would be undone too, and what can't be taken back
+Everything an agent changed in your systems, each change with an undo – pointing at Undo shows what builds on it and what can't be taken back
 
 - Page: https://www.affectui.com/components/agent-ledger
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-ledger.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-ledger`
 
@@ -38,6 +38,21 @@ export function Changes() {
 }
 ```
 
+### Example: Undo kept in your state
+
+```tsx
+const [undone, setUndone] = useState<string[]>([]);
+<AgentLedger entries={entries} undone={undone}
+  onUndo={(ids) => setUndone((u) => [...u, ...ids])}
+  onRedo={(ids) => setUndone((u) => u.filter((id) => !ids.includes(id)))} />
+```
+
+### Example: Logos for the systems
+
+```tsx
+{ id: "price", system: "Stripe", icon: <StripeLogo />, ... }
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -56,8 +71,10 @@ export function Changes() {
 
 ### Keyboard
 
-- Tab: Moves through the Undo and Redo buttons; focusing Undo shows what goes with it
-- Enter / Space: Undoes or redoes the focused change
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through the Undo and Redo buttons; focusing Undo shows what goes with it |
+| Enter / Space | Undoes or redoes the focused change |
 
 ### Accessibility
 
@@ -79,19 +96,21 @@ export function Changes() {
 - On touch screens Undo and Redo show on every row, in place of the time
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass every change every time – ids keep rows in place, new ids slide in
 - at is epoch ms; pass now to drive "2m ago" yourself
 - Undo calls onUndo with the ids to revert – actually reverting them in Stripe, GitHub etc. is up to you
 - Mark irreversible changes with reversible: false – honesty about what can't be undone is the point
-- Colors are variables on .ui-al, e.g. --ui-al-also-bg / --ui-al-kept-bg
+- Colors are variables on .ui-ldg, e.g. --ui-ldg-also-bg / --ui-ldg-kept-bg
 - The undo, redo and lock icons are Hugeicons Free (MIT) – keep the credit comment when you copy the file
 
 ### Requirements
 
 - React 19
 
-Related: approval-card, review-center, trace-waterfall, decision-tree
+### Related
+
+`approval-card` · `review-center` · `trace-waterfall` · `decision-tree`
 
 ---

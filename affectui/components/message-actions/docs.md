@@ -3,7 +3,7 @@
 The quiet bar under an AI message – copy turns into a check, regenerate spins and unfolds a version switcher, thumbs pop and ask why, read aloud becomes a tiny equalizer
 
 - Page: https://www.affectui.com/components/message-actions
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/message-actions.json`
 - Import: `@/components/ui/message-actions`
 
@@ -45,6 +45,48 @@ export function AssistantMessage({ message }) {
 }
 ```
 
+### Example: Spinning while a new version is written
+
+```tsx
+const [writing, setWriting] = useState(false);
+
+<MessageActions
+  text={text}
+  versions={versions.length}
+  version={version}
+  onVersionChange={setVersion}
+  regenerating={writing}
+  onRegenerate={async () => {
+    setWriting(true);
+    const next = await regenerate(message.id);
+    setVersions((v) => [...v, next]);
+    setVersion(versions.length); // jump to the new one
+    setWriting(false);
+  }}
+/>
+```
+
+### Example: Real read aloud with the Web Speech API
+
+```tsx
+const [speaking, setSpeaking] = useState(false);
+
+<MessageActions
+  text={text}
+  actions={["copy", "speak"]}
+  speaking={speaking}
+  onSpeak={(play) => {
+    speechSynthesis.cancel();
+    if (play) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.onend = () => setSpeaking(false);
+      speechSynthesis.speak(u);
+    }
+    setSpeaking(play);
+  }}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -69,10 +111,12 @@ export function AssistantMessage({ message }) {
 
 ### Keyboard
 
-- Tab: Through the actions, the version arrows and – when it is open – the reasons and Send
-- Enter / Space: Presses an action, picks or drops a reason, sends
-- Enter: In the "Other" text field: sends
-- Esc: Closes the feedback row and puts focus back on thumbs down
+| Keys | Action |
+| --- | --- |
+| Tab | Through the actions, the version arrows and – when it is open – the reasons and Send |
+| Enter / Space | Presses an action, picks or drops a reason, sends |
+| Enter | In the "Other" text field: sends |
+| Esc | Closes the feedback row and puts focus back on thumbs down |
 
 ### Accessibility
 
@@ -98,7 +142,7 @@ export function AssistantMessage({ message }) {
 - Touch screens: 38px buttons, taller reasons, no hover tooltips (only "Copied"), and the bar is never faded
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Put data-ui-message on the element that wraps the message and the bar – that is what lights the quiet bar up on hover
 - Keep versions per message in your state and pass version + onVersionChange; after a regenerate, set version to the new last index
@@ -109,6 +153,8 @@ export function AssistantMessage({ message }) {
 
 - React 19
 
-Related: ai-answer, reaction-bar, chat-composer, thinking-state
+### Related
+
+`ai-answer` · `reaction-bar` · `chat-composer` · `thinking-state`
 
 ---

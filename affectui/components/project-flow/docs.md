@@ -2,8 +2,8 @@
 
 Animated scene of a client task branching into subtasks, notes and assigned roles
 
-- Page: https://www.affectui.com/illustrations/project-flow
-- Section: Illustrations · Product scenes
+- Page: https://www.affectui.com/components/project-flow
+- Section: Screens · Product scenes
 - Install: `npx shadcn@latest add https://www.affectui.com/r/project-flow.json` (needs the Pro access key)
 - Import: `@/components/ui/project-flow`
 
@@ -29,6 +29,24 @@ export function FeatureSection() {
     </section>
   );
 }
+```
+
+### Example: Dark mode and your page color
+
+```tsx
+<ProjectFlow theme="dark" className="hero-scene" />
+
+/* globals.css – the soft edges fade into your page color */
+body .ui-pf.hero-scene { --ui-pf-fade: #0c0c0d; --ui-pf-dot: #1f1f21; }
+```
+
+### Example: Replay the animation
+
+```tsx
+const [run, setRun] = useState(0);
+
+<ProjectFlow key={run} />
+<button onClick={() => setRun((n) => n + 1)}>Replay</button>
 ```
 
 ### Props

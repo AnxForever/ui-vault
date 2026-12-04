@@ -3,7 +3,7 @@
 An agent asks before it acts – risk badge, preview, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 
 - Page: https://www.affectui.com/components/approval-card
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/approval-card.json` (needs the Pro access key)
 - Import: `@/components/ui/approval-card`
 
@@ -43,6 +43,42 @@ export function SendApproval({ call }: { call: PendingToolCall }) {
 }
 ```
 
+### Example: Controlled, with a custom preview and Edit
+
+```tsx
+const [status, setStatus] = useState<ApprovalStatus>("pending");
+
+<ApprovalCard
+  title="Delete 12 files"
+  description="Old exports in /reports/2023"
+  risk="high"
+  status={status}
+  onApprove={async () => {
+    await deleteFiles(ids);
+    setStatus("approved");
+  }}
+  onDeny={() => setStatus("denied")}
+  onEdit={() => openFilePicker()}
+>
+  <FileList files={files} max={3} />
+</ApprovalCard>
+```
+
+### Example: Deploy with a countdown, no Always option
+
+```tsx
+<ApprovalCard
+  title="Deploy to production"
+  description="main @ 4f2c1e9 · 3 migrations"
+  risk="high"
+  allowAlways={false}
+  expiresIn={120}
+  onExpire={() => log("deploy request expired")}
+  onApprove={() => agent.resume()}
+  onDeny={({ reason }) => agent.cancel(reason)}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -73,9 +109,11 @@ export function SendApproval({ call }: { call: PendingToolCall }) {
 
 ### Keyboard
 
-- ⌘ / Enter: Approve while focus is anywhere in the card (Ctrl+Enter on Windows and Linux)
-- Escape: Deny while focus is in the card
-- Tab: Moves through the checkbox, Edit, Deny and Approve
+| Keys | Action |
+| --- | --- |
+| ⌘ / Enter | Approve while focus is anywhere in the card (Ctrl+Enter on Windows and Linux) |
+| Escape | Deny while focus is in the card |
+| Tab | Moves through the checkbox, Edit, Deny and Approve |
 
 ### Accessibility
 
@@ -101,7 +139,7 @@ export function SendApproval({ call }: { call: PendingToolCall }) {
 - Shortcut hints are hidden on touch screens
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Render one card per pending tool call that needs consent; resolve the tool call with the onApprove / onDeny result
 - Return the real execution promise from onApprove so the card stays locked until the action has actually started
@@ -113,6 +151,8 @@ export function SendApproval({ call }: { call: PendingToolCall }) {
 
 - React 19
 
-Related: tool-call-card, decision-inbox, thinking-state, thinking-loader
+### Related
+
+`tool-call-card` · `decision-inbox` · `thinking-state` · `thinking-loader`
 
 ---

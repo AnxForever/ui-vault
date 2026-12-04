@@ -1,9 +1,9 @@
 # Agent Graph (Pro)
 
-Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
+Agents and the tools they call as a living network – a pulse along the link for every call and its answer, and agents that turn amber when they need you
 
 - Page: https://www.affectui.com/components/agent-graph
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-graph.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-graph`
 
@@ -44,6 +44,31 @@ export function Live() {
 }
 ```
 
+### Example: Stream calls from your agent runtime
+
+```tsx
+// Append calls as they start, update their status when they return – keep the last minute or so
+const [calls, setCalls] = useState<GraphCall[]>([]);
+onToolStart((e) => setCalls((cs) => [...cs.slice(-200), { id: e.id, from: e.agent, to: e.tool, label: e.input, at: Date.now(), status: "pending" }]));
+onToolEnd((e) => setCalls((cs) => cs.map((c) => (c.id === e.id ? { ...c, status: e.error ? "error" : "ok", ms: e.ms } : c))));
+
+<AgentGraph nodes={nodes} calls={calls} />
+```
+
+### Example: An agent that waits for you
+
+```tsx
+// status "waiting" turns the agent and its link to you amber; a call to the user node travels as an amber pulse
+{ id: "writer", kind: "agent", name: "Writer", status: "waiting", doing: "Asks you: post the announcement?" }
+{ id: "ask-1", from: "writer", to: "you", at: Date.now(), status: "pending", label: "Post to #launch?" }
+```
+
+### Example: Open your own panel instead of the card
+
+```tsx
+<AgentGraph nodes={nodes} calls={calls} onSelect={(node) => node && openLog(node.id)} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -68,9 +93,11 @@ export function Live() {
 
 ### Keyboard
 
-- Tab: Moves between the nodes (and the "needs you" / "failed" chips); a focused node lights up its neighbourhood
-- Enter / Space: Opens or closes the focused node's card
-- Esc: Closes the card and returns focus to its node
+| Keys | Action |
+| --- | --- |
+| Tab | Moves between the nodes (and the "needs you" / "failed" chips); a focused node lights up its neighbourhood |
+| Enter / Space | Opens or closes the focused node's card |
+| Esc | Closes the card and returns focus to its node |
 
 ### Accessibility
 
@@ -90,6 +117,12 @@ export function Live() {
 - One requestAnimationFrame loop drives gliding and pulses; it pauses when the graph is off screen or the tab is hidden
 - With prefers-reduced-motion nothing glides or travels: a link simply lights up for each call
 
+### Performance
+
+- Links that share a side of a node run side by side, 8px apart (6px on narrow graphs) and centred on it, ordered so they never cross; a link that would run through a node turns the other way round
+- Positions, link paths and pulses are written straight to the DOM in the frame loop – React only re-renders when your data changes
+- Pass only recent calls (the last minute or two); older ones count for nothing but are still compared on each render
+
 ### Responsive
 
 - The width is measured with a ResizeObserver and the whole layout is computed from it – orbits, node sizes and label room
@@ -97,7 +130,7 @@ export function Live() {
 - Labels and the outer orbit always stay inside the panel – nothing is cut off and nothing scrolls sideways, down to 320px
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Pass the whole nodes and calls arrays every time something changes; a call's id must stay the same while its status goes from pending to ok/error
 - Calls older than four seconds when they first appear don't send a pulse – they only count towards heat and calls per minute
@@ -109,6 +142,8 @@ export function Live() {
 
 - React 19
 
-Related: agent-tree, agent-lanes, tool-call-card, integration-picker
+### Related
+
+`agent-tree` · `agent-lanes` · `tool-call-card` · `integration-picker`
 
 ---

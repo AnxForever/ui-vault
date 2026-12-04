@@ -3,7 +3,7 @@
 A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 
 - Page: https://www.affectui.com/components/thinking-loader
-- Section: Components · Chat
+- Section: Screens · Chat
 - Install: `npx shadcn@latest add https://www.affectui.com/r/thinking-loader.json`
 - Import: `@/components/ui/thinking-loader`
 
@@ -35,6 +35,21 @@ export function AssistantPending({ streaming }: { streaming: boolean }) {
 }
 ```
 
+### Example: Phases from your stream events
+
+```tsx
+const PHASES = ["Thinking", "Searching the web", "Reading sources", "Writing response"];
+
+// e.g. 0 on send, 1 on the first tool call, 2 when results arrive, 3 on the first token
+<ThinkingLoader phases={PHASES} phase={stage} done={finished} />
+```
+
+### Example: Plain, small, inside a message
+
+```tsx
+<ThinkingLoader variant="plain" size="sm" phases={["Thinking"]} doneLabel="Done" done={done} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -44,7 +59,7 @@ export function AssistantPending({ streaming }: { streaming: boolean }) {
 | phase | `number` |  | Controlled index into phases – the timer stops and the loader shows this phase |
 | loop | `boolean` | `false` | Start over after the last phase instead of holding it |
 | done | `boolean` | `false` | Turns the spinner into a check and the label into doneLabel; setting it back to false starts over |
-| doneLabel | `string \| ((seconds: number) => string)` | `(s) => `Thought for ${s}s`` | Label once done – a function gets the seconds since the loader started |
+| doneLabel | `string \| ((seconds: number) => string)` | `(s) => \`Thought for ${s}s\`` | Label once done – a function gets the seconds since the loader started |
 | size | `"sm" \| "md"` | `"md"` | 28 or 34px tall |
 | variant | `"pill" \| "plain"` | `"pill"` | A bordered capsule, or just the spinner and the label |
 | className | `string` |  | Extra class on the root |
@@ -67,7 +82,7 @@ export function AssistantPending({ streaming }: { streaming: boolean }) {
 - Sizes to its label; long phases stay on one line, so keep them short (two to four words)
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Map phases to real events (tool calls, retrieval, first token) with the phase prop when you have them; the timer is a fallback
 - Set done when the first token arrives and swap the loader for the streamed message shortly after
@@ -76,6 +91,8 @@ export function AssistantPending({ streaming }: { streaming: boolean }) {
 
 - React 19
 
-Related: thinking-state, ai-answer, chat-composer
+### Related
+
+`thinking-state` · `ai-answer` · `chat-composer`
 
 ---

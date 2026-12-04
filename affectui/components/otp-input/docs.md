@@ -3,7 +3,7 @@
 The verification code field done right – a gliding focus ring, paste and SMS autofill, a calm shake on errors and a morph into Verified
 
 - Page: https://www.affectui.com/components/otp-input
-- Section: Components · Inputs
+- Section: Screens · Inputs
 - Install: `npx shadcn@latest add https://www.affectui.com/r/otp-input.json`
 - Import: `@/components/ui/otp-input`
 
@@ -84,11 +84,13 @@ export function VerifyEmail() {
 
 ### Keyboard
 
-- 0–9: Fills the active box and moves on; typing on a filled box replaces it
-- ⌫: Clears the box and goes back one
-- ← / →: Moves between the filled boxes and the next empty one
-- Home / End: Jumps to the first box, or to the next empty one
-- ⌘ / V: Pastes a whole code – spaces and dashes are ignored
+| Keys | Action |
+| --- | --- |
+| 0–9 | Fills the active box and moves on; typing on a filled box replaces it |
+| ⌫ | Clears the box and goes back one |
+| ← / → | Moves between the filled boxes and the next empty one |
+| Home / End | Jumps to the first box, or to the next empty one |
+| ⌘ / V | Pastes a whole code – spaces and dashes are ignored |
 
 ### Accessibility
 
@@ -114,6 +116,8 @@ export function VerifyEmail() {
 
 - React 19
 
-Related: combobox, segmented-control, button, toaster
+### Related
+
+`combobox` · `segmented-control` · `button` · `toaster`
 
 ---

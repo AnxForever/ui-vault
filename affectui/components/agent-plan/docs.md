@@ -3,7 +3,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - Page: https://www.affectui.com/components/agent-plan
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/agent-plan.json` (needs the Pro access key)
 - Import: `@/components/ui/agent-plan`
 
@@ -47,6 +47,32 @@ export function PlanReview({ plan }: { plan: PlanStep[] }) {
 }
 ```
 
+### Example: Stream step updates while it runs
+
+```tsx
+// Each agent event patches one step – the component handles spinners, timers and the progress line
+agent.on("step", ({ id, state, ms, error }) =>
+  setSteps((list) =>
+    list.map((s) => (s.id === id ? { ...s, status: state, duration: ms, error } : s)),
+  ),
+);
+agent.on("finish", () => setStatus("done"));
+```
+
+### Example: Uncontrolled, just read the result
+
+```tsx
+<AgentPlan
+  title="Clean up the CRM"
+  defaultSteps={[
+    { id: "dupes", title: "Find duplicate contacts", tool: "crm.search" },
+    { id: "merge", title: "Merge duplicates", detail: "Keeps the newest email and phone", tool: "crm.merge" },
+    { id: "report", title: "Post a summary in #sales", tool: "slack.post" },
+  ]}
+  onRun={(steps) => startRun(steps)}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -64,12 +90,14 @@ export function PlanReview({ plan }: { plan: PlanStep[] }) {
 
 ### Keyboard
 
-- Tab: Moves between steps, their remove buttons, the Add step field and the actions
-- ↑ / ↓: Moves focus to the previous or next step
-- Alt / ↑ / ↓: Moves the focused step up or down
-- Enter: Renames the focused step; Enter again saves. In Add step: adds the step at the end and keeps the field ready for the next one
-- Esc: Cancels a rename
-- Delete: Removes the focused step
+| Keys | Action |
+| --- | --- |
+| Tab | Moves between steps, their remove buttons, the Add step field and the actions |
+| ↑ / ↓ | Moves focus to the previous or next step |
+| Alt / ↑ / ↓ | Moves the focused step up or down |
+| Enter | Renames the focused step; Enter again saves. In Add step: adds the step at the end and keeps the field ready for the next one |
+| Esc | Cancels a rename |
+| Delete | Removes the focused step |
 
 ### Accessibility
 
@@ -94,7 +122,7 @@ export function PlanReview({ plan }: { plan: PlanStep[] }) {
 - On touch screens the grip and remove button are always visible
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Give every step a stable id – reorder animations, timers and announcements follow the id, not the index
 - Leave duration out to have it measured from when a step turned active; pass it when your agent reports its own timing
@@ -105,6 +133,8 @@ export function PlanReview({ plan }: { plan: PlanStep[] }) {
 
 - React 19
 
-Related: progress-tracker, tool-call-card, approval-card, thinking-state
+### Related
+
+`progress-tracker` · `tool-call-card` · `approval-card` · `thinking-state`
 
 ---

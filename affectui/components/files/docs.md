@@ -1,4 +1,4 @@
-# Folders (Pro)
+# Folders / Overview (Pro)
 
 Folder overview with tabs, search, sort, grid/list toggle and file templates
 
@@ -33,6 +33,8 @@ export default function Page() {
 | onNavigate | `(label: string) => void` |  | Called with the label of a sidebar item or project |
 | workspace | `string` | `"Acme"` | Workspace name in the sidebar |
 | user | `{ name: string; avatar?: string }` | `{ name: "Alex Morgan" }` | Account at the bottom of the sidebar |
+| loading | `boolean` |  | While your data loads: both sections show gray placeholders in the shape of their cards (the shared Skeleton), so nothing jumps when the data lands |
+| empty | `boolean` |  | No data at all: Folders shows “No folders yet” with a New folder button and File templates “No templates yet” with an Add template button; the tabs, search and actions stay |
 | className | `string` |  | Extra class on the root |
 
 ### Accessibility

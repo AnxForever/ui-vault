@@ -2,8 +2,8 @@
 
 Grok tile inside two rings with comets and data nodes orbiting around it
 
-- Page: https://www.affectui.com/illustrations/enrichment-orbit
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/enrichment-orbit
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/enrichment-orbit.json`
 - Import: `@/components/ui/enrichment-orbit`
 

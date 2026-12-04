@@ -2,8 +2,8 @@
 
 A blurred colour gradient that glows up from the bottom edge – two layers that drift and morph
 
-- Page: https://www.affectui.com/motion/gradient-floor
-- Section: Motion · Backgrounds
+- Page: https://www.affectui.com/components/gradient-floor
+- Section: Screens · Backgrounds
 - Install: `npx shadcn@latest add https://www.affectui.com/r/gradient-floor.json` (needs the Pro access key)
 - Import: `@/components/ui/gradient-floor`
 
@@ -32,6 +32,12 @@ export function Hero() {
 }
 ```
 
+### Example: Own colours, slower
+
+```tsx
+<GradientFloor colors={["#22d3ee", "#6366f1", "#a855f7"]} speed={6} />
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -52,6 +58,10 @@ export function Hero() {
 - Both layers drift sideways on the same beat, the light one a little less
 - Runs only while on screen; with prefers-reduced-motion the floor stays still
 
+### Performance
+
+- The morph runs in one requestAnimationFrame loop and pauses as soon as the floor leaves the screen
+
 ### Responsive
 
 - Scales with the width of its container and stays anchored to the bottom edge – give the root a height
@@ -61,6 +71,8 @@ export function Hero() {
 
 - React 19
 
-Related: glow-keyboard, grid-background
+### Related
+
+`glow-keyboard` · `grid-background`
 
 ---

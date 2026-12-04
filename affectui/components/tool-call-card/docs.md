@@ -3,7 +3,7 @@
 An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up
 
 - Page: https://www.affectui.com/components/tool-call-card
-- Section: Components · Agents
+- Section: Screens · Agents
 - Install: `npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`
 - Import: `@/components/ui/tool-call-card`
 
@@ -46,6 +46,35 @@ export function ToolCalls({ calls }: { calls: ToolCall[] }) {
 }
 ```
 
+### Example: A single call with your own icon
+
+```tsx
+<ToolCallCard
+  name="search_web"
+  icon={<GlobeIcon />}
+  status="success"
+  summary="Searched the web for 'CRM pricing 2026'"
+  args={{ query: "CRM pricing 2026", max_results: 5 }}
+  result={searchResults}
+  duration={1420}
+/>
+```
+
+### Example: Failed call with retry, group open by default
+
+```tsx
+<ToolCallGroup defaultOpen label="Checked the knowledge base">
+  <ToolCallCard name="kb.search" status="success" args={{ q: "refund policy" }} result={hits} duration={380} />
+  <ToolCallCard
+    name="kb.fetch"
+    status="error"
+    args={{ id: "doc_381" }}
+    error="403 – the agent has no access to this space"
+    onRetry={() => rerun("kb.fetch")}
+  />
+</ToolCallGroup>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -75,8 +104,10 @@ export function ToolCalls({ calls }: { calls: ToolCall[] }) {
 
 ### Keyboard
 
-- Tab: Moves through the headers, copy buttons, Show all and Retry; content of closed cards is skipped
-- Enter / Space: On a header: expands or collapses the card or the group
+| Keys | Action |
+| --- | --- |
+| Tab | Moves through the headers, copy buttons, Show all and Retry; content of closed cards is skipped |
+| Enter / Space | On a header: expands or collapses the card or the group |
 
 ### Accessibility
 
@@ -100,7 +131,7 @@ export function ToolCalls({ calls }: { calls: ToolCall[] }) {
 - Code wraps long lines instead of scrolling sideways
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Map your agent's tool-call events 1:1: status running on the call, success or error on the result; pass startedAt from the event for an exact timer
 - Write summary in past tense when done ("Searched…") and present progressive while running ("Searching…")
@@ -111,6 +142,8 @@ export function ToolCalls({ calls }: { calls: ToolCall[] }) {
 
 - React 19
 
-Related: thinking-loader, thinking-state, ai-answer
+### Related
+
+`thinking-loader` · `thinking-state` · `ai-answer`
 
 ---

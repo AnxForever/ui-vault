@@ -8,6 +8,8 @@
   "scripts": {
     "serve": "node serve.mjs",
     "check": "node watch.mjs --check",
+    "docs:check": "node sync-docs.mjs --check",
+    "docs:update": "node sync-docs.mjs --apply",
     "update": "node watch.mjs"
   },
   "devDependencies": {

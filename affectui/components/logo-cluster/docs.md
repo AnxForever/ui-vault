@@ -2,8 +2,8 @@
 
 Your mark on a white disc in the middle – company logos bounce out of it and settle around it
 
-- Page: https://www.affectui.com/illustrations/logo-cluster
-- Section: Illustrations · Card illustrations
+- Page: https://www.affectui.com/components/logo-cluster
+- Section: Screens · Card illustrations
 - Install: `npx shadcn@latest add https://www.affectui.com/r/logo-cluster.json`
 - Import: `@/components/ui/logo-cluster`
 
@@ -55,7 +55,7 @@ export function IntegrationsCard() {
 - Square, scales with the width of its container (max 420px) – every size is in container units
 - Light and dark mode via a .dark class or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
 - Swap the mark in the middle for your own logo: replace the MARK path and its viewBox
 - Company logos belong to their owners – check you may show them before you ship
@@ -64,6 +64,8 @@ export function IntegrationsCard() {
 
 - React 19
 
-Related: integration-grid, model-wheel
+### Related
+
+`integration-grid` · `model-wheel`
 
 ---

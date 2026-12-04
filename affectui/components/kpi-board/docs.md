@@ -1,9 +1,9 @@
 # KPI Board (Pro)
 
-The top of a dashboard – three trend cards, an overview chart that compares this period with the last, and a focus card; hover shows any day's value and every number rolls when the range changes
+The top of a dashboard – three trend cards, an overview chart that compares this period with the last, and a focus card; every number rolls when the range changes
 
-- Page: https://www.affectui.com/blocks/kpi-board
-- Section: Blocks · Analytics
+- Page: https://www.affectui.com/components/kpi-board
+- Section: Screens · Analytics
 - Install: `npx shadcn@latest add https://www.affectui.com/r/kpi-board.json` (needs the Pro access key)
 - Import: `@/components/ui/kpi-board`
 
@@ -35,6 +35,49 @@ export function Overview({ data }: { data: Record<string, KpiBoardData> }) {
 }
 ```
 
+### Example: The shape of one range
+
+```tsx
+const thirtyDays: KpiBoardData = {
+  stats: [
+    { id: "revenue", label: "Total revenue", kind: "money", labels: ["13 Sep", /* … */ "Today"], values: [156, 171 /* … */], previous: 5128 },
+    { id: "emails", label: "Emails sent", kind: "count", labels, values: [1620 /* … */], previous: 46200 },
+    { id: "refunds", label: "Refunds", kind: "count", labels, values: [1, 0 /* … */], previous: 45, lowerIsBetter: true },
+  ],
+  overview: {
+    title: "Sales overview",
+    labels,
+    current: [122, 140 /* … */],
+    previous: [98, 101 /* … */],
+    // optional: the lines per filter id – ids without an entry show the two lines above
+    segments: { pro: { current: [80, 91 /* … */], previous: [61, 66 /* … */] } },
+  },
+  focus: { title: "Pro license", note: "One-time", metric: "Licenses sold", unit: "licenses", unitOne: "license", labels, values: [24, 31 /* … */], previous: 742 },
+};
+```
+
+### Example: With a second filter and an action
+
+```tsx
+const [range, setRange] = useState("30d");
+const { data } = useOverview(range); // includes overview.segments.pro
+
+<KpiBoard
+  data={{ [range]: data }}
+  ranges={ranges}
+  range={range}
+  onRangeChange={setRange}
+  segments={[
+    { id: "all", label: "All items" },
+    { id: "pro", label: "Pro" },
+  ]}
+  formatMoney={(n) => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(n)}
+  title="Dashboard"
+  setup={{ label: "Set up", onClick: () => openProductSettings() }}
+  action={{ label: "See full analytics", onClick: () => router.push("/analytics") }}
+/>
+```
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -60,25 +103,28 @@ export function Overview({ data }: { data: Record<string, KpiBoardData> }) {
 
 ### Keyboard
 
-- Tab: Through the pickers and the action
-- Enter / Space / ↓: On a picker: opens its menu
-- ↑ / ↓ / Home / End: In an open menu: moves through the choices
-- Enter: Picks the highlighted choice
-- Esc: Closes the menu without changing anything
+| Keys | Action |
+| --- | --- |
+| Tab | Through the pickers, the charts and the action |
+| Enter / Space / ↓ | On a picker: opens its menu |
+| ↑ / ↓ / Home / End | In an open menu: moves through the choices |
+| Enter | Picks the highlighted choice |
+| Esc | Closes the menu without changing anything |
+| ← / → / Home / End | On a chart: steps through the days and shows that day's value; Esc lets go |
 
 ### Accessibility
 
-- Every card is a labelled region with its numbers as text; the charts themselves are decorative
+- Every card has its numbers as text; each chart is a focusable group whose value at the chosen day is announced (the focus card reads its day out through a status line)
 - The pickers are comboboxes with a listbox: the open state, the highlighted and the chosen option are announced
 - Changes carry an arrow or a sign next to the color, and the color follows whether the change is good news (lowerIsBetter)
 
 ### Motion
 
 - On first view the cards rise in one after another and every line draws itself in from the left
-- Switching the range rolls every number in one shared tween while every line is drawn in again from the left
+- Switching the range rolls every number while every line glides from the old data to the new
 - The filter inside the overview does the same for that card only – the other cards stay still
-- Hovering a small card marks the day under the pointer with a dot, its value in a tag and the date on the axis
-- Hovering the overview shows a dark tooltip that compares this period with the last at that day
+- Hovering a small card marks the day under the pointer with a dot and its value and date in a small tag
+- Hovering the overview shows a tooltip that compares this period with the last at that day
 - With prefers-reduced-motion everything switches without movement
 
 ### Responsive
@@ -87,11 +133,11 @@ export function Overview({ data }: { data: Record<string, KpiBoardData> }) {
 - It follows its container, not the window
 - Dark mode built in: switches when an ancestor (usually <html>) has the class dark or data-theme="dark"
 
-### Notes for AI
+### AI notes
 
-- Series may have different numbers of points per range (7 days, 30 days, 13 weeks) – each range is drawn in fresh
-- A stat's value is the sum of its series; `previous` is the total of the period before and drives the change on the right
-- Points that are not a number count as 0 and show as — on hover; a previous total of 0 leaves the change out instead of showing +0%
+- Series may have different numbers of points per range (7 days, 30 days, 13 weeks) – the lines glide between them
+- A stat's value is the sum of its series; `previous` is the total of the period before and drives the change in percent under the number
+- Points that are not a number count as 0 in the totals and leave a gap in the line; a previous total of 0 leaves the change out instead of showing +0%
 - focus.unitOne is the word after a count of exactly 1 – without it the unit loses its plural s ("1 license"), so only irregular words like person need it; long labels end in an ellipsis with the full text in a tooltip, numbers are never cut
 - The date range sits in the bar above the cards because it changes all of them; the picker inside the overview is the segment and only switches the overview's own lines (overview.segments)
 
@@ -99,6 +145,8 @@ export function Overview({ data }: { data: Record<string, KpiBoardData> }) {
 
 - React 19
 
-Related: metrics-dashboard, kpi-chart, usage-meter
+### Related
+
+`metrics-dashboard` · `kpi-chart` · `usage-meter`
 
 ---
