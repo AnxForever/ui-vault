@@ -1,218 +1,299 @@
 import { t as e } from "./react-BkAXpnfr.js";
 import { t } from "./jsx-runtime-CTsRTJUX.js";
-var n = e(),
+/* empty css             */ var n = e(),
   r = t(),
   i = [
     {
       id: `auto`,
       name: `Auto`,
       description: `Picks the best model for each task`,
-      Logo: () => (0, r.jsx)(S, {}),
+      Logo: () => (0, r.jsx)(w, {}),
     },
     {
       id: `claude`,
       name: `Claude`,
       description: `Thoughtful writing and code`,
-      Logo: () => (0, r.jsx)(T, {}),
+      Logo: () => (0, r.jsx)(D, {}),
     },
     {
       id: `chatgpt`,
       name: `ChatGPT`,
       description: `Quick answers for everyday tasks`,
-      Logo: () => (0, r.jsx)(E, {}),
+      Logo: () => (0, r.jsx)(O, {}),
     },
   ],
-  a = 16,
-  o = () => Array.from({ length: a }, () => 0);
-function s({
+  a = [`Q3 Campaign`, `Brand assets`, `Hiring`, `Research`],
+  o = [
+    { id: `gmail`, name: `Gmail`, Logo: () => (0, r.jsx)(b, {}) },
+    { id: `slack`, name: `Slack`, Logo: () => (0, r.jsx)(x, {}) },
+    { id: `clickup`, name: `ClickUp`, Logo: () => (0, r.jsx)(S, {}) },
+  ],
+  s = 16,
+  c = () => Array.from({ length: s }, () => 0),
+  ee = {
+    position: `absolute`,
+    visibility: `hidden`,
+    height: 0,
+    minHeight: 0,
+    transition: `none`,
+    pointerEvents: `none`,
+    overflow: `hidden`,
+  };
+function l({
   placeholder: e = `Start by typing...`,
   models: t = i,
-  loadMs: a = 1300,
-  dictation: s = `Draft a short update for the team about this week's progress`,
-  onSend: c,
-  onModelChange: _,
-  onAttach: x,
-  onConnectApps: S,
-  onRequestApproval: T,
-  onSelectProject: E,
+  loadMs: s = 1300,
+  dictation: l = `Draft a short update for the team about this week's progress`,
+  onSend: u,
+  onModelChange: y,
+  onAttach: b,
+  onRequestApproval: x,
+  folders: S = a,
+  folder: C,
+  onFolderChange: w,
+  apps: D = o,
+  connectedApps: O = [`gmail`],
+  onAppsChange: re,
 }) {
-  let [O, k] = (0, n.useState)(`idle`),
-    [A, j] = (0, n.useState)(`idle`),
-    [M, N] = (0, n.useState)(``),
-    [P, ee] = (0, n.useState)(t[0]),
-    [F, I] = (0, n.useState)(!1),
-    [L, R] = (0, n.useState)(!1),
-    [z, B] = (0, n.useState)(``),
-    [V, H] = (0, n.useState)(o),
-    [te, U] = (0, n.useState)(``),
-    W = (0, n.useRef)(null),
-    G = (0, n.useRef)(null),
-    [ne, re] = (0, n.useState)(1);
+  let [k, A] = (0, n.useState)(`idle`),
+    [j, M] = (0, n.useState)(``),
+    [N, ie] = (0, n.useState)(C ?? null),
+    [P, ae] = (0, n.useState)(O),
+    [F, oe] = (0, n.useState)(t[0]),
+    [I, L] = (0, n.useState)(null),
+    R = (e) => L((t) => (t === e ? null : e)),
+    z = (e) => (t) => {
+      (t.key === `ArrowDown` || t.key === `ArrowUp`) &&
+        (t.preventDefault(), L(e));
+    },
+    [B, V] = (0, n.useState)(!1),
+    [H, U] = (0, n.useState)(``),
+    [se, W] = (0, n.useState)(c),
+    [ce, G] = (0, n.useState)(``),
+    K = (0, n.useRef)(null),
+    q = (0, n.useRef)(null),
+    J = (0, n.useRef)(null),
+    [le, ue] = (0, n.useState)(1);
   (0, n.useLayoutEffect)(() => {
-    let e = G.current;
-    if (!e) return;
-    let t = e.style.height;
-    e.style.height = `0px`;
-    let n = e.scrollHeight;
-    e.style.height = t;
-    let r = parseFloat(getComputedStyle(e).lineHeight) || 1;
-    re(Math.min(2, Math.max(1, Math.round(n / r))));
-  }, [M]);
-  let K = (0, n.useRef)(null),
-    q = (0, n.useRef)(0),
-    [J, ie] = (0, n.useState)(!1),
-    Y = (0, n.useRef)([]);
-  (0, n.useEffect)(() => () => Y.current.forEach(clearTimeout), []);
-  let X = (e) => Y.current.push(window.setTimeout(e, a)),
-    ae = () => {
-      O === `idle` &&
-        (k(`loading`),
-        U(`Connecting apps…`),
-        S?.(),
-        X(() => {
-          (k(`done`), U(`Apps connected. Select a project.`));
+    let e = q.current,
+      t = J.current;
+    if (!e || !t) return;
+    t.style.width = `${e.offsetWidth}px`;
+    let n = t.scrollHeight,
+      r = parseFloat(getComputedStyle(e).lineHeight) || 1;
+    ue(Math.min(2, Math.max(1, Math.round(n / r))));
+  }, [j]);
+  let Y = (0, n.useRef)(null),
+    X = (0, n.useRef)(null),
+    Z = (0, n.useRef)(null),
+    de = (0, n.useRef)(0),
+    [fe, pe] = (0, n.useState)(!1),
+    me = (0, n.useRef)([]);
+  (0, n.useEffect)(() => () => me.current.forEach(clearTimeout), []);
+  let he = (e) => me.current.push(window.setTimeout(e, s)),
+    ge = () => {
+      k === `idle` &&
+        (A(`loading`),
+        G(`Requesting approval…`),
+        x?.(),
+        he(() => {
+          (A(`done`), G(`Unrestricted access granted.`));
         }));
     },
-    oe = () => {
-      A === `idle` &&
-        (j(`loading`),
-        U(`Requesting approval…`),
-        T?.(),
-        X(() => {
-          (j(`done`), U(`Unrestricted access granted.`));
-        }));
+    _e = (e) => {
+      (e.id !== F?.id && pe(!0),
+        oe(e),
+        L(null),
+        G(`${e.name} selected.`),
+        y?.(e),
+        Y.current?.focus());
     },
-    se = (e) => {
-      (e.id !== P?.id && ie(!0), ee(e), I(!1), U(`${e.name} selected.`), _?.(e), K.current?.focus());
+    ve = (e) => {
+      let t = N === e ? null : e;
+      (ie(t),
+        L(null),
+        G(t ? `Working in ${t}.` : `No folder selected.`),
+        w?.(t),
+        X.current?.focus());
+    },
+    ye = (e) => {
+      let t = !P.includes(e),
+        n = t ? [...P, e] : P.filter((t) => t !== e);
+      (ae(n),
+        L(null),
+        G(
+          `${D.find((t) => t.id === e)?.name} ${t ? `connected` : `disconnected`}.`,
+        ),
+        re?.(n),
+        Z.current?.focus());
     };
   ((0, n.useLayoutEffect)(() => {
-    let e = K.current;
+    let e = Y.current;
     if (!e) return;
     let t = e.getBoundingClientRect().width,
-      n = q.current;
-    ((q.current = t),
-      !(!J || !n || Math.abs(n - t) < 0.5) &&
+      n = de.current;
+    ((de.current = t),
+      !(!fe || !n || Math.abs(n - t) < 0.5) &&
         (window.matchMedia(`(prefers-reduced-motion: reduce)`).matches ||
           e.animate([{ width: `${n}px` }, { width: `${t}px` }], {
             duration: 460,
             easing: `cubic-bezier(0.25, 1, 0.5, 1)`,
           })));
-  }, [P?.id]),
+  }, [F?.id]),
     (0, n.useEffect)(() => {
-      if (!L) return;
-      let e = s.split(/\s+/).filter(Boolean),
+      if (!B) return;
+      let e = l.split(/\s+/).filter(Boolean),
         t = 0,
         n = window.setInterval(() => {
-          ((t = Math.min(e.length, t + 1)), B(e.slice(0, t).join(` `)));
+          ((t = Math.min(e.length, t + 1)), U(e.slice(0, t).join(` `)));
         }, 320),
         r = window.setInterval(() => {
-          let n = t < e.length && Math.random() > 0.3 ? 0.3 + Math.random() * 0.7 : 0;
-          H((e) => [...e.slice(1), n]);
+          let n =
+            t < e.length && Math.random() > 0.3 ? 0.3 + Math.random() * 0.7 : 0;
+          W((e) => [...e.slice(1), n]);
         }, 120);
       return () => {
         (clearInterval(n), clearInterval(r));
       };
-    }, [L, s]));
-  let ce = () => {
-      (I(!1), B(``), H(o()), R(!0), U(`Recording. Press Escape to discard.`));
+    }, [B, l]));
+  let be = () => {
+      (L(null), U(``), W(c()), V(!0), G(`Recording. Press Escape to discard.`));
     },
-    Z = (e) => {
-      (R(!1),
-        e && z
-          ? (N((e) => (e.trim() ? `${e.trimEnd()} ${z}` : z)), U(`Recording added to your message.`))
-          : U(`Recording discarded.`),
-        B(``),
-        G.current?.focus());
+    Q = (e) => {
+      (V(!1),
+        e && H
+          ? (M((e) => (e.trim() ? `${e.trimEnd()} ${H}` : H)),
+            G(`Recording added to your message.`))
+          : G(`Recording discarded.`),
+        U(``),
+        q.current?.focus());
     },
-    Q = M.trim().length > 0,
-    $ = () => {
-      Q && (c?.(M.trim(), { model: P?.id ?? `` }), N(``), U(`Message sent.`), G.current?.focus());
+    xe = j.trim().length > 0,
+    Se = () => {
+      xe &&
+        (u?.(j.trim(), { model: F?.id ?? `` }),
+        M(``),
+        G(`Message sent.`),
+        q.current?.focus());
+    },
+    Ce = (e) => {
+      e.key === `Enter` &&
+        !e.shiftKey &&
+        !e.nativeEvent.isComposing &&
+        (e.preventDefault(), Se());
+    },
+    we = (e) => {
+      e.key === `Escape` && B && (e.preventDefault(), Q(!1));
+    },
+    $ = (e) => (t) => {
+      (L(null), t && e.current?.focus());
     };
   return (0, r.jsxs)(`div`, {
     className: `ui-chat-composer`,
     children: [
-      (0, r.jsx)(`style`, { href: `ui-chat-composer`, precedence: `default`, children: D }),
+      (0, r.jsx)(`style`, {
+        href: `ui-chat-composer`,
+        precedence: `default`,
+        children: ne,
+      }),
       (0, r.jsxs)(`section`, {
-        ref: W,
+        ref: K,
         className: `ui-chat-composer__body`,
-        "data-apps": O,
-        "data-approval": A,
-        "data-recording": L,
-        style: { "--ui-cc-grow": (ne - 1) * 106.424 },
+        "data-approval": k,
+        "data-recording": B,
+        style: { "--ui-cc-grow": (le - 1) * 106.424 },
         "aria-label": `Message composer`,
-        onKeyDown: (e) => {
-          e.key === `Escape` && L && (e.preventDefault(), Z(!1));
-        },
+        onKeyDown: we,
         children: [
-          (0, r.jsxs)(`div`, {
+          (0, r.jsx)(`div`, {
             className: `ui-chat-composer__tray`,
-            children: [
-              (0, r.jsxs)(`button`, {
-                type: `button`,
-                className: `ui-chat-composer__row ui-chat-composer__project`,
-                onClick: E,
-                inert: O !== `done`,
-                "aria-hidden": O !== `done`,
-                children: [
-                  (0, r.jsx)(`span`, {
-                    className: `ui-chat-composer__icon ui-chat-composer__icon--folder`,
-                    children: (0, r.jsx)(g, {}),
-                  }),
-                  (0, r.jsx)(`span`, { className: `ui-chat-composer__label`, children: `Select a project` }),
-                ],
-              }),
-              (0, r.jsxs)(`button`, {
-                type: `button`,
-                className: `ui-chat-composer__row ui-chat-composer__connect`,
-                onClick: ae,
-                inert: O === `done`,
-                "aria-busy": O === `loading`,
-                children: [
-                  (0, r.jsxs)(`span`, {
-                    className: `ui-chat-composer__logos`,
-                    "aria-hidden": `true`,
+            children: (0, r.jsxs)(`div`, {
+              className: `ui-chat-composer__foot`,
+              children: [
+                S.length > 0 &&
+                  (0, r.jsxs)(`button`, {
+                    ref: X,
+                    type: `button`,
+                    className: `ui-chat-composer__row ui-chat-composer__row--folder`,
+                    "aria-haspopup": `listbox`,
+                    "aria-expanded": I === `folder`,
+                    onClick: () => R(`folder`),
+                    onKeyDown: z(`folder`),
                     children: [
                       (0, r.jsx)(`span`, {
-                        className: `ui-chat-composer__logo ui-chat-composer__logo--gmail`,
-                        children: (0, r.jsx)(v, {}),
+                        className: `ui-chat-composer__icon ui-chat-composer__icon--folder`,
+                        "aria-hidden": `true`,
+                        children: (0, r.jsx)(te, {}),
                       }),
                       (0, r.jsx)(`span`, {
-                        className: `ui-chat-composer__logo ui-chat-composer__logo--slack`,
-                        children: (0, r.jsx)(y, {}),
-                      }),
-                      (0, r.jsx)(`span`, {
-                        className: `ui-chat-composer__logo ui-chat-composer__logo--clickup`,
-                        children: (0, r.jsx)(b, {}),
+                        className: `ui-chat-composer__label ui-chat-composer__folder-name`,
+                        title: N ?? void 0,
+                        dir: `auto`,
+                        children: N ?? `Work in a folder`,
                       }),
                     ],
                   }),
-                  (0, r.jsx)(`span`, {
-                    className: `ui-chat-composer__label ui-chat-composer__shimmer`,
-                    "data-text": `Connect apps`,
-                    children: `Connect apps`,
+                D.length > 0 &&
+                  (0, r.jsxs)(`button`, {
+                    ref: Z,
+                    type: `button`,
+                    className: `ui-chat-composer__row ui-chat-composer__row--apps`,
+                    "aria-haspopup": `menu`,
+                    "aria-expanded": I === `apps`,
+                    onClick: () => R(`apps`),
+                    onKeyDown: z(`apps`),
+                    children: [
+                      (0, r.jsx)(`span`, {
+                        className: `ui-chat-composer__label`,
+                        children: `Connect apps`,
+                      }),
+                      (0, r.jsx)(`span`, {
+                        className: `ui-chat-composer__logos`,
+                        "aria-hidden": `true`,
+                        children: D.slice(0, 3).map((e) =>
+                          (0, r.jsx)(
+                            `span`,
+                            {
+                              className: `ui-chat-composer__logo`,
+                              children: (0, r.jsx)(e.Logo, {}),
+                            },
+                            e.id,
+                          ),
+                        ),
+                      }),
+                    ],
                   }),
-                ],
-              }),
-            ],
+              ],
+            }),
           }),
           (0, r.jsxs)(`div`, {
             className: `ui-chat-composer__card`,
             onPointerDown: (e) => {
-              e.target.closest(`button, textarea, input`) || (e.preventDefault(), G.current?.focus());
+              e.target.closest(`button, textarea, input`) ||
+                (e.preventDefault(), q.current?.focus());
             },
             children: [
               (0, r.jsx)(`textarea`, {
-                ref: G,
+                ref: J,
                 className: `ui-chat-composer__message`,
-                value: M,
-                onChange: (e) => N(e.target.value),
-                onKeyDown: (e) => {
-                  e.key === `Enter` && !e.shiftKey && !e.nativeEvent.isComposing && (e.preventDefault(), $());
-                },
+                value: j,
+                readOnly: !0,
+                tabIndex: -1,
+                "aria-hidden": `true`,
+                inert: !0,
+                dir: `auto`,
+                style: ee,
+              }),
+              (0, r.jsx)(`textarea`, {
+                ref: q,
+                className: `ui-chat-composer__message`,
+                value: j,
+                onChange: (e) => M(e.target.value),
+                onKeyDown: Ce,
                 placeholder: e,
                 "aria-label": `Message`,
                 spellCheck: !1,
-                readOnly: L,
+                readOnly: B,
                 dir: `auto`,
               }),
               (0, r.jsxs)(`div`, {
@@ -220,9 +301,12 @@ function s({
                 "aria-hidden": `true`,
                 dir: `auto`,
                 children: [
-                  M,
-                  M && z && !/\s$/.test(M) ? ` ` : ``,
-                  (0, r.jsx)(`span`, { className: `ui-chat-composer__heard`, children: z }),
+                  j,
+                  j && H && !/\s$/.test(j) ? ` ` : ``,
+                  (0, r.jsx)(`span`, {
+                    className: `ui-chat-composer__heard`,
+                    children: H,
+                  }),
                 ],
               }),
               (0, r.jsxs)(`div`, {
@@ -232,24 +316,27 @@ function s({
                     type: `button`,
                     className: `ui-chat-composer__icon-btn`,
                     "aria-label": `Add attachment`,
-                    onClick: x,
+                    onClick: b,
                     children: (0, r.jsx)(`span`, {
                       className: `ui-chat-composer__icon`,
-                      children: (0, r.jsx)(u, {}),
+                      children: (0, r.jsx)(f, {}),
                     }),
                   }),
                   (0, r.jsxs)(`button`, {
                     type: `button`,
                     className: `ui-chat-composer__approval`,
-                    onClick: oe,
-                    "aria-busy": A === `loading`,
-                    "aria-disabled": A !== `idle`,
+                    onClick: ge,
+                    "aria-busy": k === `loading`,
+                    "aria-disabled": k !== `idle`,
                     children: [
-                      (0, r.jsx)(`span`, { className: `ui-chat-composer__wash`, "aria-hidden": `true` }),
+                      (0, r.jsx)(`span`, {
+                        className: `ui-chat-composer__wash`,
+                        "aria-hidden": `true`,
+                      }),
                       (0, r.jsxs)(`span`, {
                         className: `ui-chat-composer__icon`,
                         "aria-hidden": `true`,
-                        children: [(0, r.jsx)(d, {}), (0, r.jsx)(f, {})],
+                        children: [(0, r.jsx)(p, {}), (0, r.jsx)(m, {})],
                       }),
                       (0, r.jsxs)(`span`, {
                         className: `ui-chat-composer__approval-text`,
@@ -257,12 +344,12 @@ function s({
                           (0, r.jsx)(`span`, {
                             className: `ui-chat-composer__request ui-chat-composer__shimmer`,
                             "data-text": `Request approval`,
-                            "aria-hidden": A === `done`,
+                            "aria-hidden": k === `done`,
                             children: `Request approval`,
                           }),
                           (0, r.jsx)(`span`, {
                             className: `ui-chat-composer__granted`,
-                            "aria-hidden": A !== `done`,
+                            "aria-hidden": k !== `done`,
                             children: `Unrestricted access`,
                           }),
                         ],
@@ -273,47 +360,45 @@ function s({
               }),
               (0, r.jsxs)(`div`, {
                 className: `ui-chat-composer__toolbar ui-chat-composer__toolbar--end`,
-                inert: L,
+                inert: B,
                 children: [
-                  P &&
+                  F &&
                     (0, r.jsxs)(`button`, {
-                      ref: K,
+                      ref: Y,
                       type: `button`,
                       className: `ui-chat-composer__model`,
                       "aria-haspopup": `listbox`,
-                      "aria-expanded": F,
-                      onClick: () => I((e) => !e),
-                      onKeyDown: (e) => {
-                        (e.key === `ArrowDown` || e.key === `ArrowUp`) && (e.preventDefault(), I(!0));
-                      },
+                      "aria-expanded": I === `model`,
+                      onClick: () => R(`model`),
+                      onKeyDown: z(`model`),
                       children: [
                         (0, r.jsxs)(
                           `span`,
                           {
                             className: `ui-chat-composer__model-face`,
-                            "data-morph": J || void 0,
+                            "data-morph": fe || void 0,
                             children: [
-                              P.Logo &&
-                                P.id !== `auto` &&
+                              F.Logo &&
+                                F.id !== `auto` &&
                                 (0, r.jsx)(`span`, {
                                   className: `ui-chat-composer__model-logo`,
                                   "aria-hidden": `true`,
-                                  children: (0, r.jsx)(P.Logo, {}),
+                                  children: (0, r.jsx)(F.Logo, {}),
                                 }),
                               (0, r.jsx)(`span`, {
                                 className: `ui-chat-composer__label ui-chat-composer__model-name`,
-                                title: P.name,
+                                title: F.name,
                                 dir: `auto`,
-                                children: P.name,
+                                children: F.name,
                               }),
                             ],
                           },
-                          P.id,
+                          F.id,
                         ),
                         (0, r.jsx)(`span`, {
                           className: `ui-chat-composer__icon ui-chat-composer__icon--chevron`,
                           "aria-hidden": `true`,
-                          children: (0, r.jsx)(m, {}),
+                          children: (0, r.jsx)(g, {}),
                         }),
                       ],
                     }),
@@ -321,127 +406,214 @@ function s({
                     type: `button`,
                     className: `ui-chat-composer__icon-btn`,
                     "aria-label": `Voice input`,
-                    onClick: ce,
+                    onClick: be,
                     children: (0, r.jsx)(`span`, {
                       className: `ui-chat-composer__icon`,
-                      children: (0, r.jsx)(p, {}),
+                      children: (0, r.jsx)(h, {}),
                     }),
                   }),
                   (0, r.jsx)(`button`, {
                     type: `button`,
                     className: `ui-chat-composer__send`,
                     "aria-label": `Send message`,
-                    disabled: !Q,
-                    onClick: $,
-                    children: (0, r.jsx)(h, {}),
+                    disabled: !xe,
+                    onClick: Se,
+                    children: (0, r.jsx)(_, {}),
                   }),
                 ],
               }),
               (0, r.jsxs)(`div`, {
                 className: `ui-chat-composer__toolbar ui-chat-composer__toolbar--end ui-chat-composer__toolbar--voice`,
-                inert: !L,
+                inert: !B,
                 children: [
                   (0, r.jsx)(`span`, {
                     className: `ui-chat-composer__trace`,
                     "aria-hidden": `true`,
-                    children: V.map((e, t) =>
-                      (0, r.jsx)(`span`, { style: { height: `calc(${Math.max(8, e * 64)} * var(--u))` } }, t),
+                    children: se.map((e, t) =>
+                      (0, r.jsx)(
+                        `span`,
+                        {
+                          style: {
+                            height: `calc(${Math.max(8, e * 64)} * var(--u))`,
+                          },
+                        },
+                        t,
+                      ),
                     ),
                   }),
                   (0, r.jsx)(`button`, {
                     type: `button`,
                     className: `ui-chat-composer__square`,
                     "aria-label": `Discard recording`,
-                    onClick: () => Z(!1),
-                    children: (0, r.jsx)(w, {}),
+                    onClick: () => Q(!1),
+                    children: (0, r.jsx)(E, {}),
                   }),
                   (0, r.jsx)(`button`, {
                     type: `button`,
                     className: `ui-chat-composer__square`,
                     "aria-label": `Use recording`,
-                    onClick: () => Z(!0),
-                    children: (0, r.jsx)(C, {}),
+                    onClick: () => Q(!0),
+                    children: (0, r.jsx)(T, {}),
                   }),
                 ],
               }),
             ],
           }),
-          P &&
-            (0, r.jsx)(l, {
-              open: F,
-              models: t,
-              selected: P,
-              anchor: K,
-              container: W,
-              onPick: se,
-              onClose: (e) => {
-                (I(!1), e && K.current?.focus());
-              },
+          F &&
+            (0, r.jsx)(d, {
+              open: I === `model`,
+              label: `Select a model`,
+              rows: t.map((e) => ({
+                id: e.id,
+                label: e.name,
+                description: e.description,
+                icon: e.Logo && (0, r.jsx)(e.Logo, {}),
+                checked: e.id === F.id,
+              })),
+              anchor: Y,
+              container: K,
+              onPick: (e) => _e(t.find((t) => t.id === e) ?? F),
+              onClose: $(Y),
+            }),
+          S.length > 0 &&
+            (0, r.jsx)(d, {
+              open: I === `folder`,
+              label: `Work in a folder`,
+              title: `Work in a folder`,
+              align: `start`,
+              rows: S.map((e) => ({
+                id: e,
+                label: e,
+                icon: (0, r.jsx)(v, {}),
+                checked: e === N,
+              })),
+              anchor: X,
+              container: K,
+              onPick: ve,
+              onClose: $(X),
+            }),
+          D.length > 0 &&
+            (0, r.jsx)(d, {
+              open: I === `apps`,
+              role: `menu`,
+              label: `Apps`,
+              title: `Apps`,
+              rows: D.map((e) => ({
+                id: e.id,
+                label: e.name,
+                icon: (0, r.jsx)(e.Logo, {}),
+                checked: P.includes(e.id),
+              })),
+              anchor: Z,
+              container: K,
+              onPick: ye,
+              onClose: $(Z),
             }),
         ],
       }),
-      (0, r.jsx)(`p`, { className: `ui-chat-composer__sr-only`, "aria-live": `polite`, children: te }),
+      (0, r.jsx)(`p`, {
+        className: `ui-chat-composer__sr-only`,
+        "aria-live": `polite`,
+        children: ce,
+      }),
     ],
   });
 }
-function c(e) {
+function u(e) {
   for (let t = e.parentElement; t && t !== document.body; t = t.parentElement) {
     let { overflowX: e, overflowY: n } = getComputedStyle(t);
     if (e !== `visible` || n !== `visible`) return t.getBoundingClientRect();
   }
-  return { top: 0, left: 0, right: window.innerWidth, bottom: window.innerHeight };
+  return {
+    top: 0,
+    left: 0,
+    right: window.innerWidth,
+    bottom: window.innerHeight,
+  };
 }
-function l({ open: e, models: t, selected: i, anchor: a, container: o, onPick: s, onClose: l }) {
-  let u = (0, n.useId)(),
-    d = (0, n.useRef)(null),
-    f = (0, n.useRef)([]),
-    [p, m] = (0, n.useState)(0),
-    [h, g] = (0, n.useState)({ top: 0, left: 0, up: !0, fromTop: 0, fromLeft: 0, fromRadius: 0 }),
-    [_, v] = (0, n.useState)({ y: 0, h: 0, glide: !1 }),
-    [y, b] = (0, n.useState)(!1),
-    x = (0, n.useRef)(!1),
-    [S, w] = (0, n.useState)(!1),
-    [T, E] = (0, n.useState)(!1);
+function d({
+  open: e,
+  role: t = `listbox`,
+  label: i,
+  title: a,
+  rows: o,
+  anchor: s,
+  container: c,
+  align: ee = `end`,
+  onPick: l,
+  onClose: d,
+}) {
+  let f = (0, n.useId)(),
+    p = (0, n.useRef)(null),
+    m = (0, n.useRef)([]),
+    [h, g] = (0, n.useState)(0),
+    [_, te] = (0, n.useState)({
+      top: 0,
+      left: 0,
+      up: !0,
+      fromTop: 0,
+      fromLeft: 0,
+      fromRadius: 0,
+    }),
+    [v, y] = (0, n.useState)({ y: 0, h: 0, glide: !1 }),
+    [b, x] = (0, n.useState)(!1),
+    S = (0, n.useRef)(!1),
+    [C, w] = (0, n.useState)(!1),
+    [E, D] = (0, n.useState)(!1);
   return (
     (0, n.useLayoutEffect)(() => {
       if (!e) {
         w(!1);
         return;
       }
-      if (!a.current || !o.current || !d.current) return;
-      let n = a.current.getBoundingClientRect(),
-        r = o.current.getBoundingClientRect(),
-        s = c(o.current),
-        l = d.current.offsetWidth,
-        u = d.current.offsetHeight,
-        f = n.top - 8 - (s.top + 8),
-        p = s.bottom - 8 - (n.bottom + 8),
-        h = f >= u || f >= p,
-        _ = (e, t, n) => Math.max(t, Math.min(e, n)),
-        v = _(h ? n.top - 8 - u : n.bottom + 8, s.top + 8, s.bottom - 8 - u),
-        y = _(n.right - l, s.left + 8, s.right - 8 - l),
-        x = _(n.left - y, 0, l - 1),
-        S = h ? _(u - n.height, 0, u - 1) : 0;
-      (g({ top: v - r.top, left: y - r.left, up: h, fromTop: S, fromLeft: x, fromRadius: n.height / 2 }),
-        m(
+      if (!s.current || !c.current || !p.current) return;
+      let t = s.current.getBoundingClientRect(),
+        n = c.current.getBoundingClientRect(),
+        r = u(c.current),
+        i = p.current.offsetWidth,
+        a = p.current.offsetHeight,
+        l = t.top - 8 - (r.top + 8),
+        d = r.bottom - 8 - (t.bottom + 8),
+        f = l >= a || l >= d,
+        m = (e, t, n) => Math.max(t, Math.min(e, n)),
+        h = m(f ? t.top - 8 - a : t.bottom + 8, r.top + 8, r.bottom - 8 - a),
+        _ = m(
+          ee === `start` ? t.left : t.right - i,
+          r.left + 8,
+          r.right - 8 - i,
+        ),
+        v = m(t.left - _, 0, i - 1),
+        y = f ? m(a - t.height, 0, a - 1) : 0;
+      (te({
+        top: h - n.top,
+        left: _ - n.left,
+        up: f,
+        fromTop: y,
+        fromLeft: v,
+        fromRadius: t.height / 2,
+      }),
+        g(
           Math.max(
             0,
-            t.findIndex((e) => e.id === i.id),
+            o.findIndex((e) => e.checked),
           ),
         ),
-        b(!1),
-        E(!0));
+        x(!1),
+        D(!0));
     }, [e]),
     (0, n.useLayoutEffect)(() => {
-      e && !S && d.current && (getComputedStyle(d.current).clipPath, E(!1), w(!0));
-    }, [h]),
+      e &&
+        !C &&
+        p.current &&
+        (getComputedStyle(p.current).clipPath, D(!1), w(!0));
+    }, [_]),
     (0, n.useEffect)(() => {
-      S && d.current?.focus({ preventScroll: !0 });
-    }, [S]),
+      C && p.current?.focus({ preventScroll: !0 });
+    }, [C]),
     (0, n.useLayoutEffect)(() => {
-      let t = f.current[p];
-      t && v({ y: t.offsetTop, h: t.offsetHeight, glide: x.current && y });
-      let n = d.current;
+      let t = m.current[h];
+      t && y({ y: t.offsetTop, h: t.offsetHeight, glide: S.current && b });
+      let n = p.current;
       (t &&
         n &&
         e &&
@@ -449,79 +621,103 @@ function l({ open: e, models: t, selected: i, anchor: a, container: o, onPick: s
           ? (n.scrollTop = t.offsetTop - 4)
           : t.offsetTop + t.offsetHeight > n.scrollTop + n.clientHeight &&
             (n.scrollTop = t.offsetTop + t.offsetHeight - n.clientHeight + 4)),
-        (x.current = y));
-    }, [p, e, y]),
+        (S.current = b));
+    }, [h, e, b]),
     (0, n.useEffect)(() => {
       if (!e) return;
       let t = (e) => {
         let t = e.target;
-        d.current?.contains(t) || a.current?.contains(t) || l(!1);
+        p.current?.contains(t) || s.current?.contains(t) || d(!1);
       };
       return (
         document.addEventListener(`pointerdown`, t),
         () => document.removeEventListener(`pointerdown`, t)
       );
-    }, [e, l, a]),
+    }, [e, d, s]),
     (0, r.jsx)(`div`, {
       className: `ui-chat-composer__menu`,
-      "data-open": S,
-      "data-placing": T,
-      "data-up": h.up,
+      "data-open": C,
+      "data-placing": E,
+      "data-up": _.up,
       style: {
-        top: h.top,
-        left: h.left,
-        "--from-top": `${h.fromTop}px`,
-        "--from-left": `${h.fromLeft}px`,
-        "--from-bottom": h.up ? `0px` : `calc(100% - ${h.fromRadius * 2}px)`,
-        "--from-radius": `${h.fromRadius}px`,
+        top: _.top,
+        left: _.left,
+        "--from-top": `${_.fromTop}px`,
+        "--from-left": `${_.fromLeft}px`,
+        "--from-bottom": _.up ? `0px` : `calc(100% - ${_.fromRadius * 2}px)`,
+        "--from-radius": `${_.fromRadius}px`,
       },
-      inert: !S,
+      inert: !C,
       children: (0, r.jsxs)(`div`, {
-        ref: d,
+        ref: p,
         className: `ui-chat-composer__menu-panel`,
-        role: `listbox`,
+        role: t,
         tabIndex: -1,
-        "aria-label": `Select a model`,
-        "aria-activedescendant": `${u}-${p}`,
+        "aria-label": i,
+        "aria-activedescendant": `${f}-${h}`,
         onKeyDown: (e) => {
-          let n = t.length - 1,
-            r = { ArrowDown: Math.min(n, p + 1), ArrowUp: Math.max(0, p - 1), Home: 0, End: n };
-          e.key in r
-            ? (e.preventDefault(), m(r[e.key]), b(!0))
+          let t = o.length - 1,
+            n = {
+              ArrowDown: Math.min(t, h + 1),
+              ArrowUp: Math.max(0, h - 1),
+              Home: 0,
+              End: t,
+            };
+          e.key in n
+            ? (e.preventDefault(), g(n[e.key]), x(!0))
             : e.key === `Enter` || e.key === ` `
-              ? (e.preventDefault(), s(t[p]))
+              ? (e.preventDefault(), l(o[h].id))
               : e.key === `Escape`
-                ? (e.preventDefault(), e.stopPropagation(), l(!0))
-                : e.key === `Tab` && l(!1);
+                ? (e.preventDefault(), e.stopPropagation(), d(!0))
+                : e.key === `Tab` &&
+                  (s.current?.focus({ preventScroll: !0 }), d(!1));
         },
-        onPointerLeave: () => b(!1),
+        onPointerLeave: () => x(!1),
         children: [
           (0, r.jsx)(`span`, {
             className: `ui-chat-composer__menu-fill`,
             "aria-hidden": `true`,
-            "data-glide": _.glide,
-            style: { transform: `translateY(${_.y}px)`, height: _.h, opacity: +!!y },
+            "data-glide": v.glide,
+            style: {
+              transform: `translateY(${v.y}px)`,
+              height: v.h,
+              opacity: +!!b,
+            },
           }),
-          t.map((e, t) =>
+          a &&
+            (0, r.jsx)(`div`, {
+              className: `ui-chat-composer__menu-title`,
+              "aria-hidden": `true`,
+              children: a,
+            }),
+          o.map((e, n) =>
             (0, r.jsxs)(
               `div`,
               {
                 ref: (e) => {
-                  f.current[t] = e;
+                  m.current[n] = e;
                 },
-                id: `${u}-${t}`,
-                role: `option`,
-                "aria-selected": e.id === i.id,
+                id: `${f}-${n}`,
+                role:
+                  t === `listbox`
+                    ? `option`
+                    : e.checked === void 0
+                      ? `menuitem`
+                      : `menuitemcheckbox`,
+                "aria-selected": t === `listbox` ? !!e.checked : void 0,
+                "aria-checked":
+                  t === `menu` && e.checked !== void 0 ? e.checked : void 0,
+                "data-checked": e.checked || void 0,
                 className: `ui-chat-composer__option`,
                 onPointerEnter: () => {
-                  (m(t), b(!0));
+                  (g(n), x(!0));
                 },
-                onClick: () => s(e),
+                onClick: () => l(e.id),
                 children: [
                   (0, r.jsx)(`span`, {
                     className: `ui-chat-composer__option-logo`,
                     "aria-hidden": `true`,
-                    children: e.Logo && (0, r.jsx)(e.Logo, {}),
+                    children: e.icon,
                   }),
                   (0, r.jsxs)(`span`, {
                     className: `ui-chat-composer__option-text`,
@@ -529,7 +725,7 @@ function l({ open: e, models: t, selected: i, anchor: a, container: o, onPick: s
                       (0, r.jsx)(`span`, {
                         className: `ui-chat-composer__option-name`,
                         dir: `auto`,
-                        children: e.name,
+                        children: e.label,
                       }),
                       e.description &&
                         (0, r.jsx)(`span`, {
@@ -543,7 +739,7 @@ function l({ open: e, models: t, selected: i, anchor: a, container: o, onPick: s
                   (0, r.jsx)(`span`, {
                     className: `ui-chat-composer__option-check`,
                     "aria-hidden": `true`,
-                    children: (0, r.jsx)(C, {}),
+                    children: (0, r.jsx)(T, {}),
                   }),
                 ],
               },
@@ -555,7 +751,7 @@ function l({ open: e, models: t, selected: i, anchor: a, container: o, onPick: s
     })
   );
 }
-var u = () =>
+var f = () =>
     (0, r.jsx)(`svg`, {
       viewBox: `0 0 68.155 68.155`,
       fill: `none`,
@@ -568,7 +764,7 @@ var u = () =>
         strokeLinejoin: `round`,
       }),
     }),
-  d = () =>
+  p = () =>
     (0, r.jsxs)(`svg`, {
       viewBox: `0 0 68.155 68.155`,
       fill: `none`,
@@ -605,7 +801,7 @@ var u = () =>
         }),
       ],
     }),
-  f = () =>
+  m = () =>
     (0, r.jsxs)(`svg`, {
       viewBox: `0 0 66.543 66.543`,
       fill: `none`,
@@ -634,7 +830,7 @@ var u = () =>
         }),
       ],
     }),
-  p = () =>
+  h = () =>
     (0, r.jsxs)(`svg`, {
       viewBox: `0 0 24 24`,
       fill: `none`,
@@ -656,7 +852,7 @@ var u = () =>
         }),
       ],
     }),
-  m = () =>
+  g = () =>
     (0, r.jsx)(`svg`, {
       viewBox: `0 0 24 24`,
       fill: `none`,
@@ -669,7 +865,7 @@ var u = () =>
         strokeLinejoin: `round`,
       }),
     }),
-  h = () =>
+  _ = () =>
     (0, r.jsxs)(`svg`, {
       viewBox: `0 0 24 24`,
       fill: `none`,
@@ -691,7 +887,7 @@ var u = () =>
         }),
       ],
     }),
-  g = () =>
+  te = () =>
     (0, r.jsxs)(`svg`, {
       viewBox: `0 0 67 67`,
       fill: `none`,
@@ -721,9 +917,21 @@ var u = () =>
         }),
       ],
     }),
-  _ = () => `ui-cc` + (0, n.useId)().replace(/[^a-zA-Z0-9_-]/g, ``),
-  v = () => {
-    let e = _();
+  v = () =>
+    (0, r.jsxs)(`svg`, {
+      viewBox: `0 0 24 24`,
+      ...C,
+      "aria-hidden": `true`,
+      children: [
+        (0, r.jsx)(`path`, {
+          d: `M3 7.5C3 6.1 4.1 5 5.5 5H9.2C9.9 5 10.5 5.3 11 5.8L12.2 7H18.5C19.9 7 21 8.1 21 9.5V16.5C21 17.9 19.9 19 18.5 19H5.5C4.1 19 3 17.9 3 16.5V7.5Z`,
+        }),
+        (0, r.jsx)(`path`, { d: `M3 10H21` }),
+      ],
+    }),
+  y = () => `ui-cc` + (0, n.useId)().replace(/[^a-zA-Z0-9_-]/g, ``),
+  b = () => {
+    let e = y();
     return (0, r.jsxs)(`svg`, {
       viewBox: `0 0 56.4108 44.8722`,
       fill: `none`,
@@ -782,7 +990,7 @@ var u = () =>
       ],
     });
   },
-  y = () =>
+  x = () =>
     (0, r.jsxs)(`svg`, {
       viewBox: `0 0 49.883 49.877`,
       fill: `none`,
@@ -842,8 +1050,8 @@ var u = () =>
         }),
       ],
     }),
-  b = () => {
-    let e = _();
+  S = () => {
+    let e = y();
     return (0, r.jsxs)(`svg`, {
       viewBox: `0 0 49.7096 59.6884`,
       fill: `none`,
@@ -892,17 +1100,17 @@ var u = () =>
       ],
     });
   },
-  x = {
+  C = {
     fill: `none`,
     stroke: `currentColor`,
     strokeWidth: 1.5,
     strokeLinecap: `round`,
     strokeLinejoin: `round`,
   },
-  S = () =>
+  w = () =>
     (0, r.jsxs)(`svg`, {
       viewBox: `0 0 24 24`,
-      ...x,
+      ...C,
       "aria-hidden": `true`,
       children: [
         (0, r.jsx)(`path`, {
@@ -913,23 +1121,25 @@ var u = () =>
         }),
       ],
     }),
-  C = () =>
+  T = () =>
     (0, r.jsx)(`svg`, {
       viewBox: `0 0 24 24`,
-      ...x,
+      ...C,
       strokeWidth: 1.75,
       "aria-hidden": `true`,
       children: (0, r.jsx)(`path`, { d: `M5 14L8.5 17.5L19 6.5` }),
     }),
-  w = () =>
+  E = () =>
     (0, r.jsx)(`svg`, {
       viewBox: `0 0 24 24`,
-      ...x,
+      ...C,
       color: `#737373`,
       "aria-hidden": `true`,
-      children: (0, r.jsx)(`path`, { d: `M18 6L6.00081 17.9992M17.9992 18L6 6.00085` }),
+      children: (0, r.jsx)(`path`, {
+        d: `M18 6L6.00081 17.9992M17.9992 18L6 6.00085`,
+      }),
     }),
-  T = () =>
+  D = () =>
     (0, r.jsx)(`svg`, {
       viewBox: `0 0 1200 1200`,
       "aria-hidden": `true`,
@@ -938,7 +1148,7 @@ var u = () =>
         d: `M 233.959793 800.214905 L 468.644287 668.536987 L 472.590637 657.100647 L 468.644287 650.738403 L 457.208069 650.738403 L 417.986633 648.322144 L 283.892639 644.69812 L 167.597321 639.865845 L 54.926208 633.825623 L 26.577238 627.785339 L 3.3e-05 592.751709 L 2.73832 575.27533 L 26.577238 559.248352 L 60.724873 562.228149 L 136.187973 567.382629 L 249.422867 575.194763 L 331.570496 580.026978 L 453.261841 592.671082 L 472.590637 592.671082 L 475.328857 584.859009 L 468.724915 580.026978 L 463.570557 575.194763 L 346.389313 495.785217 L 219.543671 411.865906 L 153.100723 363.543762 L 117.181267 339.060425 L 99.060455 316.107361 L 91.248367 266.01355 L 123.865784 230.093994 L 167.677887 233.073853 L 178.872513 236.053772 L 223.248367 270.201477 L 318.040283 343.570496 L 441.825592 434.738342 L 459.946411 449.798706 L 467.194672 444.64447 L 468.080597 441.020203 L 459.946411 427.409485 L 392.617493 305.718323 L 320.778564 181.932983 L 288.80542 130.630859 L 280.348999 99.865845 C 277.369171 87.221436 275.194641 76.590698 275.194641 63.624268 L 312.322174 13.20813 L 332.8591 6.604126 L 382.389313 13.20813 L 403.248352 31.328979 L 434.013519 101.71814 L 483.865753 212.537048 L 561.181274 363.221497 L 583.812134 407.919434 L 595.892639 449.315491 L 600.40271 461.959839 L 608.214783 461.959839 L 608.214783 454.711609 L 614.577271 369.825623 L 626.335632 265.61084 L 637.771851 131.516846 L 641.718201 93.745117 L 660.402832 48.483276 L 697.530334 24.000122 L 726.52356 37.852417 L 750.362549 72 L 747.060486 94.067139 L 732.886047 186.201416 L 705.100708 330.52356 L 686.979919 427.167847 L 697.530334 427.167847 L 709.61084 415.087341 L 758.496704 350.174561 L 840.644348 247.490051 L 876.885925 206.738342 L 919.167847 161.71814 L 946.308838 140.29541 L 997.61084 140.29541 L 1035.38269 196.429626 L 1018.469849 254.416199 L 965.637634 321.422852 L 921.825562 378.201538 L 859.006714 462.765259 L 819.785278 530.41626 L 823.409424 535.812073 L 832.75177 534.92627 L 974.657776 504.724915 L 1051.328979 490.872559 L 1142.818848 475.167786 L 1184.214844 494.496582 L 1188.724854 514.147644 L 1172.456421 554.335693 L 1074.604126 578.496765 L 959.838989 601.449829 L 788.939636 641.879272 L 786.845764 643.409485 L 789.261841 646.389343 L 866.255127 653.637634 L 899.194702 655.409424 L 979.812134 655.409424 L 1129.932861 666.604187 L 1169.154419 692.537109 L 1192.671265 724.268677 L 1188.724854 748.429688 L 1128.322144 779.194641 L 1046.818848 759.865845 L 856.590759 714.604126 L 791.355774 698.335754 L 782.335693 698.335754 L 782.335693 703.731567 L 836.69812 756.885986 L 936.322205 846.845581 L 1061.073975 962.81897 L 1067.436279 991.490112 L 1051.409424 1014.120911 L 1034.496704 1011.704712 L 924.885986 929.234924 L 882.604126 892.107544 L 786.845764 811.48999 L 780.483276 811.48999 L 780.483276 819.946289 L 802.550415 852.241699 L 919.087341 1027.409424 L 925.127625 1081.127686 L 916.671204 1098.604126 L 886.469849 1109.154419 L 853.288696 1103.114136 L 785.073914 1007.355835 L 714.684631 899.516785 L 657.906067 802.872498 L 650.979858 806.81897 L 617.476624 1167.704834 L 601.771851 1186.147705 L 565.530212 1200 L 535.328857 1177.046997 L 519.302124 1139.919556 L 535.328857 1066.550537 L 554.657776 970.792053 L 570.362488 894.68457 L 584.536926 800.134277 L 592.993347 768.724976 L 592.429626 766.630859 L 585.503479 767.516968 L 514.22821 865.369263 L 405.825531 1011.865906 L 320.053711 1103.677979 L 299.516815 1111.812256 L 263.919525 1093.369263 L 267.221497 1060.429688 L 287.114136 1031.114136 L 405.825531 880.107361 L 477.422913 786.52356 L 523.651062 732.483276 L 523.328918 724.671265 L 520.590698 724.671265 L 205.288605 929.395935 L 149.154434 936.644409 L 124.993355 914.01355 L 127.973183 876.885986 L 139.409409 864.80542 L 234.201385 799.570435 L 233.879227 799.8927 Z`,
       }),
     }),
-  E = () =>
+  O = () =>
     (0, r.jsx)(`svg`, {
       viewBox: `0 0 68.614 68.002`,
       "aria-hidden": `true`,
@@ -947,4 +1157,12 @@ var u = () =>
         d: `M26.3166 24.7525V18.2923C26.3166 17.7482 26.5208 17.3401 26.9966 17.0684L39.9853 9.5882C41.7533 8.56821 43.8615 8.09244 46.0372 8.09244C54.1973 8.09244 59.3658 14.4167 59.3658 21.1486C59.3658 21.6245 59.3658 22.1686 59.2976 22.7127L45.8331 14.8243C45.0172 14.3486 44.2009 14.3486 43.385 14.8243L26.3166 24.7525ZM56.6454 49.9134V34.4766C56.6454 33.5244 56.2371 32.8444 55.4213 32.3685L38.3529 22.4403L43.9291 19.244C44.405 18.9723 44.8131 18.9723 45.289 19.244L58.2776 26.7242C62.018 28.9005 64.5338 33.5244 64.5338 38.0122C64.5338 43.1802 61.4739 47.9406 56.6454 49.9128V49.9134ZM22.3045 36.3131L16.7284 33.0492C16.2526 32.7775 16.0484 32.3692 16.0484 31.8251V16.8649C16.0484 9.58891 21.6245 4.08038 29.1729 4.08038C32.0293 4.08038 34.6809 5.03262 36.9255 6.7326L23.5292 14.485C22.7134 14.9608 22.3052 15.6408 22.3052 16.5932V36.3137L22.3045 36.3131ZM34.307 43.2491L26.3166 38.7611V29.2412L34.307 24.7532L42.2968 29.2412V38.7611L34.307 43.2491ZM39.4411 63.9219C36.5848 63.9219 33.9333 62.9697 31.6886 61.2699L45.0848 53.5173C45.9007 53.0415 46.3089 52.3615 46.3089 51.4091V31.6886L51.9533 34.9525C52.4291 35.2242 52.6333 35.6324 52.6333 36.1766V51.1369C52.6333 58.4128 46.9889 63.9214 39.4411 63.9214V63.9219ZM23.3245 48.7576L10.3358 41.2775C6.59541 39.1011 4.07967 34.4773 4.07967 29.9894C4.07967 24.7532 7.2078 20.0612 12.0356 18.0889V33.5933C12.0356 34.5455 12.4439 35.2255 13.2597 35.7014L30.2605 45.5613L24.6844 48.7576C24.2086 49.0293 23.8003 49.0293 23.3245 48.7576ZM22.5769 59.9099C14.8926 59.9099 9.24834 54.1297 9.24834 46.9895C9.24834 46.4454 9.31651 45.9013 9.38411 45.3572L22.7804 53.1097C23.5962 53.5856 24.4127 53.5856 25.2284 53.1097L42.2968 43.2498V49.71C42.2968 50.2541 42.0927 50.6622 41.6168 50.9339L28.6283 58.4141C26.8601 59.4341 24.752 59.9099 22.5762 59.9099H22.5769ZM39.4411 68.0017C47.6694 68.0017 54.5372 62.1538 56.1019 54.4013C63.718 52.4291 68.6141 45.2889 68.6141 38.0129C68.6141 33.2526 66.5743 28.6288 62.9021 25.2966C63.2421 23.8685 63.4462 22.4403 63.4462 21.0129C63.4462 11.2887 55.5578 4.01207 46.4454 4.01207C44.6098 4.01207 42.8416 4.28375 41.0735 4.89614C38.0129 1.90392 33.7968 0 29.1729 0C20.9447 0 14.0769 5.84782 12.5122 13.6003C4.89614 15.5725 0 22.7127 0 29.9887C0 34.749 2.03983 39.3728 5.71204 42.705C5.37205 44.1331 5.16797 45.5613 5.16797 46.9889C5.16797 56.713 13.0563 63.9895 22.1686 63.9895C24.0044 63.9895 25.7725 63.7179 27.5407 63.1055C30.6005 66.0977 34.8166 68.0017 39.4411 68.0017Z`,
       }),
     }),
-  D = `.ui-chat-composer{--ui-cc-tray: #f0f0f0;--ui-cc-card: #ffffff;--ui-cc-line: #e5e5e5;--ui-cc-ink: #171717;--ui-cc-ink-muted: #737373;--ui-cc-ink-hover: #404040;--ui-cc-ink-faint: #a3a3a3;--ui-cc-placeholder: #c4c4c4;--ui-cc-ink-shine: rgba(255, 255, 255, 0.82);--ui-cc-alert: #f44900;--ui-cc-alert-wash: rgba(244, 73, 0, 0.1);--ui-cc-on-ink: #fff;--ui-cc-menu-fill: #f5f5f5;--ui-cc-square-hover: #fafafa;--ui-cc-shadow: rgba(0, 0, 0, 0.06);--ui-cc-focus: rgba(23, 23, 23, 0.22);--ui-cc-hover-filter: brightness(0.6);--ui-cc-load: 650ms;--ui-cc-swap: 620ms;--ui-cc-ease-swap: cubic-bezier(0.72, 0, 0.1, 1);--ui-cc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);--ui-cc-ease-pop: cubic-bezier(0.34, 1.5, 0.64, 1);container-type: inline-size;position: relative;width: 100%;max-width: 680px}.ui-chat-composer__body{--u: min(calc(100cqw / var(--ui-cc-span, 1900)), 0.27px);--ui-cc-frame: 20;--ui-cc-inset: calc(var(--ui-cc-frame) * var(--u));--ui-cc-card-h: calc(453.576 + var(--ui-cc-grow, 0));position: relative;height: calc((var(--ui-cc-card-h) + 169 + 2 * var(--ui-cc-frame)) * var(--u));transition: height var(--ui-cc-swap) var(--ui-cc-ease-swap);font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-weight: 400;font-synthesis: none;color: var(--ui-cc-ink-muted);-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;-webkit-tap-highlight-color: transparent}.ui-chat-composer__body button{appearance: none;margin: 0;padding: 0;border: 0;background: none;font: inherit;color: inherit;letter-spacing: inherit;text-align: left;cursor: pointer}.ui-chat-composer__body svg{display: block;max-width: none}.ui-chat-composer__tray{position: absolute;inset: 0;background: var(--ui-cc-tray);border-radius: calc(92.758 * var(--u))}.ui-chat-composer__row{position: absolute;left: calc(84 * var(--u) + var(--ui-cc-inset));display: flex;align-items: center;white-space: nowrap}.ui-chat-composer__project{top: calc(50.4 * var(--u) + var(--ui-cc-inset) / 2);left: calc(78.5 * var(--u) + var(--ui-cc-inset));height: calc(67 * var(--u));gap: calc(26.752 * var(--u))}.ui-chat-composer__connect{top: calc((var(--ui-cc-card-h) + 50.4) * var(--u) + var(--ui-cc-inset) * 1.5);transition: top var(--ui-cc-swap) var(--ui-cc-ease-swap);height: calc(68.155 * var(--u));gap: calc(27.213 * var(--u));border-radius: calc(24 * var(--u))}.ui-chat-composer__label{position: relative;display: block;font-size: calc(60.453 * var(--u));line-height: calc(60.453 * var(--u));letter-spacing: calc(-0.5634 * var(--u));transition: color 160ms ease}.ui-chat-composer__project .ui-chat-composer__label{font-size: calc(59.428 * var(--u));line-height: calc(59.428 * var(--u));letter-spacing: calc(-0.5539 * var(--u))}.ui-chat-composer__icon{position: relative;flex: none;width: calc(68.155 * var(--u));height: calc(68.155 * var(--u))}.ui-chat-composer__icon--folder{width: calc(67 * var(--u));height: calc(67 * var(--u))}.ui-chat-composer__icon--chevron{width: calc(52 * var(--u));height: calc(52 * var(--u))}.ui-chat-composer__icon > svg, .ui-chat-composer__logo > svg{position: absolute;inset: 0;width: 100%;height: 100%}.ui-chat-composer__icon > svg{color: var(--ui-cc-ink-muted)}.ui-chat-composer__logos{display: flex;align-items: center;gap: calc(27.213 * var(--u));height: calc(59.688 * var(--u))}.ui-chat-composer__logo{position: relative;flex: none}.ui-chat-composer__logo--gmail{width: calc(56.411 * var(--u));height: calc(44.872 * var(--u))}.ui-chat-composer__logo--slack{width: calc(49.883 * var(--u));height: calc(49.877 * var(--u))}.ui-chat-composer__logo--clickup{width: calc(49.71 * var(--u));height: calc(59.688 * var(--u))}.ui-chat-composer__card{position: absolute;left: var(--ui-cc-inset);top: var(--ui-cc-inset);box-sizing: border-box;width: calc(100% - 2 * var(--ui-cc-inset));height: calc(var(--ui-cc-card-h) * var(--u));background: var(--ui-cc-card);border: calc(4 * var(--u)) solid var(--ui-cc-line);border-radius: calc(66 * var(--u));box-shadow: 0 calc(3.092 * var(--u)) calc(6.184 * var(--u)) var(--ui-cc-shadow);overflow: clip;cursor: text;transition: transform var(--ui-cc-swap) var(--ui-cc-ease-swap), height var(--ui-cc-swap) var(--ui-cc-ease-swap)}.ui-chat-composer__message{position: absolute;left: calc(66 * var(--u));right: calc(69 * var(--u));top: calc(83.2 * var(--u));box-sizing: border-box;height: calc((106.424 + var(--ui-cc-grow, 0)) * var(--u));transition: height var(--ui-cc-swap) var(--ui-cc-ease-swap);margin: 0;padding: 0;border: 0;outline: 0;background: transparent;resize: none;overflow-y: auto;scrollbar-width: none;font: inherit;font-size: calc(73.396 * var(--u));line-height: calc(106.424 * var(--u));letter-spacing: calc(-1.4679 * var(--u));color: var(--ui-cc-ink);caret-color: var(--ui-cc-ink);text-align: start}.ui-chat-composer__message:focus-visible{outline: none}.ui-chat-composer__message::-webkit-scrollbar{display: none}.ui-chat-composer__message::placeholder{color: var(--ui-cc-placeholder);opacity: 1}.ui-chat-composer__toolbar{position: absolute;left: calc(95.2 * var(--u));top: calc((282.476 + var(--ui-cc-grow, 0)) * var(--u));height: calc(68.155 * var(--u));display: flex;align-items: center;gap: calc(46.678 * var(--u));transform-origin: 0 50%;transition: transform var(--ui-cc-swap) var(--ui-cc-ease-swap), top var(--ui-cc-swap) var(--ui-cc-ease-swap)}.ui-chat-composer__toolbar--end{left: auto;right: calc(73 * var(--u));gap: calc(40 * var(--u));transform-origin: 100% 50%}.ui-chat-composer__icon-btn, .ui-chat-composer__model{display: flex;align-items: center;border-radius: calc(24 * var(--u))}.ui-chat-composer__model{gap: calc(10 * var(--u));white-space: nowrap}.ui-chat-composer__icon-btn svg, .ui-chat-composer__model svg{transition: filter 160ms ease}.ui-chat-composer__send{position: relative;flex: none;display: grid;place-items: center;width: calc(112 * var(--u));height: calc(112 * var(--u));border-radius: 50%;background: var(--ui-cc-ink) !important;transition: opacity 200ms ease-out, transform 200ms var(--ui-cc-ease-out)}.ui-chat-composer__send svg{width: calc(60 * var(--u));height: calc(60 * var(--u))}.ui-chat-composer__send:disabled{opacity: 0.18;cursor: default}.ui-chat-composer__send:not(:disabled):active{transform: scale(0.94)}.ui-chat-composer__approval{position: relative;display: flex;align-items: center;gap: calc(21.783 * var(--u));border-radius: calc(33.156 * var(--u));white-space: nowrap;transition: padding 480ms var(--ui-cc-ease-out)}.ui-chat-composer__wash{position: absolute;inset: 0;border-radius: inherit;background: var(--ui-cc-alert-wash);opacity: 0;transition: opacity 200ms ease-out}.ui-chat-composer__approval .ui-chat-composer__icon > svg{transition: opacity 200ms ease-out, transform 360ms var(--ui-cc-ease-out), filter 160ms ease}.ui-chat-composer__hand{transform-origin: 50% 90%}.ui-chat-composer__shield{opacity: 0;transform: scale(0.4)}.ui-chat-composer__approval-text{position: relative;display: grid}.ui-chat-composer__approval-text > span{grid-area: 1 / 1;font-size: calc(60.453 * var(--u));line-height: calc(60.453 * var(--u));letter-spacing: calc(-0.5634 * var(--u))}.ui-chat-composer__request{transition: color 160ms ease, opacity 200ms ease-out, filter 200ms ease-out}.ui-chat-composer__granted{color: var(--ui-cc-alert);opacity: 0;filter: blur(8px);transition: opacity 200ms ease-out, filter 200ms ease-out}.ui-chat-composer__shimmer{position: relative}.ui-chat-composer__shimmer::after{content: attr(data-text);content: attr(data-text) / "";position: absolute;inset: 0;white-space: nowrap;color: transparent;background: linear-gradient(90deg, transparent 38%, var(--ui-cc-ink-shine) 50%, transparent 62%) 100% 0 / 300% 100% no-repeat;-webkit-background-clip: text;background-clip: text;opacity: 0;pointer-events: none}.ui-chat-composer__body button:focus-visible{outline: 2px solid var(--ui-cc-focus);outline-offset: 3px}.ui-chat-composer__body[data-apps="idle"] .ui-chat-composer__connect:hover .ui-chat-composer__label, .ui-chat-composer__body[data-approval="idle"] .ui-chat-composer__approval:hover .ui-chat-composer__request, .ui-chat-composer__body[data-apps="done"] .ui-chat-composer__project:hover .ui-chat-composer__label, .ui-chat-composer__model:hover .ui-chat-composer__label{color: var(--ui-cc-ink-hover)}.ui-chat-composer__body[data-approval="idle"] .ui-chat-composer__approval:hover .ui-chat-composer__hand, .ui-chat-composer__icon-btn:hover svg, .ui-chat-composer__model:hover svg{filter: var(--ui-cc-hover-filter)}.ui-chat-composer__body[data-apps="loading"] .ui-chat-composer__connect .ui-chat-composer__shimmer::after, .ui-chat-composer__body[data-approval="loading"] .ui-chat-composer__request::after{opacity: 1;animation: ui-chat-composer-sweep var(--ui-cc-load) linear 2 both}.ui-chat-composer__body[data-apps="loading"] .ui-chat-composer__logo{animation: ui-chat-composer-hop var(--ui-cc-load) cubic-bezier(0.45, 0, 0.55, 1) 2}.ui-chat-composer__body[data-apps="loading"] .ui-chat-composer__logo--slack{animation-delay: 90ms}.ui-chat-composer__body[data-apps="loading"] .ui-chat-composer__logo--clickup{animation-delay: 180ms}.ui-chat-composer__body[data-approval="loading"] .ui-chat-composer__hand{animation: ui-chat-composer-wave var(--ui-cc-load) ease-in-out 2}@keyframes ui-chat-composer-sweep{from{background-position: 100% 0}to{background-position: 0% 0}}@keyframes ui-chat-composer-hop{0%, 70%, 100%{transform: translateY(0)}32%{transform: translateY(calc(-13 * var(--u)))}}@keyframes ui-chat-composer-wave{0%, 76%, 100%{transform: rotate(0deg)}18%{transform: rotate(16deg)}38%{transform: rotate(-10deg)}58%{transform: rotate(7deg)}}.ui-chat-composer__connect{transition: opacity calc(var(--ui-cc-swap) * 0.55) ease-out calc(var(--ui-cc-swap) * 0.38), transform calc(var(--ui-cc-swap) * 0.75) var(--ui-cc-ease-out) calc(var(--ui-cc-swap) * 0.33)}.ui-chat-composer__project{opacity: 0;transform: translateY(calc(-18 * var(--u)));transition: opacity calc(var(--ui-cc-swap) * 0.23) ease-out, transform calc(var(--ui-cc-swap) * 0.55) var(--ui-cc-ease-swap)}.ui-chat-composer__body[data-apps="done"] .ui-chat-composer__connect{opacity: 0;transform: translateY(calc(18 * var(--u)));pointer-events: none;transition: opacity calc(var(--ui-cc-swap) / 3) ease-out, transform calc(var(--ui-cc-swap) * 2 / 3) var(--ui-cc-ease-swap)}.ui-chat-composer__body[data-apps="done"] .ui-chat-composer__project{opacity: 1;transform: none;transition: opacity calc(var(--ui-cc-swap) / 2) ease-out calc(var(--ui-cc-swap) * 0.15), transform calc(var(--ui-cc-swap) * 0.8) var(--ui-cc-ease-out) calc(var(--ui-cc-swap) * 0.14)}.ui-chat-composer__body[data-apps="done"] .ui-chat-composer__card{transform: translateY(calc(169 * var(--u)))}.ui-chat-composer__body[data-approval="done"] .ui-chat-composer__approval{padding: calc(22.104 * var(--u));cursor: default}.ui-chat-composer__body[data-approval="done"] .ui-chat-composer__wash{opacity: 1;transition: opacity 300ms ease-out}.ui-chat-composer__body[data-approval="done"] .ui-chat-composer__hand{opacity: 0;transform: scale(0.4) rotate(-14deg)}.ui-chat-composer__body[data-approval="done"] .ui-chat-composer__shield{opacity: 1;transform: none;transition: opacity 220ms ease-out 90ms, transform 520ms var(--ui-cc-ease-pop) 90ms}.ui-chat-composer__body[data-approval="done"] .ui-chat-composer__request{opacity: 0;filter: blur(8px)}.ui-chat-composer__body[data-approval="done"] .ui-chat-composer__granted{opacity: 1;filter: blur(0);transition: opacity 320ms ease-out 90ms, filter 320ms ease-out 90ms}.ui-chat-composer__sr-only{position: absolute;width: 1px;height: 1px;margin: -1px;padding: 0;overflow: hidden;clip: rect(0 0 0 0);white-space: nowrap;border: 0}@media (prefers-reduced-motion: reduce){.ui-chat-composer *, .ui-chat-composer *::after{transition-duration: 1ms !important;transition-delay: 0ms !important}.ui-chat-composer__logo, .ui-chat-composer__hand{animation: none !important}}.ui-chat-composer__icon-btn, .ui-chat-composer__model{transition: transform 160ms var(--ui-cc-ease-out)}.ui-chat-composer__body[data-apps="done"] .ui-chat-composer__project:active, .ui-chat-composer__icon-btn:active, .ui-chat-composer__model:active{transform: scale(0.96)}.ui-chat-composer__model{overflow: clip}.ui-chat-composer__model-face{display: inline-flex;align-items: center;min-width: 0}.ui-chat-composer__model-name{max-width: calc(400 * var(--u));overflow: hidden;white-space: nowrap;text-overflow: ellipsis}.ui-chat-composer__model-face[data-morph]{animation: ui-chat-composer-model-in 460ms cubic-bezier(0.25, 1, 0.5, 1) both}.ui-chat-composer__model-face[data-morph] .ui-chat-composer__model-logo{animation: ui-chat-composer-logo-in 520ms cubic-bezier(0.25, 1, 0.5, 1) both}@keyframes ui-chat-composer-model-in{from{opacity: 0;filter: blur(3px);transform: translateY(30%)}}@keyframes ui-chat-composer-logo-in{from{opacity: 0;transform: scale(0.6) rotate(-12deg)}}.ui-chat-composer__model-logo{display: grid;flex: none;place-items: center;width: calc(50 * var(--u));height: calc(50 * var(--u));margin-right: calc(6 * var(--u));color: var(--ui-cc-ink)}.ui-chat-composer__model-logo svg, .ui-chat-composer__option-logo svg{width: 100%;height: 100%}.ui-chat-composer__model[aria-expanded="true"] .ui-chat-composer__label{color: var(--ui-cc-ink-hover)}.ui-chat-composer__model[aria-expanded="true"] .ui-chat-composer__icon--chevron svg{transform: rotate(180deg)}.ui-chat-composer__icon--chevron svg{transition: transform 220ms var(--ui-cc-ease-out), filter 160ms ease}.ui-chat-composer__menu{--morph: 420ms cubic-bezier(0.32, 0.72, 0, 1);position: absolute;z-index: 5;width: calc(1100 * var(--u));filter: drop-shadow(0 calc(24 * var(--u)) calc(48 * var(--u)) rgba(0, 0, 0, 0.08)) drop-shadow(0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.05));transition: visibility 0s linear 0s}.ui-chat-composer__menu[data-open="false"]{visibility: hidden;pointer-events: none;transition: visibility 0s linear 300ms}.ui-chat-composer__menu-panel{position: relative;box-sizing: border-box;padding: calc(20 * var(--u));display: flex;flex-direction: column;background: var(--ui-cc-card);border: calc(4 * var(--u)) solid var(--ui-cc-line);border-radius: calc(92.758 * var(--u));outline: none;font-family: inherit;clip-path: inset(0 0 0 0 round calc(92.758 * var(--u)));transition: clip-path var(--morph);max-height: calc(1100 * var(--u));overflow-y: auto;overscroll-behavior: contain;scrollbar-width: thin}.ui-chat-composer__menu[data-placing="true"] .ui-chat-composer__menu-panel{transition: none !important}.ui-chat-composer__menu[data-open="false"] .ui-chat-composer__menu-panel{clip-path: inset(var(--from-top) 0 var(--from-bottom) var(--from-left) round var(--from-radius));transition: clip-path 300ms cubic-bezier(0.4, 0, 0.2, 1)}.ui-chat-composer__menu-panel > *{transition: opacity 220ms ease-out 110ms, transform 380ms var(--ui-cc-ease-out) 60ms}.ui-chat-composer__menu[data-open="false"] .ui-chat-composer__menu-panel > *{opacity: 0;transition: opacity 120ms ease-in}.ui-chat-composer__menu[data-open="false"] .ui-chat-composer__option{transform: translateY(calc(12 * var(--u)))}.ui-chat-composer__menu[data-open="false"][data-up="false"] .ui-chat-composer__option{transform: translateY(calc(-12 * var(--u)))}.ui-chat-composer__menu-panel:focus-visible{outline: none}.ui-chat-composer__menu-fill{position: absolute;left: calc(20 * var(--u));right: calc(20 * var(--u));top: 0;border-radius: calc(68.758 * var(--u));background: var(--ui-cc-menu-fill);pointer-events: none;transition: transform 190ms cubic-bezier(0.25, 1, 0.3, 1), height 190ms cubic-bezier(0.25, 1, 0.3, 1), opacity 160ms ease-out}.ui-chat-composer__menu-fill[data-glide="false"]{transition: opacity 160ms ease-out}.ui-chat-composer__option{position: relative;display: flex;align-items: center;gap: calc(34 * var(--u));padding: calc(32 * var(--u)) calc(48 * var(--u));border-radius: calc(68.758 * var(--u));cursor: pointer}.ui-chat-composer__option-logo{display: grid;place-items: center;flex: none;width: calc(64 * var(--u));height: calc(64 * var(--u));color: var(--ui-cc-ink)}.ui-chat-composer__option-text{display: flex;flex-direction: column;gap: calc(8 * var(--u));min-width: 0;flex: 1}.ui-chat-composer__option-name{overflow-wrap: anywhere;text-align: start;font-size: calc(58 * var(--u));line-height: 1.2;font-weight: 500;letter-spacing: calc(-0.5 * var(--u));color: var(--ui-cc-ink)}.ui-chat-composer__option-desc{text-align: start;font-size: calc(44 * var(--u));line-height: 1.25;color: var(--ui-cc-ink-muted);white-space: nowrap;overflow: hidden;text-overflow: ellipsis}.ui-chat-composer__option-check{flex: none;width: calc(56 * var(--u));height: calc(56 * var(--u));color: var(--ui-cc-ink);opacity: 0;transform: scale(0.6);transition: opacity 160ms ease-out, transform 260ms var(--ui-cc-ease-pop)}.ui-chat-composer__option-check svg{width: 100%;height: 100%}.ui-chat-composer__option[aria-selected="true"] .ui-chat-composer__option-check{opacity: 1;transform: none}.ui-chat-composer__send svg{color: var(--ui-cc-on-ink)}.ui-chat-composer__toolbar--end{transition: opacity 220ms ease-out, transform 320ms var(--ui-cc-ease-out)}.ui-chat-composer__draft{position: absolute;text-align: start;left: calc(66 * var(--u));right: calc(69 * var(--u));top: calc(83.2 * var(--u));height: calc((106.424 + var(--ui-cc-grow, 0)) * var(--u));overflow: hidden;white-space: pre-wrap;overflow-wrap: break-word;font-size: calc(73.396 * var(--u));line-height: calc(106.424 * var(--u));letter-spacing: calc(-1.4679 * var(--u));color: var(--ui-cc-ink);pointer-events: none;visibility: hidden}.ui-chat-composer__heard{color: var(--ui-cc-ink-faint)}.ui-chat-composer__body[data-recording="true"] .ui-chat-composer__draft{visibility: visible}.ui-chat-composer__body[data-recording="true"] .ui-chat-composer__message{color: transparent;caret-color: transparent}.ui-chat-composer__body[data-recording="true"] .ui-chat-composer__message::placeholder{color: transparent}.ui-chat-composer__trace{display: flex;align-items: center;gap: calc(14 * var(--u));height: calc(68 * var(--u));margin-right: calc(10 * var(--u))}.ui-chat-composer__trace > span{flex: none;width: calc(8 * var(--u));border-radius: 999px;background: var(--ui-cc-ink-hover);transition: height 110ms ease-out}.ui-chat-composer__square{flex: none;display: grid !important;place-items: center;box-sizing: border-box;width: calc(112 * var(--u));height: calc(112 * var(--u));border: calc(4 * var(--u)) solid var(--ui-cc-line) !important;border-radius: calc(32 * var(--u)) !important;background: var(--ui-cc-card) !important;box-shadow: 0 calc(3.092 * var(--u)) calc(6.184 * var(--u)) var(--ui-cc-shadow);color: var(--ui-cc-ink) !important;transition: background-color 160ms ease, transform 160ms var(--ui-cc-ease-out)}.ui-chat-composer__square:hover{background: var(--ui-cc-square-hover) !important}.ui-chat-composer__square:active{transform: scale(0.95)}.ui-chat-composer__square svg{width: calc(56 * var(--u));height: calc(56 * var(--u));color: var(--ui-cc-ink)}.ui-chat-composer__toolbar--voice{gap: calc(24 * var(--u));opacity: 0;transform: translateY(calc(16 * var(--u)));pointer-events: none}.ui-chat-composer__body[data-recording="true"] .ui-chat-composer__toolbar--end:not(.ui-chat-composer__toolbar--voice){opacity: 0;transform: translateY(calc(-16 * var(--u)));pointer-events: none}.ui-chat-composer__body[data-recording="true"] .ui-chat-composer__toolbar--voice{opacity: 1;transform: none;pointer-events: auto}@media (prefers-reduced-motion: reduce){.ui-chat-composer__model-face[data-morph], .ui-chat-composer__model-face[data-morph] .ui-chat-composer__model-logo{animation: none}}.ui-chat-composer input:not([type="checkbox"]):not([type="radio"]):focus-visible, .ui-chat-composer textarea:focus-visible, .ui-chat-composer [contenteditable]:focus-visible{outline: none}:where(.dark, [data-theme="dark"]) .ui-chat-composer{--ui-cc-tray: #161618;--ui-cc-card: #262629;--ui-cc-line: rgba(255, 255, 255, 0.08);--ui-cc-ink: #ededed;--ui-cc-ink-muted: #8f8f8f;--ui-cc-ink-hover: #c4c4c4;--ui-cc-ink-faint: #6b6b70;--ui-cc-placeholder: #5f5f64;--ui-cc-ink-shine: rgba(255, 255, 255, 0.95);--ui-cc-alert: #ff6a2b;--ui-cc-alert-wash: rgba(244, 73, 0, 0.16);--ui-cc-on-ink: #121213;--ui-cc-menu-fill: #313135;--ui-cc-square-hover: #2e2e32;--ui-cc-shadow: rgba(0, 0, 0, 0.4);--ui-cc-focus: rgba(255, 255, 255, 0.3);--ui-cc-hover-filter: brightness(1.5)}:where(.dark, [data-theme="dark"]) .ui-chat-composer__menu{filter: drop-shadow(0 calc(24 * var(--u)) calc(48 * var(--u)) rgba(0, 0, 0, 0.45)) drop-shadow(0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.35))}`;
+  ne = `/* CSS extracted to .css */`;
+function re() {
+  return (0, r.jsx)(`div`, {
+    className: `chat-composer-demo`,
+    onClick: (e) => e.stopPropagation(),
+    children: (0, r.jsx)(l, {}),
+  });
+}
+export { re as default };

@@ -4,6 +4,69 @@
   "homepage": "http://127.0.0.1:8787",
   "items": [
     {
+      "name": "agent-activity",
+      "type": "registry:ui",
+      "title": "Agent / Activity",
+      "description": "What your agent did – every step as a sentence with its app's logo, who let it, grouped by day, and Undo while it can still be taken back",
+      "files": [
+        {
+          "path": "agent-activity.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-activity.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-09T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-analytics",
+      "type": "registry:ui",
+      "title": "Agent / Model Usage",
+      "description": "How a project's agents use AI models – runs, success rate and tokens in one strip, tokens by model as a line per model, and every model as a row with its share, cost and last run",
+      "files": [
+        {
+          "path": "agent-analytics.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-analytics.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-25T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-branches",
+      "type": "registry:ui",
+      "title": "Agent Branches",
+      "description": "One agent run that forks into sub-agents and joins back, drawn like a git graph – lanes curve out in their own colour, work runs in parallel, the lead waits at the join",
+      "files": [
+        {
+          "path": "agent-branches.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-branches.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-12-03T12:00:00+01:00"
+      }
+    },
+    {
       "name": "agent-chat",
       "type": "registry:ui",
       "title": "Agent Chat",
@@ -16,6 +79,90 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "agent-chat-progress",
+      "type": "registry:ui",
+      "title": "AI Chat / Progress",
+      "description": "A plain chat with what the assistant is doing beside it, part of the page – its progress step by step, what it made, and the uploads, apps, web search and skills it used",
+      "files": [
+        {
+          "path": "agent-chat-progress.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-chat-progress.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-09T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-chat-rail",
+      "type": "registry:ui",
+      "title": "AI Chat / Double Sidebar",
+      "description": "A plain assistant chat with web search in a double sidebar, like Codex and ChatGPT – icons on the page, the chats with a project switcher, and what it found on the right",
+      "files": [
+        {
+          "path": "agent-chat-rail.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-chat-rail.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-07T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-checkpoints",
+      "type": "registry:ui",
+      "title": "Agent Checkpoints",
+      "description": "An agent's run as a line of checkpoints, like git for agents – rewind to any of them and a new attempt branches out of it, while the one it left fades back but stays",
+      "files": [
+        {
+          "path": "agent-checkpoints.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-checkpoints.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-02T23:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-crew",
+      "type": "registry:ui",
+      "title": "Agent Crew",
+      "description": "A lead and its sub-agents as one live tree of cards – each card shows what the agent does right now, its context and tools, with handoffs running along the connectors",
+      "files": [
+        {
+          "path": "agent-crew.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-crew.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-13T12:00:00+01:00"
       }
     },
     {
@@ -34,6 +181,48 @@
       }
     },
     {
+      "name": "agent-executions",
+      "type": "registry:ui",
+      "title": "Agent / Executions",
+      "description": "Every run of a team of agents as one waterfall on a shared timeline, with a side panel to approve, retry or follow each run",
+      "files": [
+        {
+          "path": "agent-executions.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-executions.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-29T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-finder",
+      "type": "registry:ui",
+      "title": "Agent Finder",
+      "description": "A multi-agent run as a macOS Finder window – every agent a folder, every tool call a document, with Quick Look for what was sent and what came back",
+      "files": [
+        {
+          "path": "agent-finder.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-finder.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-24T14:00:00+01:00"
+      }
+    },
+    {
       "name": "agent-findings",
       "type": "registry:ui",
       "title": "Agent Findings",
@@ -46,6 +235,48 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "agent-flame-graph",
+      "type": "registry:ui",
+      "title": "Agent Flame Graph",
+      "description": "A multi-agent run's call stack as a flame graph – the orchestrator on top, then subagents and their LLM and tool calls, every block as wide as it took",
+      "files": [
+        {
+          "path": "agent-flame-graph.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-flame-graph.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-25T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-fleet",
+      "type": "registry:ui",
+      "title": "Agent Fleet",
+      "description": "Several agents side by side – each card sums up its sub-agents, and a click opens its tree to the right while the last one folds back into its card",
+      "files": [
+        {
+          "path": "agent-fleet.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-fleet.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-02T20:00:00+01:00"
       }
     },
     {
@@ -79,6 +310,27 @@
       }
     },
     {
+      "name": "agent-guardrails",
+      "type": "registry:ui",
+      "title": "Agent / Guardrails",
+      "description": "The rules a team of agents has to keep, with every catch landing live in a one-minute lane and the ones that need you approved right from the side panel",
+      "files": [
+        {
+          "path": "agent-guardrails.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-guardrails.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-12-03T12:00:00+01:00"
+      }
+    },
+    {
       "name": "agent-handoff",
       "type": "registry:ui",
       "title": "Agent Handoff",
@@ -94,6 +346,27 @@
       }
     },
     {
+      "name": "agent-handoffs",
+      "type": "registry:ui",
+      "title": "Agent Run / Handoffs",
+      "description": "One agent run as swimlanes – a lane per person, agent and tool, every handoff as an arrow and a row, approvals you decide right on the page",
+      "files": [
+        {
+          "path": "agent-handoffs.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-handoffs.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-27T12:00:00+01:00"
+      }
+    },
+    {
       "name": "agent-inbox",
       "type": "registry:ui",
       "title": "Agent Inbox",
@@ -106,6 +379,48 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "agent-inbox-board",
+      "type": "registry:ui",
+      "title": "Agent / Inbox Board",
+      "description": "Every background task your agents work on, as a board – Needs you, Running, Done – with cards that open on the right to approve, retry or open",
+      "files": [
+        {
+          "path": "agent-inbox-board.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-inbox-board.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-12T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-issue-stack",
+      "type": "registry:ui",
+      "title": "Agent Issue Stack",
+      "description": "Issues your agents found or are working on, one card at a time – kind, pull request, priority, users touched and the agent on it, as a stack or a cycling strip",
+      "files": [
+        {
+          "path": "agent-issue-stack.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-issue-stack.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-26T12:00:00+01:00"
       }
     },
     {
@@ -139,6 +454,90 @@
       }
     },
     {
+      "name": "agent-loop",
+      "type": "registry:ui",
+      "title": "Agent Loop",
+      "description": "A run of agents working in steps – Plan, Build, QA, Review, Security – as a row of cards, with every time the run went back drawn as a counted arc underneath",
+      "files": [
+        {
+          "path": "agent-loop.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-loop.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-26T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-memory",
+      "type": "registry:ui",
+      "title": "Agent / Memory",
+      "description": "What your agent knows about you and your work – grouped by where it applies, with where each came from and was used; what it picks up on its own waits for your OK",
+      "files": [
+        {
+          "path": "agent-memory.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-memory.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-08T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-metro-map",
+      "type": "registry:ui",
+      "title": "Agent Metro Map",
+      "description": "A multi-agent run drawn as a metro map – every agent a line, every step a station, lines meeting at an interchange where work is handed over, a train riding each one",
+      "files": [
+        {
+          "path": "agent-metro-map.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-metro-map.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-23T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-mode",
+      "type": "registry:ui",
+      "title": "Agent Mode",
+      "description": "A close crop of a chat composer on a soft gradient, where a cursor comes over to switch on the Agent pill and the placeholder turns into a task",
+      "files": [
+        {
+          "path": "agent-mode.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-mode.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Product scenes",
+        "added": "2026-11-27T12:00:00+01:00"
+      }
+    },
+    {
       "name": "agent-monitor",
       "type": "registry:ui",
       "title": "Agent Monitor",
@@ -151,6 +550,111 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "agent-orchestration",
+      "type": "registry:ui",
+      "title": "Agent / Orchestration",
+      "description": "A live multi-agent run as a tree on a canvas – watch work flow to the running agents, follow every call in the trace below and open an agent for its tasks, context and cost",
+      "files": [
+        {
+          "path": "agent-orchestration.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-orchestration.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-06T15:51:00+01:00"
+      }
+    },
+    {
+      "name": "agent-org-chart",
+      "type": "registry:ui",
+      "title": "Agent Org Chart",
+      "description": "An org chart of people and AI agents – people own agents, reporting lines run between them, and an escalation travels up to the person who owns the agent",
+      "files": [
+        {
+          "path": "agent-org-chart.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-org-chart.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-23T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-overlap-map",
+      "type": "registry:ui",
+      "title": "Agent Overlap Map",
+      "description": "Where the work of people's AI agents collides – every agent a chip, every open conflict a badge with a curve to each agent involved, ranked by how urgent it is",
+      "files": [
+        {
+          "path": "agent-overlap-map.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-overlap-map.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-20T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-overview",
+      "type": "registry:ui",
+      "title": "Agent Overview",
+      "description": "One agent's dashboard from the six agent chart cards – what it did, what it costs, how fast it is, what it's doing now and when it runs next",
+      "files": [
+        {
+          "path": "agent-overview.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-overview.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-27T23:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-permissions",
+      "type": "registry:ui",
+      "title": "Agent / Permissions",
+      "description": "What your agent may do without asking – one choice (Careful, Balanced, Hands-off) in plain words, the apps it works in, red lines that always ask, and each app's actions",
+      "files": [
+        {
+          "path": "agent-permissions.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-permissions.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-08T18:00:00+01:00"
       }
     },
     {
@@ -184,6 +688,27 @@
       }
     },
     {
+      "name": "agent-router",
+      "type": "registry:ui",
+      "title": "Agent Router",
+      "description": "A router agent sorting incoming requests to the agents that handle them – a light runs to the chosen agent with a confidence, and unsure requests go to a person",
+      "files": [
+        {
+          "path": "agent-router.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-router.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-18T12:00:00+01:00"
+      }
+    },
+    {
       "name": "agent-run",
       "type": "registry:ui",
       "title": "Agent Run",
@@ -196,6 +721,111 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "agent-run-detail",
+      "type": "registry:ui",
+      "title": "Agent / Run Detail",
+      "description": "One agent run, step by step – thinking, tool calls, sub-agents and failures as bars on one time axis, with time, cost and tokens on top and what went in and out of each step",
+      "files": [
+        {
+          "path": "agent-run-detail.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-run-detail.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-13T15:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-schedules",
+      "type": "registry:ui",
+      "title": "Agent / Schedules",
+      "description": "What your agent does again and again – the hours around now on one line, each run a mark that fills while it runs, and every schedule with its rhythm, next run and a pause switch",
+      "files": [
+        {
+          "path": "agent-schedules.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-schedules.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-09T15:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-sequence",
+      "type": "registry:ui",
+      "title": "Agent Sequence",
+      "description": "One agent run as a sequence diagram – a lifeline for you, every agent and every tool, with calls solid, replies dashed and parallel or retried messages in frames",
+      "files": [
+        {
+          "path": "agent-sequence.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-sequence.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-13T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-skills",
+      "type": "registry:ui",
+      "title": "Agent / Skills",
+      "description": "What your agent knows how to do – your skills as calm cards with a switch, skills to discover and install, and each skill with its recent runs, when it steps in and what it needs",
+      "files": [
+        {
+          "path": "agent-skills.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-skills.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-12T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-state-machine",
+      "type": "registry:ui",
+      "title": "Agent State Machine",
+      "description": "One agent as a state diagram – every state a card, every transition a line with a count of how often the run took it, retries as loops and the current state glowing",
+      "files": [
+        {
+          "path": "agent-state-machine.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-state-machine.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-22T20:00:00+01:00"
       }
     },
     {
@@ -214,6 +844,48 @@
       }
     },
     {
+      "name": "agent-step-inspector",
+      "type": "registry:ui",
+      "title": "Agent / Step Inspector",
+      "description": "One step of an agent run opened up – what came in, what the agent did with each item and what went out, with Ask why and a re-run for the item that needs a fix",
+      "files": [
+        {
+          "path": "agent-step-inspector.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-step-inspector.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-30T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-tasks",
+      "type": "registry:ui",
+      "title": "Agent / Tasks",
+      "description": "Your work as tasks, not agents – a calm list grouped by project, each row a ring and where it is in words, and a click opens what happened so far and what it made",
+      "files": [
+        {
+          "path": "agent-tasks.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-tasks.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-07T13:26:00+01:00"
+      }
+    },
+    {
       "name": "agent-team",
       "type": "registry:ui",
       "title": "Agent Team",
@@ -226,6 +898,90 @@
       ],
       "meta": {
         "pro": false
+      }
+    },
+    {
+      "name": "agent-time-split",
+      "type": "registry:ui",
+      "title": "Agent Time Split",
+      "description": "Where an agent's time went – working, tool calls, waiting on you and idle – as a strip of thin ticks under the total, with every part's time and share below",
+      "files": [
+        {
+          "path": "agent-time-split.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-time-split.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-27T20:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-timing",
+      "type": "registry:ui",
+      "title": "Agent Timing",
+      "description": "An agent run as a timing diagram – a signal line per agent that steps up when it thinks or calls a tool, with hand-offs drawn straight between rows",
+      "files": [
+        {
+          "path": "agent-timing.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-timing.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-18T23:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-tool-calls",
+      "type": "registry:ui",
+      "title": "Agent / Tool Calls",
+      "description": "One agent and the tools it can call, as an org chart – see which one it calls right now, solve what failed, pause or connect tools, and every call below with what went in and back",
+      "files": [
+        {
+          "path": "agent-tool-calls.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-tool-calls.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-19T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-trail",
+      "type": "registry:ui",
+      "title": "Agent Trail",
+      "description": "The steps an agent works through, as one quiet trail – done steps with their time, the current one branching into live sub-steps, approvals waiting with a dashed ring",
+      "files": [
+        {
+          "path": "agent-trail.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-trail.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-08T20:00:00+01:00"
       }
     },
     {
@@ -244,6 +1000,69 @@
       }
     },
     {
+      "name": "agent-usage",
+      "type": "registry:ui",
+      "title": "Agent / Usage",
+      "description": "What your agent costs – the month added up day by day against the budget, where it lands at this pace in one plain line, and where it went by project or model",
+      "files": [
+        {
+          "path": "agent-usage.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-usage.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-08T21:00:00+01:00"
+      }
+    },
+    {
+      "name": "agent-workbench",
+      "type": "registry:ui",
+      "title": "Agent Workbench",
+      "description": "One agent at work: the person who asked, the agent with a work area, the files it was given and its tools as cards, joined by soft connectors with a light on the one in use",
+      "files": [
+        {
+          "path": "agent-workbench.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agent-workbench.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-19T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "agents",
+      "type": "registry:ui",
+      "title": "Agent / Agents",
+      "description": "Your team of agents in one place – calm cards with each agent's pixel mark, role and status; one opens on the right with its runs, and New agent draws the mark as you type",
+      "files": [
+        {
+          "path": "agents.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "agents.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-12T20:00:00+01:00"
+      }
+    },
+    {
       "name": "ai-answer",
       "type": "registry:ui",
       "title": "AI Answer",
@@ -256,6 +1075,90 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "ai-chat-agents",
+      "type": "registry:ui",
+      "title": "AI Chat / Agent Run",
+      "description": "A narrow chat beside the agents working on your prompt – watch each one's steps on a dot grid; when one gets stuck it says so in the chat and you answer right there",
+      "files": [
+        {
+          "path": "ai-chat-agents.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ai-chat-agents.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-24T21:00:00+01:00"
+      }
+    },
+    {
+      "name": "ai-chat-revenue",
+      "type": "registry:ui",
+      "title": "AI Chat / Revenue Analyst",
+      "description": "A chat that answers with charts – ask about revenue and get KPI cards and a weekly line against last year, split by region or a forecast with its likely range",
+      "files": [
+        {
+          "path": "ai-chat-revenue.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ai-chat-revenue.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-18T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "ai-chat-spend",
+      "type": "registry:ui",
+      "title": "AI Chat / Spend Planner",
+      "description": "A chat about what AI costs you – spend by provider and model, the weekly trend and a plan to play with: move three levers and the savings and the forecast follow",
+      "files": [
+        {
+          "path": "ai-chat-spend.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ai-chat-spend.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-18T20:00:00+01:00"
+      }
+    },
+    {
+      "name": "ai-chat-workflow",
+      "type": "registry:ui",
+      "title": "AI Chat / Workflow Builder",
+      "description": "A chat that builds your automation on a canvas beside it – it tests each step with sample rows, fixes what breaks and asks before it touches real data",
+      "files": [
+        {
+          "path": "ai-chat-workflow.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ai-chat-workflow.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-29T20:00:00+01:00"
       }
     },
     {
@@ -379,6 +1282,48 @@
       }
     },
     {
+      "name": "approval-gates",
+      "type": "registry:ui",
+      "title": "Approval Gates",
+      "description": "The approval requests of an agent run as a stack of cards – the one to decide now on top with the diff or arguments, approve, reject or change it, then the next rises",
+      "files": [
+        {
+          "path": "approval-gates.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "approval-gates.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-04T20:00:00+01:00"
+      }
+    },
+    {
+      "name": "apricot-gradient",
+      "type": "registry:ui",
+      "title": "Apricot Gradient",
+      "description": "A warm, glowing backdrop of folded colour drawn live in WebGL that keeps its colour evenly spread, with its own dark-mode version",
+      "files": [
+        {
+          "path": "apricot-gradient.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apricot-gradient.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Backgrounds",
+        "added": "2026-12-02T12:00:00+01:00"
+      }
+    },
+    {
       "name": "assistant-home",
       "type": "registry:ui",
       "title": "Assistant Home",
@@ -394,6 +1339,27 @@
       }
     },
     {
+      "name": "assistant-overview",
+      "type": "registry:ui",
+      "title": "AI Chat / Overview",
+      "description": "The AI workspace start page with your numbers under the composer – activity day by day, recent chats, usage, the files it made and this month against the last",
+      "files": [
+        {
+          "path": "assistant-overview.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "assistant-overview.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-08T12:00:00+01:00"
+      }
+    },
+    {
       "name": "autonomy-dial",
       "type": "registry:ui",
       "title": "Autonomy Dial",
@@ -406,6 +1372,48 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person's picture or initials on a soft color of their own – rounded squares for workspaces, an agent's pixel mark, a status dot and an overlapping group ending in +N",
+      "files": [
+        {
+          "path": "avatar.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "avatar.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-07T20:00:00+01:00"
+      }
+    },
+    {
+      "name": "away-summary",
+      "type": "registry:ui",
+      "title": "Away Summary",
+      "description": "The “While you were away” card for a chat thread – how long you were gone, what needs you, what failed and what's done, with one action per row",
+      "files": [
+        {
+          "path": "away-summary.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "away-summary.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-07T20:00:00+01:00"
       }
     },
     {
@@ -439,6 +1447,27 @@
       }
     },
     {
+      "name": "brand-regions",
+      "type": "registry:ui",
+      "title": "AI Search / Regions",
+      "description": "Where a brand shows up in AI answers, country by country – a world map shaded by visibility, share of voice or sentiment, with the regions ranked beside it",
+      "files": [
+        {
+          "path": "brand-regions.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "brand-regions.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-23T16:00:00+01:00"
+      }
+    },
+    {
       "name": "breakdown-chart",
       "type": "registry:ui",
       "title": "Breakdown Chart",
@@ -460,12 +1489,18 @@
       "description": "Primary, secondary, ghost and destructive buttons with icons, sizes and a shimmering loading state",
       "files": [
         {
-          "path": "button.tsx",
+          "path": "button.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "button.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": false
+        "pro": true,
+        "category": "Buttons",
+        "added": "2026-12-02T13:00:00+01:00"
       }
     },
     {
@@ -484,18 +1519,66 @@
       }
     },
     {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "The card every screen is built from – header with title, quiet line and an action, content and a footer, the whole card a click target and a gray fill when selected",
+      "files": [
+        {
+          "path": "card.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "card.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Cards",
+        "added": "2026-12-02T13:00:00+01:00"
+      }
+    },
+    {
+      "name": "case-model",
+      "type": "registry:ui",
+      "title": "Case Model",
+      "description": "An open case worked by agents and people as a CMMN case plan – stages, tasks that start once their entry criterion holds, optional tasks someone has to plan, milestones",
+      "files": [
+        {
+          "path": "case-model.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "case-model.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-12-02T13:00:00+01:00"
+      }
+    },
+    {
       "name": "change-summary",
       "type": "registry:ui",
       "title": "Change Summary",
       "description": "What moved since last time – one metric per row with a colored trend",
       "files": [
         {
-          "path": "change-summary.tsx",
+          "path": "change-summary.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "change-summary.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": false
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-08T18:30:00+01:00"
       }
     },
     {
@@ -520,12 +1603,39 @@
       "description": "Prompt composer with model picker, voice input, app connections and approval request",
       "files": [
         {
-          "path": "chat-composer.tsx",
+          "path": "chat-composer.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "chat-composer.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": true
+        "pro": true,
+        "category": "Chat",
+        "added": "2026-11-08T18:30:00+01:00"
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A real checkbox with a label and a second line, a some-of-them state for Select all, an error and a card row – the check draws itself",
+      "files": [
+        {
+          "path": "checkbox.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "checkbox.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Inputs",
+        "added": "2026-11-08T18:30:00+01:00"
       }
     },
     {
@@ -556,6 +1666,48 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Code to read and copy – a header with the file name or language and a copy button, line numbers, highlighted lines, long lines that scroll inside and a small built-in colorizer",
+      "files": [
+        {
+          "path": "code-block.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "code-block.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Text",
+        "added": "2026-11-05T20:00:00+01:00"
+      }
+    },
+    {
+      "name": "collaboration-stream",
+      "type": "registry:ui",
+      "title": "Collaboration Stream",
+      "description": "What agents actually say to each other – a quiet chat showing who each message is from and for, handoffs and questions for you tagged, files as chips and a composer with @",
+      "files": [
+        {
+          "path": "collaboration-stream.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "collaboration-stream.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-05T20:00:00+01:00"
       }
     },
     {
@@ -634,6 +1786,27 @@
       }
     },
     {
+      "name": "commit-trail",
+      "type": "registry:ui",
+      "title": "Commit Trail",
+      "description": "One line per commit on a blue trail – message, a colored tag for the kind of change and how long ago, open for who wrote it, and merges that fold the commits they brought in",
+      "files": [
+        {
+          "path": "commit-trail.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "commit-trail.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-13T20:00:00+01:00"
+      }
+    },
+    {
       "name": "compact-breakdown",
       "type": "registry:ui",
       "title": "Compact Breakdown",
@@ -661,6 +1834,27 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "context-compaction",
+      "type": "registry:ui",
+      "title": "Context Compaction",
+      "description": "An agent's context window filling up and being compacted – a bar of slices as wide as their tokens, folding into one summary row, or by hand with Compact now",
+      "files": [
+        {
+          "path": "context-compaction.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "context-compaction.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-23T18:00:00+01:00"
       }
     },
     {
@@ -694,6 +1888,27 @@
       }
     },
     {
+      "name": "cost-waterfall",
+      "type": "registry:ui",
+      "title": "Cost Waterfall",
+      "description": "Where the money and tokens of an agent run go – every LLM call, tool call and sub-agent as a waterfall step, the most expensive on top, with a switch between cost and tokens",
+      "files": [
+        {
+          "path": "cost-waterfall.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "cost-waterfall.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-04T18:00:00+01:00"
+      }
+    },
+    {
       "name": "cover-flow",
       "type": "registry:ui",
       "title": "Cover Flow",
@@ -706,6 +1921,27 @@
       ],
       "meta": {
         "pro": false
+      }
+    },
+    {
+      "name": "critical-path",
+      "type": "registry:ui",
+      "title": "Critical Path",
+      "description": "An agent run's spans on a timeline, one lane per agent – the critical path that decides when the run ends in full tint, and drag a span to see a what-if",
+      "files": [
+        {
+          "path": "critical-path.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "critical-path.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-25T12:00:00+01:00"
       }
     },
     {
@@ -754,18 +1990,45 @@
       }
     },
     {
+      "name": "decision-card",
+      "type": "registry:ui",
+      "title": "Decision Card",
+      "description": "An agent's question, asked the way Claude asks one – its own card above the chat composer with numbered options, Approve / Decline, previews and a row for your own words",
+      "files": [
+        {
+          "path": "decision-card.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "decision-card.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-07T20:00:00+01:00"
+      }
+    },
+    {
       "name": "decision-inbox",
       "type": "registry:ui",
       "title": "Decision Inbox",
       "description": "Open decisions with two quick answers each – answered ones confirm and fold away",
       "files": [
         {
-          "path": "decision-inbox.tsx",
+          "path": "decision-inbox.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "decision-inbox.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": false
+        "pro": true,
+        "category": "Feedback",
+        "added": "2026-11-30T12:00:00+01:00"
       }
     },
     {
@@ -784,6 +2047,69 @@
       }
     },
     {
+      "name": "decision-loop",
+      "type": "registry:ui",
+      "title": "Decision Loop",
+      "description": "How an AI decision becomes an action – the event, the model's typed choice and score, plain-code rules that tick or cross, then the action or a person, and back to learn",
+      "files": [
+        {
+          "path": "decision-loop.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "decision-loop.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-30T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "decision-pipeline",
+      "type": "registry:ui",
+      "title": "Decision Pipeline",
+      "description": "One request through a chain of small, typed model calls – extract, check, infer, route – with each value travelling on the line to the next and what the run cost",
+      "files": [
+        {
+          "path": "decision-pipeline.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "decision-pipeline.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-12-02T15:00:00+01:00"
+      }
+    },
+    {
+      "name": "decision-table",
+      "type": "registry:ui",
+      "title": "Decision Table",
+      "description": "An agent deciding by a DMN decision table – the request on top, rules below checked row by row until the matching rule lights up with its outputs",
+      "files": [
+        {
+          "path": "decision-table.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "decision-table.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-25T18:00:00+01:00"
+      }
+    },
+    {
       "name": "decision-tree",
       "type": "registry:ui",
       "title": "Decision Tree",
@@ -799,6 +2125,27 @@
       }
     },
     {
+      "name": "deep-research-progress",
+      "type": "registry:ui",
+      "title": "Deep Research Progress",
+      "description": "An agent researching a question – the sources it finds on the left, the report taking shape section by section on the right, a line running from each source to the section it feeds",
+      "files": [
+        {
+          "path": "deep-research-progress.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "deep-research-progress.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-24T18:00:00+01:00"
+      }
+    },
+    {
       "name": "delegate-board",
       "type": "registry:ui",
       "title": "Delegate Board",
@@ -811,6 +2158,48 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window on a dimmed backdrop – content that scrolls under a fixed header and footer, focus kept inside, a sheet on phones, and an AlertDialog to confirm with a red button",
+      "files": [
+        {
+          "path": "dialog.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "dialog.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Feedback",
+        "added": "2026-11-11T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "diff-timeline",
+      "type": "registry:ui",
+      "title": "Diff Timeline",
+      "description": "What an agent changed in a pull request, edit by edit – lines added and removed as two lines laid over each other, a diff bar per file, and every edit's diff on hover",
+      "files": [
+        {
+          "path": "diff-timeline.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "diff-timeline.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-11T18:00:00+01:00"
       }
     },
     {
@@ -994,6 +2383,27 @@
       }
     },
     {
+      "name": "flow-builder",
+      "type": "registry:ui",
+      "title": "Flow Builder",
+      "description": "An automation drawn as a top-down flow you build in place – a + on every line adds a step, If / else forks into named paths, and a test run sends a light down the line",
+      "files": [
+        {
+          "path": "flow-builder.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "flow-builder.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-13T16:00:00+01:00"
+      }
+    },
+    {
       "name": "folder",
       "type": "registry:ui",
       "title": "Folder",
@@ -1006,6 +2416,27 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form Field",
+      "description": "The frame around any control – label with a required mark or Optional, a hint, an error in its place and a count, all wired up with ids and aria",
+      "files": [
+        {
+          "path": "form-field.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "form-field.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Inputs",
+        "added": "2026-11-23T19:00:00+01:00"
       }
     },
     {
@@ -1129,6 +2560,90 @@
       }
     },
     {
+      "name": "guardrail-funnel",
+      "type": "registry:ui",
+      "title": "Guardrail Funnel",
+      "description": "The guardrails an agent's traffic passes through, as a funnel – input check, PII redaction, tool allowlist, output check – with how many each stage stopped and what it caught",
+      "files": [
+        {
+          "path": "guardrail-funnel.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "guardrail-funnel.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-23T19:00:00+01:00"
+      }
+    },
+    {
+      "name": "handoff-relay",
+      "type": "registry:ui",
+      "title": "Handoff Relay",
+      "description": "One task passed from agent to agent like a baton, played back live – every agent a tile with its pixel mark that fills in as the baton travels, and a log of the run",
+      "files": [
+        {
+          "path": "handoff-relay.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "handoff-relay.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-25T16:00:00+01:00"
+      }
+    },
+    {
+      "name": "handoff-swimlanes",
+      "type": "registry:ui",
+      "title": "Handoff Swimlanes",
+      "description": "Who does what in an agent run, and where work changes hands – a lane per person, agent and tool, handoffs as arrows, approvals as diamonds you can approve in place",
+      "files": [
+        {
+          "path": "handoff-swimlanes.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "handoff-swimlanes.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-22T14:00:00+01:00"
+      }
+    },
+    {
+      "name": "inbox",
+      "type": "registry:ui",
+      "title": "Agent / Inbox",
+      "description": "What your orchestrator needs from you, one question at a time – pick an option, a variant or approve, send it in a keystroke and the next one glides in",
+      "files": [
+        {
+          "path": "inbox.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "inbox.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-06T17:48:00+01:00"
+      }
+    },
+    {
       "name": "inline-diff",
       "type": "registry:ui",
       "title": "Inline Diff",
@@ -1141,6 +2656,48 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "inspect-agent-card",
+      "type": "registry:ui",
+      "title": "Inspect Agent Card",
+      "description": "An agent card seen like a selection in a design tool – tilted back, with a blue frame, spacing numbers and a red guide walking through its rows",
+      "files": [
+        {
+          "path": "inspect-agent-card.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "inspect-agent-card.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Product scenes",
+        "added": "2026-11-07T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "inspect-composer",
+      "type": "registry:ui",
+      "title": "Inspect Composer",
+      "description": "A chat composer seen like a selection in a design tool – tilted back, with a blue frame, spacing numbers and a red guide walking through its rows",
+      "files": [
+        {
+          "path": "inspect-composer.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "inspect-composer.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Product scenes",
+        "added": "2026-11-07T12:00:00+01:00"
       }
     },
     {
@@ -1249,6 +2806,90 @@
       }
     },
     {
+      "name": "iris-gradient",
+      "type": "registry:ui",
+      "title": "Iris Gradient",
+      "description": "A soft, dreamy backdrop of folded colour drawn live in WebGL that keeps its colour evenly spread, with its own dark-mode version",
+      "files": [
+        {
+          "path": "iris-gradient.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "iris-gradient.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Backgrounds",
+        "added": "2026-12-02T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "judge-bracket",
+      "type": "registry:ui",
+      "title": "Judge Bracket",
+      "description": "How an LLM judge picks the best of several attempts, as a tournament – two answers at a time, the preferred one moves on, and every match opens both side by side with why",
+      "files": [
+        {
+          "path": "judge-bracket.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "judge-bracket.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-07T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban Board",
+      "description": "Issues on a board by priority – drag cards between columns, switch to a list, filter and sort",
+      "files": [
+        {
+          "path": "kanban.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "kanban.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-04T20:00:00+01:00"
+      }
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key chip for shortcuts – one key or a combo in one chip, ⌘ on a Mac and Ctrl elsewhere from a single mod key, spelled out for screen readers",
+      "files": [
+        {
+          "path": "kbd.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "kbd.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Text",
+        "added": "2026-11-27T18:00:00+01:00"
+      }
+    },
+    {
       "name": "kpi-board",
       "type": "registry:ui",
       "title": "KPI Board",
@@ -1270,12 +2911,60 @@
       "description": "Metric card with a multi-line chart and a tooltip that follows the pointer",
       "files": [
         {
-          "path": "kpi-chart.tsx",
+          "path": "kpi-chart.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "kpi-chart.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": true
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-27T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "lagoon-gradient",
+      "type": "registry:ui",
+      "title": "Lagoon Gradient",
+      "description": "A calm, watery backdrop of folded colour drawn live in WebGL that keeps its colour evenly spread, with its own dark-mode version",
+      "files": [
+        {
+          "path": "lagoon-gradient.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lagoon-gradient.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Backgrounds",
+        "added": "2026-12-02T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "latency-range",
+      "type": "registry:ui",
+      "title": "Latency Range",
+      "description": "How fast an agent answers, hour by hour, like a blood-pressure chart – every hour as a bar from p50 to p95, pink above the target, the latest large and in blue",
+      "files": [
+        {
+          "path": "latency-range.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "latency-range.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-27T18:00:00+01:00"
       }
     },
     {
@@ -1309,6 +2998,27 @@
       }
     },
     {
+      "name": "live-session",
+      "type": "registry:ui",
+      "title": "Live Session",
+      "description": "Work with a team of agents while they work – their conversation in the middle, the team's plan ticking off beside it and the shared context under it",
+      "files": [
+        {
+          "path": "live-session.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "live-session.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-06T19:00:00+01:00"
+      }
+    },
+    {
       "name": "logo-cluster",
       "type": "registry:ui",
       "title": "Logo Cluster",
@@ -1336,6 +3046,27 @@
       ],
       "meta": {
         "pro": false
+      }
+    },
+    {
+      "name": "memory-graph",
+      "type": "registry:ui",
+      "title": "Memory Graph",
+      "description": "An agent in the middle with what it remembers and the tools it can reach in a ring around it – every memory a card with its source, a light running to each tool it uses",
+      "files": [
+        {
+          "path": "memory-graph.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "memory-graph.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-14T12:00:00+01:00"
       }
     },
     {
@@ -1384,6 +3115,27 @@
       }
     },
     {
+      "name": "metering-chart",
+      "type": "registry:ui",
+      "title": "Metering Chart",
+      "description": "Usage per day as soft gradient bars drifting from blue to lilac, with a live bar for today that keeps growing, a Real-time badge and rolling totals",
+      "files": [
+        {
+          "path": "metering-chart.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "metering-chart.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-19T12:00:00+01:00"
+      }
+    },
+    {
       "name": "metrics-dashboard",
       "type": "registry:ui",
       "title": "Metrics Dashboard",
@@ -1399,6 +3151,90 @@
       }
     },
     {
+      "name": "mission-control",
+      "type": "registry:ui",
+      "title": "Mission Control",
+      "description": "All agents at a glance – what happened since you looked on top, who runs under whom in the middle and what needs you on the side, with one filter for all three",
+      "files": [
+        {
+          "path": "mission-control.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "mission-control.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-06T16:00:00+01:00"
+      }
+    },
+    {
+      "name": "mission-timeline",
+      "type": "registry:ui",
+      "title": "Mission Timeline",
+      "description": "All agents at a glance on one clock – what happened since you looked, every agent on its own lane and what needs you on the side, with one filter for all three",
+      "files": [
+        {
+          "path": "mission-timeline.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "mission-timeline.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-06T16:00:00+01:00"
+      }
+    },
+    {
+      "name": "model-menu",
+      "type": "registry:ui",
+      "title": "Model Menu",
+      "description": "A model picker – DeepSeek, GPT, Claude, Gemini and more with their marks, a pink band gliding to the picked one, its right edge and foot fading into the page",
+      "files": [
+        {
+          "path": "model-menu.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "model-menu.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Product scenes",
+        "added": "2026-11-18T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "model-orbit",
+      "type": "registry:ui",
+      "title": "Model Orbit",
+      "description": "AI model makers evenly around a slanted track – app tiles leaning back with it and blue beams arcing to a hub with the agent's pixel mark; point at a logo for its name",
+      "files": [
+        {
+          "path": "model-orbit.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "model-orbit.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Card illustrations",
+        "added": "2026-11-25T12:00:00+01:00"
+      }
+    },
+    {
       "name": "model-picker",
       "type": "registry:ui",
       "title": "Model Picker",
@@ -1411,6 +3247,48 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "model-router",
+      "type": "registry:ui",
+      "title": "Model Router",
+      "description": "How a gateway splits its traffic across AI models – streaks of light into each model's line, as wide as its share; pick Cost, Balanced or Quality and the split and price change",
+      "files": [
+        {
+          "path": "model-router.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "model-router.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-20T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "model-usage",
+      "type": "registry:ui",
+      "title": "Model Usage",
+      "description": "How much each AI company's models were used – one stacked bar per company with a segment per model, switch between tokens, cost and requests, and see what it all went into",
+      "files": [
+        {
+          "path": "model-usage.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "model-usage.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-16T15:00:00+01:00"
       }
     },
     {
@@ -1489,6 +3367,69 @@
       }
     },
     {
+      "name": "onboarding-brand",
+      "type": "registry:ui",
+      "title": "Onboarding / Brand",
+      "description": "Second step of setting up an AI assistant: the company's name and the short forms customers use, suggested from the website, while the assistant's card fills in as you type",
+      "files": [
+        {
+          "path": "onboarding-brand.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "onboarding-brand.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-10T14:00:00+01:00"
+      }
+    },
+    {
+      "name": "onboarding-ready",
+      "type": "registry:ui",
+      "title": "Onboarding / Ready",
+      "description": "Last step of setting up an AI assistant: a quiet summary of what it learned from, its name, voice and handover, each with Edit, before the dashboard comes alive",
+      "files": [
+        {
+          "path": "onboarding-ready.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "onboarding-ready.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-10T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "onboarding-tone",
+      "type": "registry:ui",
+      "title": "Onboarding / Tone",
+      "description": "Third step of setting up an AI assistant: a short form for its name, tone, reply length and who takes over when it isn't sure, with a test chat that answers in that tone",
+      "files": [
+        {
+          "path": "onboarding-tone.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "onboarding-tone.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-10T16:00:00+01:00"
+      }
+    },
+    {
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP Input",
@@ -1525,12 +3466,18 @@
       "description": "Lines branching out to Gmail, Slack and Notion with colored pulses flowing down",
       "files": [
         {
-          "path": "outreach-branches.tsx",
+          "path": "outreach-branches.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "outreach-branches.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": true
+        "pro": true,
+        "category": "Card illustrations",
+        "added": "2026-11-18T14:00:00+01:00"
       }
     },
     {
@@ -1564,6 +3511,27 @@
       }
     },
     {
+      "name": "petri-net",
+      "type": "registry:ui",
+      "title": "Petri Net",
+      "description": "Agents working in parallel and waiting on each other, as a Petri net – tokens in places, steps that fire only when every input is ready, a person's step waiting for approval",
+      "files": [
+        {
+          "path": "petri-net.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "petri-net.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-26T18:00:00+01:00"
+      }
+    },
+    {
       "name": "plan-vs-actual",
       "type": "registry:ui",
       "title": "plan-vs-actual",
@@ -1585,12 +3553,18 @@
       "description": "Pricing section with a monthly / yearly switch, three plan cards and collapsible details",
       "files": [
         {
-          "path": "pricing-plans.tsx",
+          "path": "pricing-plans.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "pricing-plans.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": true
+        "pro": true,
+        "category": "Pricing",
+        "added": "2026-11-18T18:00:00+01:00"
       }
     },
     {
@@ -1621,6 +3595,27 @@
       ],
       "meta": {
         "pro": false
+      }
+    },
+    {
+      "name": "progress-pill",
+      "type": "registry:ui",
+      "title": "Progress Pill",
+      "description": "An agent building a report as a slim pill – its pixel mark, the title and how far it is, the step it's on as a subtitle, a thin bar with a shimmer, a soft color glow beneath",
+      "files": [
+        {
+          "path": "progress-pill.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "progress-pill.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Product scenes",
+        "added": "2026-11-18T14:00:00+01:00"
       }
     },
     {
@@ -1684,6 +3679,27 @@
       }
     },
     {
+      "name": "prompt-explorer",
+      "type": "registry:ui",
+      "title": "AI Search / Prompt Explorer",
+      "description": "What people ask AI assistants – type a prompt on a soft gradient hero and see related searches with their volume, analyse them, and browse popular and trending keywords",
+      "files": [
+        {
+          "path": "prompt-explorer.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "prompt-explorer.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-23T12:00:00+01:00"
+      }
+    },
+    {
       "name": "prompt-library",
       "type": "registry:ui",
       "title": "Prompt Library",
@@ -1696,6 +3712,27 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "rate-limit-planner",
+      "type": "registry:ui",
+      "title": "Rate Limit Planner",
+      "description": "Plan when your agents run so they stay under the API's rate limit – the day's load as a line chart, one row per run to drag; Spread out lowers the peak, overflow hatched red",
+      "files": [
+        {
+          "path": "rate-limit-planner.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "rate-limit-planner.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-11T10:00:00+01:00"
       }
     },
     {
@@ -1729,6 +3766,27 @@
       }
     },
     {
+      "name": "reasoning-summary",
+      "type": "registry:ui",
+      "title": "Reasoning Summary",
+      "description": "How an agent spent its time on one answer, in one small card – a bar with a segment per step, the time per kind, the models that took part and the sources it searched",
+      "files": [
+        {
+          "path": "reasoning-summary.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "reasoning-summary.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-16T12:00:00+01:00"
+      }
+    },
+    {
       "name": "region-dach",
       "type": "registry:ui",
       "title": "DACH Region",
@@ -1744,6 +3802,111 @@
       }
     },
     {
+      "name": "repo-map",
+      "type": "registry:ui",
+      "title": "Repo Map",
+      "description": "A codebase as a treemap with coding agents working on it – every file a tile as large as its lines, each agent hopping from file to file and coloring what it edits",
+      "files": [
+        {
+          "path": "repo-map.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "repo-map.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-18T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "rerank-list",
+      "type": "registry:ui",
+      "title": "Rerank List",
+      "description": "What a search found for a question and what a reranker kept – each chunk with its similarity and relevance, and a line that cuts off what goes into the prompt",
+      "files": [
+        {
+          "path": "rerank-list.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "rerank-list.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-12-03T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panes side by side or stacked with a line between them you can drag – sizes in percent, minimum and maximum sizes, panes that fold away, and full keyboard control on the handle",
+      "files": [
+        {
+          "path": "resizable.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "resizable.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-21T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "response-stream",
+      "type": "registry:ui",
+      "title": "Response Stream",
+      "description": "One agent answer through every state – words streaming in, stopped and continued from the exact word, failed and retried from there, done – with steer and queued messages",
+      "files": [
+        {
+          "path": "response-stream.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "response-stream.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-21T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "revenue-chat",
+      "type": "registry:ui",
+      "title": "Revenue Chat",
+      "description": "A chat that answers with charts, on its own – KPI cards, a trend against last year, a split by region or a forecast; drag across a line or click a bar to ask about just that part",
+      "files": [
+        {
+          "path": "revenue-chat.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "revenue-chat.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Analytics",
+        "added": "2026-11-18T18:00:00+01:00"
+      }
+    },
+    {
       "name": "review-center",
       "type": "registry:ui",
       "title": "Review Center",
@@ -1756,6 +3919,132 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "root-cause-tree",
+      "type": "registry:ui",
+      "title": "Root Cause Tree",
+      "description": "How an agent finds out why a run failed, as a fault tree – it checks one hypothesis after another, rules some out, confirms the cause, and the way up to the failure lights up",
+      "files": [
+        {
+          "path": "root-cause-tree.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "root-cause-tree.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-05T22:00:00+01:00"
+      }
+    },
+    {
+      "name": "run-controls",
+      "type": "registry:ui",
+      "title": "Run Controls",
+      "description": "Every control a running agent needs, in one composer – stop it, resume from the word it stopped at, retry, steer it mid-answer or queue what's next, with Chat or Act",
+      "files": [
+        {
+          "path": "run-controls.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "run-controls.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-12T16:00:00+01:00"
+      }
+    },
+    {
+      "name": "run-inspector",
+      "type": "registry:ui",
+      "title": "Run Inspector",
+      "description": "One agent run on one screen – who started whom as a live tree, every agent's calls as small bars on its card, and a click opens a call with its error right under it",
+      "files": [
+        {
+          "path": "run-inspector.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "run-inspector.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-05T22:00:00+01:00"
+      }
+    },
+    {
+      "name": "run-transit",
+      "type": "registry:ui",
+      "title": "Run Transit",
+      "description": "An agent carrying a job from one place to another like a flight on its way – where it comes from, where it goes, the time left and a bar its pixel mark rides on",
+      "files": [
+        {
+          "path": "run-transit.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "run-transit.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-27T17:00:00+01:00"
+      }
+    },
+    {
+      "name": "run-window",
+      "type": "registry:ui",
+      "title": "Run Window",
+      "description": "When an agent may run, as a block on a time ruler with its pixel mark and a thin line for now – drag the window or its grips to move it",
+      "files": [
+        {
+          "path": "run-window.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "run-window.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-27T21:00:00+01:00"
+      }
+    },
+    {
+      "name": "running-now",
+      "type": "registry:ui",
+      "title": "Running Now",
+      "description": "A live status of background agent tasks for a header or sidebar – one quiet pill that opens into the tasks with their steps, Pause and Resume, and Open on the ones waiting for you",
+      "files": [
+        {
+          "path": "running-now.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "running-now.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-07T20:00:00+01:00"
       }
     },
     {
@@ -1804,6 +4093,27 @@
       }
     },
     {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Pick one option in the Text Field's look – icons and a second line per option, a gliding highlight, type-ahead and a list that never gets cut off",
+      "files": [
+        {
+          "path": "select.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "select.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Inputs",
+        "added": "2026-11-08T17:00:00+01:00"
+      }
+    },
+    {
       "name": "settings-billing",
       "type": "registry:ui",
       "title": "Settings & Billing",
@@ -1816,6 +4126,153 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "settings-general",
+      "type": "registry:ui",
+      "title": "Settings / General",
+      "description": "Workspace settings with a settings sidebar: icon, name and address as rows, a company context for the assistant and a danger zone that asks for the name",
+      "files": [
+        {
+          "path": "settings-general.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-general.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T14:00:00+01:00"
+      }
+    },
+    {
+      "name": "settings-members",
+      "type": "registry:ui",
+      "title": "Settings / Teams",
+      "description": "Members and teams in the settings: seats at a glance, search, role filter, export and invite, members with role, plan and usage, bulk changes, and teams",
+      "files": [
+        {
+          "path": "settings-members.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-members.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T14:00:00+01:00"
+      }
+    },
+    {
+      "name": "settings-models",
+      "type": "registry:ui",
+      "title": "Settings / Models",
+      "description": "Model settings with a settings sidebar: default chat and image models, every provider's models grouped by hosting region with a switch each, custom endpoints and your own API keys",
+      "files": [
+        {
+          "path": "settings-models.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-models.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T17:00:00+01:00"
+      }
+    },
+    {
+      "name": "settings-notifications",
+      "type": "registry:ui",
+      "title": "Settings / Notifications",
+      "description": "Notification settings with a settings sidebar: a daily digest with its time, a table of notification types by email, mobile, both or inbox only, and quiet hours at night",
+      "files": [
+        {
+          "path": "settings-notifications.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-notifications.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T18:00:00+01:00"
+      }
+    },
+    {
+      "name": "settings-preferences",
+      "type": "registry:ui",
+      "title": "Settings / Preferences",
+      "description": "Personal preferences with a settings sidebar: default models with Auto, language and appearance, chat tools as tiles, custom instructions and the memories it kept",
+      "files": [
+        {
+          "path": "settings-preferences.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-preferences.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T20:00:00+01:00"
+      }
+    },
+    {
+      "name": "settings-privacy",
+      "type": "registry:ui",
+      "title": "Settings / Privacy",
+      "description": "Privacy settings with a settings sidebar: switches for analytics and training on chats, active sessions to sign out, shared chats and a danger zone to export or delete every chat",
+      "files": [
+        {
+          "path": "settings-privacy.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-privacy.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T19:00:00+01:00"
+      }
+    },
+    {
+      "name": "settings-subscription",
+      "type": "registry:ui",
+      "title": "Settings / Billing",
+      "description": "Billing in the settings: the plan with the upcoming bill and usage, plans with monthly or yearly pricing and an add-on, billing address and card, invoices and cancel",
+      "files": [
+        {
+          "path": "settings-subscription.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "settings-subscription.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T16:00:00+01:00"
       }
     },
     {
@@ -1894,6 +4351,69 @@
       }
     },
     {
+      "name": "source-map",
+      "type": "registry:ui",
+      "title": "Source Map",
+      "description": "What a model pulled out of a document, with a line from every typed field to the words it came from – and \"Not in input\" where it would otherwise have to guess",
+      "files": [
+        {
+          "path": "source-map.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "source-map.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-12-02T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A small turning arc for work that runs right now – a faint ring in the text color, any size, inside a button or a status row, announced only when it has a label",
+      "files": [
+        {
+          "path": "spinner.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "spinner.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Feedback",
+        "added": "2026-11-17T22:30:00+01:00"
+      }
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "One number with its label, how it changed – green or red, lower can be better – and room for a chart below or beside it; numbers roll, the card can be a link",
+      "files": [
+        {
+          "path": "stat-card.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "stat-card.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-17T22:30:00+01:00"
+      }
+    },
+    {
       "name": "stepper-form",
       "type": "registry:ui",
       "title": "Stepper Form",
@@ -1909,6 +4429,27 @@
       }
     },
     {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On or off for things that apply right away – label and second line, at the start or across a settings row, a thumb that stretches as you press it",
+      "files": [
+        {
+          "path": "switch.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "switch.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Inputs",
+        "added": "2026-11-08T18:30:00+01:00"
+      }
+    },
+    {
       "name": "tab-overload",
       "type": "registry:ui",
       "title": "Tab Overload",
@@ -1921,6 +4462,27 @@
       ],
       "meta": {
         "pro": false
+      }
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Several values in one field as chips – paste a whole list, a check per value, duplicates flash, Backspace and arrow keys to edit",
+      "files": [
+        {
+          "path": "tag-input.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "tag-input.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Inputs",
+        "added": "2026-11-08T21:00:00+01:00"
       }
     },
     {
@@ -1966,6 +4528,48 @@
       ],
       "meta": {
         "pro": false
+      }
+    },
+    {
+      "name": "text-area",
+      "type": "registry:ui",
+      "title": "Text Area",
+      "description": "The multi-line twin of the Text Field – grows with the text, a character count, a button for more room and ⌘ Enter to send",
+      "files": [
+        {
+          "path": "text-area.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "text-area.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Inputs",
+        "added": "2026-11-08T15:30:00+01:00"
+      }
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "Text Field",
+      "description": "One input for every form – label, hint and error in place, prefix and suffix, clear, show-password and copy buttons, a character count",
+      "files": [
+        {
+          "path": "text-field.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "text-field.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Inputs",
+        "added": "2026-11-08T13:10:00+01:00"
       }
     },
     {
@@ -2020,12 +4624,39 @@
       "description": "AI working panel with a live timer, searched sources and thinking steps that appear one by one",
       "files": [
         {
-          "path": "thinking-state.tsx",
+          "path": "thinking-state.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "thinking-state.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": true
+        "pro": true,
+        "category": "Chat",
+        "added": "2026-12-02T12:06:00+01:00"
+      }
+    },
+    {
+      "name": "threat-model",
+      "type": "registry:ui",
+      "title": "Threat Model",
+      "description": "Where an agent's data goes, as a data-flow diagram with trust boundaries – every flow says what it carries, and personal data leaving unredacted turns red with its fix",
+      "files": [
+        {
+          "path": "threat-model.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "threat-model.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-12-02T12:06:00+01:00"
       }
     },
     {
@@ -2089,6 +4720,111 @@
       }
     },
     {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A row of toggle buttons – several on at once or one that can be cleared, labels or icons, a tray or separate chips, one tab stop with arrow keys",
+      "files": [
+        {
+          "path": "toggle-group.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "toggle-group.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Buttons",
+        "added": "2026-11-27T22:00:00+01:00"
+      }
+    },
+    {
+      "name": "token-budget",
+      "type": "registry:ui",
+      "title": "Token Budget",
+      "description": "How many tokens an agent's runs take against a limit – the average per run large, every run as a bar in its model's color, the part above the limit in pink",
+      "files": [
+        {
+          "path": "token-budget.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "token-budget.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-27T22:00:00+01:00"
+      }
+    },
+    {
+      "name": "token-flow",
+      "type": "registry:ui",
+      "title": "Token Flow",
+      "description": "Where an agent's tokens and cost go, as a Sankey diagram of cards – system prompt, tool results and memory flow into the models and on into answered, retried or cancelled",
+      "files": [
+        {
+          "path": "token-flow.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "token-flow.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-23T19:00:00+01:00"
+      }
+    },
+    {
+      "name": "tool-access-map",
+      "type": "registry:ui",
+      "title": "Tool Access Map",
+      "description": "An agent in the middle with every tool it can reach around it – which ones it used, which failed and which it calls right now; open a tool for its calls and replay one on its own",
+      "files": [
+        {
+          "path": "tool-access-map.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "tool-access-map.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-04T16:00:00+01:00"
+      }
+    },
+    {
+      "name": "tool-activity",
+      "type": "registry:ui",
+      "title": "Tool Activity",
+      "description": "Which tools an agent used, day by day, as a field of dots – each lights up in its tool's color, the stronger the busier, with today's calls and the total on top",
+      "files": [
+        {
+          "path": "tool-activity.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "tool-activity.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-27T19:00:00+01:00"
+      }
+    },
+    {
       "name": "tool-call-card",
       "type": "registry:ui",
       "title": "Tool Call Card",
@@ -2119,6 +4855,27 @@
       }
     },
     {
+      "name": "tool-calls-network",
+      "type": "registry:ui",
+      "title": "Tool Calls Network",
+      "description": "Every LLM and tool call of an agent run as rows, like the Network tab of DevTools – a waterfall per call, filters, sorting, and each call's request, response and retries as JSON",
+      "files": [
+        {
+          "path": "tool-calls-network.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "tool-calls-network.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-25T12:00:00+01:00"
+      }
+    },
+    {
       "name": "trace-waterfall",
       "type": "registry:ui",
       "title": "Trace Waterfall",
@@ -2131,6 +4888,44 @@
       ],
       "meta": {
         "pro": true
+      }
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "A nested list of folders and files or any hierarchy – branches that open with a chevron, indent guides, one selected row, and arrow keys and type-ahead as in a WAI-ARIA tree",
+      "files": [
+        {
+          "path": "tree-view.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "tree-view.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-17T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "trend-chart",
+      "type": "registry:ui",
+      "title": "Trend Chart",
+      "description": "The chart on its own for any card or layout – line, area, bars or a sparkline from the same data, with a tooltip and this period against the last",
+      "files": [
+        {
+          "path": "trend-chart.jsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Data display",
+        "added": "2026-11-17T12:00:00+01:00"
       }
     },
     {
@@ -2149,6 +4944,27 @@
       }
     },
     {
+      "name": "voice-capture",
+      "type": "registry:ui",
+      "title": "Voice Capture",
+      "description": "A dictation panel while someone speaks – the voice in a quiet well as thin bars rising and falling with the loudness, the time ticking, a soft color glow beneath it",
+      "files": [
+        {
+          "path": "voice-capture.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "voice-capture.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Product scenes",
+        "added": "2026-11-18T15:00:00+01:00"
+      }
+    },
+    {
       "name": "voice-orb",
       "type": "registry:ui",
       "title": "Voice Orb",
@@ -2164,18 +4980,66 @@
       }
     },
     {
+      "name": "voice-session",
+      "type": "registry:ui",
+      "title": "Voice Session",
+      "description": "A live voice call with an agent – both voices as audio waves with the pause between them measured, the words as they are spoken, voice-to-voice latency split up against a budget",
+      "files": [
+        {
+          "path": "voice-session.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "voice-session.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "Agents",
+        "added": "2026-11-22T12:00:00+01:00"
+      }
+    },
+    {
+      "name": "workflow-builder",
+      "type": "registry:ui",
+      "title": "Workflow Builder",
+      "description": "Nodes on a canvas joined by curves – drag them in from a palette, set each one up, then run the workflow and watch every step light up",
+      "files": [
+        {
+          "path": "workflow-builder.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "workflow-builder.css",
+          "type": "registry:style"
+        }
+      ],
+      "meta": {
+        "pro": true,
+        "category": "App screens",
+        "added": "2026-11-05T15:35:00+01:00"
+      }
+    },
+    {
       "name": "world-map",
       "type": "registry:ui",
       "title": "World Map Continental",
       "description": "World map with one highlighted continent and a pastel band along its coastline, switchable between all six",
       "files": [
         {
-          "path": "world-map.tsx",
+          "path": "world-map.jsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "world-map.css",
+          "type": "registry:style"
         }
       ],
       "meta": {
-        "pro": true
+        "pro": true,
+        "category": "Maps",
+        "added": "2026-11-09T12:00:00+01:00"
       }
     },
     {

@@ -1,6 +1,6 @@
 import { t as e } from "./react-BkAXpnfr.js";
 import { t } from "./jsx-runtime-CTsRTJUX.js";
-var n = e(),
+/* empty css             */ var n = e(),
   r = t(),
   i = (e) => typeof e == `number` && Number.isFinite(e),
   a = (e) => {
@@ -31,7 +31,9 @@ function s(e) {
   (!i(e) || e < 0) && (e = 0);
   let t = e / 2 || 1,
     n = 10 ** Math.floor(Math.log10(t));
-  return ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((e) => e * n >= t) ?? 10) * n * 2;
+  return (
+    ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((e) => e * n >= t) ?? 10) * n * 2
+  );
 }
 function c({
   title: e,
@@ -47,10 +49,16 @@ function c({
   className: _,
 }) {
   let v = u.length,
-    y = (e) => (e == null || !i(e) || v === 0 ? null : Math.min(v - 1, Math.max(0, Math.round(e)))),
+    y = (e) =>
+      e == null || !i(e) || v === 0
+        ? null
+        : Math.min(v - 1, Math.max(0, Math.round(e))),
     [b, x] = (0, n.useState)(null),
     S = (0, n.useMemo)(
-      () => f.map((e) => (e.values ?? []).slice(0, v).map((e) => (i(e) ? e : null))),
+      () =>
+        f.map((e) =>
+          (e.values ?? []).slice(0, v).map((e) => (i(e) ? e : null)),
+        ),
       [f, v],
     ),
     C = S.flat().filter(i),
@@ -72,7 +80,8 @@ function c({
           let t = ``;
           return (
             e.forEach((n, r) => {
-              n !== null && (t += `${t && e[r - 1] !== null ? `L` : `M`}${P(r)},${F(n)}`);
+              n !== null &&
+                (t += `${t && e[r - 1] !== null ? `L` : `M`}${P(r)},${F(n)}`);
             }),
             t
           );
@@ -122,15 +131,26 @@ function c({
       l = r.right - 8 - a;
     K(Math.round(s < c ? c - s : s > l ? Math.max(c, l) - s : 0));
   });
-  let q = [0, Math.round(v / 2 - 0.5), v - 1].filter((e, t, n) => n.indexOf(e) === t);
+  let q = [0, Math.round(v / 2 - 0.5), v - 1].filter(
+    (e, t, n) => n.indexOf(e) === t,
+  );
   return (0, r.jsxs)(r.Fragment, {
     children: [
-      (0, r.jsx)(`style`, { href: `ui-kpi-chart`, precedence: `default`, children: l }),
+      (0, r.jsx)(`style`, {
+        href: `ui-kpi-chart`,
+        precedence: `default`,
+        children: l,
+      }),
       (0, r.jsxs)(`section`, {
         className: [`ui-kpi`, _].filter(Boolean).join(` `),
         ref: H,
         children: [
-          (0, r.jsx)(`h3`, { className: `ui-kpi__title`, title: e, dir: `auto`, children: e }),
+          (0, r.jsx)(`h3`, {
+            className: `ui-kpi__title`,
+            title: e,
+            dir: `auto`,
+            children: e,
+          }),
           (0, r.jsxs)(`p`, {
             className: `ui-kpi__value`,
             children: [
@@ -175,17 +195,39 @@ function c({
                 onBlur: () => x(null),
                 onKeyDown: z,
                 children: [
-                  (0, r.jsx)(`span`, { className: `ui-kpi__grid`, style: { top: `0%` } }),
-                  (0, r.jsx)(`span`, { className: `ui-kpi__grid`, style: { top: `50%` } }),
-                  (0, r.jsx)(`span`, { className: `ui-kpi__grid`, style: { top: `100%` } }),
-                  T && (0, r.jsx)(`p`, { className: `ui-kpi__empty`, title: g, children: g }),
+                  (0, r.jsx)(`span`, {
+                    className: `ui-kpi__grid`,
+                    style: { top: `0%` },
+                  }),
+                  (0, r.jsx)(`span`, {
+                    className: `ui-kpi__grid`,
+                    style: { top: `50%` },
+                  }),
+                  (0, r.jsx)(`span`, {
+                    className: `ui-kpi__grid`,
+                    style: { top: `100%` },
+                  }),
+                  T &&
+                    (0, r.jsx)(`p`, {
+                      className: `ui-kpi__empty`,
+                      title: g,
+                      children: g,
+                    }),
                   (0, r.jsx)(`svg`, {
                     className: `ui-kpi__lines`,
                     viewBox: `0 0 100 100`,
                     preserveAspectRatio: `none`,
                     "aria-hidden": `true`,
                     children: f.map((e, t) =>
-                      (0, r.jsx)(`path`, { d: I[t], stroke: e.color, vectorEffect: `non-scaling-stroke` }, t),
+                      (0, r.jsx)(
+                        `path`,
+                        {
+                          d: I[t],
+                          stroke: e.color,
+                          vectorEffect: `non-scaling-stroke`,
+                        },
+                        t,
+                      ),
                     ),
                   }),
                   L.map((e) =>
@@ -193,7 +235,11 @@ function c({
                       `span`,
                       {
                         className: `ui-kpi__point`,
-                        style: { left: `${P(e.i)}%`, top: `${F(e.v)}%`, background: f[e.k].color },
+                        style: {
+                          left: `${P(e.i)}%`,
+                          top: `${F(e.v)}%`,
+                          background: f[e.k].color,
+                        },
                         "aria-hidden": `true`,
                       },
                       `${e.k}-${e.i}`,
@@ -204,7 +250,10 @@ function c({
                     "data-open": E !== null || void 0,
                     "aria-hidden": `true`,
                     children: [
-                      (0, r.jsx)(`span`, { className: `ui-kpi__guide`, style: { left: `${P(k)}%` } }),
+                      (0, r.jsx)(`span`, {
+                        className: `ui-kpi__guide`,
+                        style: { left: `${P(k)}%` },
+                      }),
                       f.map((e, t) =>
                         S[t][k] === null
                           ? null
@@ -212,7 +261,11 @@ function c({
                               `span`,
                               {
                                 className: `ui-kpi__dot`,
-                                style: { left: `${P(k)}%`, top: `${F(S[t][k] ?? 0)}%`, background: e.color },
+                                style: {
+                                  left: `${P(k)}%`,
+                                  top: `${F(S[t][k] ?? 0)}%`,
+                                  background: e.color,
+                                },
                               },
                               t,
                             ),
@@ -228,7 +281,10 @@ function c({
                     role: `status`,
                     "aria-live": `polite`,
                     children: [
-                      (0, r.jsx)(`p`, { className: `ui-kpi__date`, children: (d ?? u)[k] }),
+                      (0, r.jsx)(`p`, {
+                        className: `ui-kpi__date`,
+                        children: (d ?? u)[k],
+                      }),
                       (0, r.jsx)(`ul`, {
                         children: B.map((e) =>
                           (0, r.jsxs)(
@@ -266,7 +322,8 @@ function c({
                     `span`,
                     {
                       style: { left: `${P(e)}%` },
-                      "data-edge": e === 0 ? `start` : e === v - 1 ? `end` : void 0,
+                      "data-edge":
+                        e === 0 ? `start` : e === v - 1 ? `end` : void 0,
                       children: u[e],
                     },
                     e,
@@ -275,10 +332,51 @@ function c({
               }),
             ],
           }),
-          m && (0, r.jsx)(`p`, { className: `ui-kpi__footer`, dir: `auto`, children: m }),
+          m &&
+            (0, r.jsx)(`p`, {
+              className: `ui-kpi__footer`,
+              dir: `auto`,
+              children: m,
+            }),
         ],
       }),
     ],
   });
 }
-var l = `.ui-kpi{--ui-kpi-card: #ffffff;--ui-kpi-line: #ebebeb;--ui-kpi-grid: #f0f0f0;--ui-kpi-ink: #171717;--ui-kpi-muted: #8f8f8f;--ui-kpi-up: #1f8a4c;--ui-kpi-down: #e5484d;--ui-kpi-guide: #d9d9d9;--ui-kpi-label: #525252;--ui-kpi-ring-gap: #fff;--ui-kpi-ring: rgba(23, 23, 23, 0.25);--ui-kpi-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.035);--ui-kpi-tip-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);--ui-kpi-ease: cubic-bezier(0.22, 1, 0.36, 1);box-sizing: border-box;container-type: inline-size;width: 100%;max-width: 460px;padding: 20px 20px 18px;background: var(--ui-kpi-card);border: 1px solid var(--ui-kpi-line);border-radius: 20px;box-shadow: var(--ui-kpi-shadow);font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color: var(--ui-kpi-ink);-webkit-font-smoothing: antialiased;font-variant-numeric: tabular-nums}.ui-kpi *, .ui-kpi *::before, .ui-kpi *::after{box-sizing: border-box}.ui-kpi__title{margin: 0;overflow-wrap: anywhere;font-size: 14px;font-weight: 400;line-height: 20px;color: var(--ui-kpi-muted)}.ui-kpi__value{display: flex;flex-wrap: wrap;align-items: baseline;gap: 10px;margin: 8px 0 0;font-size: 28px;font-weight: 500;line-height: 34px;letter-spacing: -0.02em}.ui-kpi__delta{flex: none;white-space: nowrap;font-size: 14px;font-weight: 450;letter-spacing: 0}.ui-kpi__amount{min-width: 0;overflow-wrap: anywhere}.ui-kpi__delta[data-trend="up"]{color: var(--ui-kpi-up)}.ui-kpi__delta[data-trend="down"]{color: var(--ui-kpi-down)}.ui-kpi__chart{display: grid;grid-template-columns: auto 1fr;grid-template-rows: 116px 20px;column-gap: 12px;row-gap: 8px;margin-top: 24px}.ui-kpi__yaxis{display: flex;flex-direction: column;justify-content: space-between;margin: -9px 0;font-size: 12px;line-height: 18px;text-align: right;color: var(--ui-kpi-muted)}.ui-kpi__plot{position: relative;touch-action: pan-y;outline: none;cursor: crosshair}.ui-kpi__plot:focus-visible{border-radius: 4px;box-shadow: 0 0 0 4px var(--ui-kpi-ring-gap), 0 0 0 6px var(--ui-kpi-ring)}.ui-kpi__grid{position: absolute;left: 0;right: 0;height: 1px;background: var(--ui-kpi-grid)}.ui-kpi__lines{position: absolute;inset: 0;width: 100%;height: 100%;overflow: visible;animation: ui-kpi-draw 1100ms var(--ui-kpi-ease) both}.ui-kpi__lines path{fill: none;stroke-width: 2;stroke-linecap: round;stroke-linejoin: round}.ui-kpi__marker{position: absolute;inset: 0;pointer-events: none;opacity: 0;transition: opacity 160ms ease}.ui-kpi__marker[data-open]{opacity: 1}.ui-kpi__guide, .ui-kpi__dot{position: absolute;transition: left 220ms var(--ui-kpi-ease), top 220ms var(--ui-kpi-ease)}.ui-kpi__guide{top: -4px;bottom: 0;width: 1px;margin-left: -0.5px;background: var(--ui-kpi-guide)}.ui-kpi__dot{width: 10px;height: 10px;margin: -5px 0 0 -5px;border-radius: 50%;box-shadow: 0 0 0 2px var(--ui-kpi-card)}.ui-kpi__point{position: absolute;width: 8px;height: 8px;margin: -4px 0 0 -4px;border-radius: 50%;box-shadow: 0 0 0 2px var(--ui-kpi-card);pointer-events: none;animation: ui-kpi-pop 400ms var(--ui-kpi-ease) both}.ui-kpi__plot[data-empty]{cursor: default}.ui-kpi__plot[data-empty] > :not(.ui-kpi__grid, .ui-kpi__empty){display: none}.ui-kpi__empty{position: absolute;top: 50%;left: 50%;max-width: 100%;margin: 0;padding: 0 10px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;background: var(--ui-kpi-card);transform: translate(-50%, -50%);font-size: 13px;line-height: 18px;text-align: center;color: var(--ui-kpi-muted)}.ui-kpi__tooltip{position: absolute;top: -12px;z-index: 2;min-width: 176px;max-width: calc(100cqw - 16px);padding: 10px 12px 12px;background: var(--ui-kpi-card);border: 1px solid var(--ui-kpi-line);border-radius: 12px;box-shadow: var(--ui-kpi-tip-shadow);pointer-events: none;opacity: 0;transform: translateX(calc(var(--ui-kpi-shift) + var(--ui-kpi-nudge, 0px))) scale(0.97);transition: left 220ms var(--ui-kpi-ease), opacity 160ms ease, transform 220ms var(--ui-kpi-ease)}.ui-kpi__tooltip[data-side="right"]{--ui-kpi-shift: 14px;transform-origin: left top}.ui-kpi__tooltip[data-side="left"]{--ui-kpi-shift: calc(-100% - 14px);transform-origin: right top}.ui-kpi__tooltip[data-open]{opacity: 1;transform: translateX(calc(var(--ui-kpi-shift) + var(--ui-kpi-nudge, 0px)))}.ui-kpi__date{overflow: hidden;text-overflow: ellipsis;white-space: nowrap;margin: 0 0 6px;font-size: 12px;line-height: 18px;color: var(--ui-kpi-muted)}.ui-kpi__tooltip ul{display: grid;grid-template-columns: minmax(0, 1fr);gap: 4px;margin: 0;padding: 0;list-style: none}.ui-kpi__tooltip li{display: flex;align-items: center;gap: 8px;font-size: 13px;line-height: 20px}.ui-kpi__swatch{flex: none;width: 10px;height: 2px;border-radius: 1px}.ui-kpi__label{flex: 1;min-width: 0;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;color: var(--ui-kpi-label)}.ui-kpi__num{flex: none;padding-left: 16px;font-weight: 500}.ui-kpi__xaxis{position: relative;grid-column: 2;font-size: 12px;line-height: 20px;color: var(--ui-kpi-muted)}.ui-kpi__xaxis span{position: absolute;top: 0;max-width: 34%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;transform: translateX(-50%)}.ui-kpi__xaxis span[data-edge="start"]{transform: none}.ui-kpi__xaxis span[data-edge="end"]{transform: translateX(-100%)}.ui-kpi__footer{overflow-wrap: anywhere;margin: 16px 0 0;font-size: 13px;line-height: 18px;color: var(--ui-kpi-muted)}@keyframes ui-kpi-draw{from{clip-path: inset(-10% 100% -10% 0)}to{clip-path: inset(-10% -2% -10% 0)}}@keyframes ui-kpi-pop{from{opacity: 0;transform: scale(0.4)}}@media (prefers-reduced-motion: reduce){.ui-kpi__lines, .ui-kpi__point{animation: none}.ui-kpi__marker, .ui-kpi__guide, .ui-kpi__dot, .ui-kpi__tooltip{transition: none}}:where(.dark, [data-theme="dark"]) .ui-kpi{--ui-kpi-card: #232326;--ui-kpi-line: rgba(255, 255, 255, 0.08);--ui-kpi-grid: rgba(255, 255, 255, 0.06);--ui-kpi-ink: #ededed;--ui-kpi-muted: #8f8f8f;--ui-kpi-up: #3dd68c;--ui-kpi-down: #ff6369;--ui-kpi-guide: rgba(255, 255, 255, 0.2);--ui-kpi-label: #c4c4c4;--ui-kpi-ring-gap: #232326;--ui-kpi-ring: rgba(237, 237, 237, 0.35);--ui-kpi-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);--ui-kpi-tip-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.04)}:where(.dark, [data-theme="dark"]) .ui-kpi__tooltip{background: #2a2a2d;border-color: rgba(255, 255, 255, 0.1)}`;
+var l = `/* CSS extracted to .css */`,
+  u = [`Mar 3`, `Mar 4`, `Mar 5`, `Mar 6`, `Mar 7`, `Mar 8`, `Mar 9`],
+  d = [
+    `Mon, Mar 3`,
+    `Tue, Mar 4`,
+    `Wed, Mar 5`,
+    `Thu, Mar 6`,
+    `Fri, Mar 7`,
+    `Sat, Mar 8`,
+    `Sun, Mar 9`,
+  ],
+  f = [`#4fb0fe`, `#ee3e9e`, `#a651f0`, `#13b3a0`, `#a3a3a3`],
+  p = [`Organic`, `Paid ads`, `Referral`, `Email`, `Direct`],
+  m = ((e) => e.map((e, t) => ({ label: p[t], color: f[t], values: e })))([
+    [4200, 4700, 3900, 4600, 5400, 5100, 5900],
+    [3600, 3300, 4400, 4800, 4e3, 4500, 4200],
+    [1800, 2300, 2e3, 1500, 2400, 2200, 2700],
+    [1200, 1100, 1700, 2100, 1600, 1300, 1500],
+    [600, 900, 700, 800, 1e3, 1400, 1100],
+  ]),
+  h = (e) => (e >= 1e3 ? `$${+(e / 1e3).toFixed(1)}k` : `$${Math.round(e)}`);
+function g() {
+  return (0, r.jsx)(`div`, {
+    className: `kpi-demo`,
+    children: (0, r.jsx)(c, {
+      title: `Revenue`,
+      value: `$96.4k`,
+      delta: 7900,
+      format: h,
+      labels: u,
+      tooltipLabels: d,
+      series: m,
+      footer: `Top 5 channels`,
+    }),
+  });
+}
+export { g as default };

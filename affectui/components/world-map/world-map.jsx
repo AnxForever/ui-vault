@@ -32,12 +32,18 @@ function a({
       let t = e[e.length - 1];
       return t.continent === _
         ? e
-        : [...e.map((e) => ({ ...e, phase: `exit` })), { key: t.key + 1, continent: _, phase: `enter` }];
+        : [
+            ...e.map((e) => ({ ...e, phase: `exit` })),
+            { key: t.key + 1, continent: _, phase: `enter` },
+          ];
     });
   }, [_]),
     (0, n.useEffect)(() => {
       if (!b.some((e) => e.phase === `exit`)) return;
-      let e = setTimeout(() => x((e) => e.filter((e) => e.phase !== `exit`)), 480);
+      let e = setTimeout(
+        () => x((e) => e.filter((e) => e.phase !== `exit`)),
+        480,
+      );
       return () => clearTimeout(e);
     }, [b]));
   let [S, C] = (0, n.useState)(1);
@@ -45,7 +51,13 @@ function a({
     (0, n.useEffect)(() => {
       let e = m.current;
       if (!e) return;
-      let t = () => C(Math.min(1, Math.max(0.62, Math.min(e.clientWidth / 540, e.clientHeight / 260))));
+      let t = () =>
+        C(
+          Math.min(
+            1,
+            Math.max(0.62, Math.min(e.clientWidth / 540, e.clientHeight / 260)),
+          ),
+        );
       t();
       let n = new ResizeObserver(t);
       return (n.observe(e), () => n.disconnect());
@@ -55,11 +67,18 @@ function a({
       className: [`ui-wm`, l].filter(Boolean).join(` `),
       style: { "--ui-wm-s": S },
       children: [
-        (0, r.jsx)(`style`, { href: `ui-world-map`, precedence: `default`, children: f }),
+        (0, r.jsx)(`style`, {
+          href: `ui-world-map`,
+          precedence: `default`,
+          children: f,
+        }),
         (0, r.jsx)(`div`, {
           className: `ui-wm-map`,
           role: `img`,
-          "aria-label": typeof u == `function` ? u(_) : (u ?? `World map with ${v.name} highlighted`),
+          "aria-label":
+            typeof u == `function`
+              ? u(_)
+              : (u ?? `World map with ${v.name} highlighted`),
           children: (0, r.jsxs)(`svg`, {
             className: `ui-wm-art`,
             viewBox: `0 0 540 242`,
@@ -90,10 +109,22 @@ function a({
                     x2: `540`,
                     y2: `242`,
                     children: [
-                      (0, r.jsx)(`stop`, { offset: `0%`, stopColor: `#FFA0AB` }),
-                      (0, r.jsx)(`stop`, { offset: `33%`, stopColor: `#FFB89E` }),
-                      (0, r.jsx)(`stop`, { offset: `66%`, stopColor: `#C8A8E5` }),
-                      (0, r.jsx)(`stop`, { offset: `100%`, stopColor: `#A8B5FF` }),
+                      (0, r.jsx)(`stop`, {
+                        offset: `0%`,
+                        stopColor: `#FFA0AB`,
+                      }),
+                      (0, r.jsx)(`stop`, {
+                        offset: `33%`,
+                        stopColor: `#FFB89E`,
+                      }),
+                      (0, r.jsx)(`stop`, {
+                        offset: `66%`,
+                        stopColor: `#C8A8E5`,
+                      }),
+                      (0, r.jsx)(`stop`, {
+                        offset: `100%`,
+                        stopColor: `#A8B5FF`,
+                      }),
                     ],
                   }),
                   (0, r.jsx)(`filter`, {
@@ -102,7 +133,9 @@ function a({
                     y: `-20%`,
                     width: `140%`,
                     height: `140%`,
-                    children: (0, r.jsx)(`feGaussianBlur`, { stdDeviation: `4` }),
+                    children: (0, r.jsx)(`feGaussianBlur`, {
+                      stdDeviation: `4`,
+                    }),
                   }),
                 ],
               }),
@@ -112,12 +145,19 @@ function a({
                 stroke: `#E8E8E8`,
                 strokeWidth: `0.5`,
                 strokeLinejoin: `round`,
-                children: i.map((e) => (0, r.jsx)(`path`, { d: d[e.value] }, e.value)),
+                children: i.map((e) =>
+                  (0, r.jsx)(`path`, { d: d[e.value] }, e.value),
+                ),
               }),
               b.map((e) =>
                 (0, r.jsx)(
                   o,
-                  { id: `${p}-${e.key}`, shared: p, continent: e.continent, phase: e.phase },
+                  {
+                    id: `${p}-${e.key}`,
+                    shared: p,
+                    continent: e.continent,
+                    phase: e.phase,
+                  },
                   e.key,
                 ),
               ),
@@ -147,7 +187,13 @@ function o({ id: e, shared: t, continent: n, phase: i }) {
           width: `540`,
           height: `242`,
           children: [
-            (0, r.jsx)(`rect`, { x: `0`, y: `0`, width: `540`, height: `242`, fill: `#FFFFFF` }),
+            (0, r.jsx)(`rect`, {
+              x: `0`,
+              y: `0`,
+              width: `540`,
+              height: `242`,
+              fill: `#FFFFFF`,
+            }),
             (0, r.jsx)(`path`, { d: a, fill: `#000000` }),
           ],
         }),
@@ -241,7 +287,8 @@ function s({ value: e, onChange: t }) {
     }, [d]),
     (0, n.useLayoutEffect)(() => {
       let e = u.current[p];
-      (e && v({ y: e.offsetTop, h: e.offsetHeight, glide: x.current && y }), (x.current = y));
+      (e && v({ y: e.offsetTop, h: e.offsetHeight, glide: x.current && y }),
+        (x.current = y));
     }, [p, d, y]),
     (0, n.useEffect)(() => {
       if (!d) return;
@@ -267,9 +314,13 @@ function s({ value: e, onChange: t }) {
           "aria-label": `Continent: ${i[S].name}`,
           onClick: () => (d ? w(!1) : C()),
           onKeyDown: (e) => {
-            (e.key === `ArrowDown` || e.key === `ArrowUp`) && (e.preventDefault(), C());
+            (e.key === `ArrowDown` || e.key === `ArrowUp`) &&
+              (e.preventDefault(), C());
           },
-          children: [(0, r.jsx)(`span`, { children: i[S].name }), (0, r.jsx)(c, {})],
+          children: [
+            (0, r.jsx)(`span`, { children: i[S].name }),
+            (0, r.jsx)(c, {}),
+          ],
         }),
         (0, r.jsx)(`div`, {
           className: `ui-wm-menu`,
@@ -286,7 +337,12 @@ function s({ value: e, onChange: t }) {
             "aria-activedescendant": `${a}-${p}`,
             onKeyDown: (e) => {
               let t = i.length - 1,
-                n = { ArrowDown: Math.min(t, p + 1), ArrowUp: Math.max(0, p - 1), Home: 0, End: t };
+                n = {
+                  ArrowDown: Math.min(t, p + 1),
+                  ArrowUp: Math.max(0, p - 1),
+                  Home: 0,
+                  End: t,
+                };
               e.key in n
                 ? (e.preventDefault(), m(n[e.key]), b(!0))
                 : e.key === `Enter` || e.key === ` `
@@ -301,7 +357,11 @@ function s({ value: e, onChange: t }) {
                 className: `ui-wm-fill`,
                 "aria-hidden": `true`,
                 "data-glide": _.glide,
-                style: { transform: `translateY(${_.y}px)`, height: _.h, opacity: +!!y },
+                style: {
+                  transform: `translateY(${_.y}px)`,
+                  height: _.h,
+                  opacity: +!!y,
+                },
               }),
               i.map((e, t) =>
                 (0, r.jsxs)(
@@ -319,7 +379,10 @@ function s({ value: e, onChange: t }) {
                     },
                     onClick: () => T(t),
                     children: [
-                      (0, r.jsx)(`span`, { className: `ui-wm-option-name`, children: e.name }),
+                      (0, r.jsx)(`span`, {
+                        className: `ui-wm-option-name`,
+                        children: e.name,
+                      }),
                       (0, r.jsx)(`span`, {
                         className: `ui-wm-check`,
                         "aria-hidden": `true`,
@@ -379,7 +442,11 @@ var c = () =>
     asia: `M464 19.4l-.5 .5-1.5-.1 2 .7 2.4 1 1 .4 1 .5 .3 .3-2.5-.3-1.6 1-.8 .2-.3 .9-.5 .8 .5 .6-3-.9-1.4 1-1.2-.5-.3 .6-1.8-.2 .8 .9 .4 1.4 .8 .5 1.7 .3 2.5 2.1-1.1 .1 1 1.2 1.3 .6-1.2 .8 1.5 1.7-1.4 .4 1.3 1.5-.2 1.5-1.6-1.1-2.9-2.2-4.4-3.4-1.8-2 0-.8-.8-.7 1.4-.3-.2-1.7 .1-1.4 .6-1.1-1.8-1.8-1.1 .1 .8 1.1-.8 1.4-3.2-1.6-2.2 .4 .1 2.3 2 .8-2.1 .4-1.6 .1-1.2-1-2-.2-.6 .7-3.8-.3-3.2 .5-.7 2.7-1 3.4 2 .2 1.5 .9 1.5 .4 .1-.8 1.4 .1 3.4 1.7 1.3 1.3 .5 1.5 1.6 1.9 1.7 2.5 0 2.4 .5 1.1-.2 1.9-.3 2-.2 1-1 1-.8 0-1.4-.8-.9 1.2 .2 .6-.6-.1-.2 .6 0 .6 .9 1.2-.5 .4 0 .3-.2 .5-.7 .3-.3 .5 .4 .8 0 .1 .7 .3 1.2 .8 2.4 2.1 .9 1.2 1.2 2.1 0 1-1.1 .3-.7 .8-1.1 .1-.7-1-.4-1.3-1.6-1.9 .8-.3-1.8-1.6-.8-.3 0 .3-.3 .2-.3-.3-.4-.2-.5-.3-.1-.8 .2-.2-.3-.3-.2-1-.3-.2-.9-.2-.9-.5-1.5 .5-.5 .8-1.2 .5 .2-.8-.6-.7 .3-1.2-1.2-.9-.8 .6-.8 1.2-.2 1.2-1.3 .1-.2 .8 1.4 1.2 1.2 .3 .5 .8 1.3 .5 .9-1.3 1.5 .7 .9 .1 .8 .9-1.7 .5-.1 1-.9 .9-.1 1.3 2 1 1.4 1.8 1.6 1.7 1.6 1.4 .5 1.4-.6 .5 .7 1 1.1 .6 .4 1.5 .2 1.5-.7 .2-.2 2-.3 2.5-.6 2.3-1.4 1.8-1.5 1.7-1.6 .2-.6 .8-.7-.6-.6 1-1.7 1-1.5 .3 0 2-.7 .1-.8-1.4 .2-.7-2.1-.7-.6 .4-1.6 1.6-.7 1.9-.1 1.3 1.6 2.1 1.9 2.6 1.6 1.2 1.2 1.6 1.3 3.7 .3 3.6-1 1.3-1.6 1.3-1 1.6-1.7 1.9-.7-1.3 .3-1.3-1.2-1.2-1.3-.3-.7-1-1.1-2.1-1.4-.9-1.3 0 0-1.5-1.3 0 .2 2.2-.5 2.9-.3 1.8 .3 1.4 1 .1 .8 1.8 .4 1.8 .9 1.1 .9 .3 .9 1 .3 .2 1 1.2 .7 1.4 .2 1.4-.1 .9 .1 .7 .2 1.2 .5 .5 .7 1.8-.1 .7-1 .2-1.5-1.6-1.8-1.6-.2-1-.9-1.3-.3-1.7-.6-1.1 .1-1.5-.4-.9-.7-.7-.3-1-.9-1.2-.8-.9-.2 1.2-.3-1.2 0-1.2 .3-2-.4-1.5 .3-1.5-.6-1.2-.2-2.2-.8-1-.8-2.4-.7-2.5-.9-1.6-.8 1-1.4 1.4-.9-.2-1-.5 .1-2.4-.7-1.9-1.6-2.3 .1-.7-.9-.2-1.4-1.6-.6-1-.3-1-.5-1-.9-1.1-1.3-.1 .3 .8-.2 1.1-.7-.4-.2 .4-.4-.3-.6-.1-.1 .7-1 0-1.7 .4 .4 1.4-.6 1.2-1.8 1.3-1.3 2.3-.9 1.3-1.2 1.3 .1 .9-.6 .5-1.3 .7-.6 .1-.3 1.5 .6 2.6 .3 1.7-.4 1.9 .3 3.4-.7 .1-.6 1.5 .5 .7-1.3 .6-.4 1.3-.6 .6-1.5-1.9-.9-2.8-.8-2-.6-1-1-1.9-.6-2.5-.4-1.2-1.7-2.8-1.1-3.8-.9-2.5-.3-2.4-.6-1.9-2 1.2-1-.2-2.3-2.4 .6-.7-.6-.8-2-1.6-1.1-.5-.7-1.4-1.4-1.4-2.6 .3-2.3 .1-2 .2-2.8-.6-1.6-.4-1.7-.3-1-2.3-.7-.3-1.1 .3-1.3 .9-1.8-.6-1.7-1.5-1.4-.5-1.3-1.8-1.5-2.5-.7 .3-1-.6-.4 .7-.8-.1 .4 .8 0 .5 .6 1.4 .8 1.6 .8 .5 .4 .6 1.1 .8 .2 .8-.1 .7 .3 .6 .5 .5 .3 .7 .2 .4-.3-1.4 .3-1 .3-.2 .6 .6 .2 1.2-.2 1.1 .4 .7 .2-.1 .2 .6 1-.3 1.2 0 .9 .1 .8-1.3 .9-1.3 .7-1.2 .3-.6 .2 .2 0 .7-.1 .4 .4 1.5 .9 1.3 .9 .7 1.1 .3 .9 .3 .8 1.2 .5 .6 .6 .2 0 .5-.3 1.1-.2 .6-.5 .6-.4 1.4-.7-.1-.2 .4-.1 1 .3 1.3-.1 .3-.6 0-.9 .7 0 1-.3 .4-.9 0-.5 .5 0 .8-.6 .5-.8-.2-1 .7-.6 .1-1 .5-.2 .9 0 .7-1.4 .8-2.3 1-1.2 1.4-.7 .1-.4-.1-.8 .8-1 .4-1.2 .1-.4 .1-.3 .5-.3 .2-.2 .5-.8-.1-.4 .3-1.1-.1-.4-1.2-.1-1.1-.2-.5-.4-1.5-.5-.8 .3-.1-.2-.9 .1-.4-.1-.9-.3-.8-.5-.6-.2-.8-.8-.7-.9-1.7-.5-1.6-1.2-1.3-.7-.4-1.1-1.8-.3-1.4 0-1.1-1.1-2.2-.7-.8-.9-.4-.5-1.1 0-.4-.5-1-.5-.4-.7-1.4-1-1.6-.9-1.3-.7 0 .1-1 0-.7 .1-.7-.1-.3-.2-.5-1.1-2.7 .3-.6-.1-.1 .3-.9 .1-1.4 .1-.5 .1 0 .2-1.5 .5-1.3 .1-.1-.4-1.3 .3-.8-.7-.8 .4-.7-.8 .2-1.2-.4-.8 1-2 .2-1.2-1-1.5 0-.2 .7-.9 .2-1.5-.9-1.5 0-1-1.8-1.1-1 .5-1.4-1-.8 1.3-1.7 2.1 0 .3-1.4 2.6 .3 1.4-1.2 1.5-.4 2.1-.1 2.6 1.2 2 .7 1.5-.3 1.1 .2 1.4-.9 .1-.8-.6-1.1-.9-.7-.8-.2-.6-.5 .2-.2 1.1 .3 2 .3 2 .8 .3 .3 .7-.2 1.3 .3 .6 .7 .9 .4 .4 .1 1.1 1 .7 .2 .1-.5 .6-.7 .9 .9 1 1.3 .6 0 .6 .5-1.1 .2 .1 1.3-.1 .6-.4 .4 .2 .9 .7 1.3 1.4 .4 1.1 .9 2 .3 2.1-.5 0-.4-.6-1.2-.2-1.9-1.2-.6 0-1.2-.9-.1-.1-1.5 1.4 .5 1-.6-1.2-1-.7-1-.9 .4 .2 1.3-.7-1.1-.2-.5 .1-.7-.4-.6-1.7-.6-1-1.5-.8-.4-.2-.6 1.3 .2-.3-1.2 1-.3 1.2 .3-.2-1.7-.6-1-1.2 .1-1.2-.4-1.3 .7-1.1 .4-.7-.3-.1-.8-1.1-1.1-1 0-1.3-1.1 .3-1.2-.4-.3 .5-1.8 1.5 .9-.2-1.1 2-1.7 1.9 0 1 .3 8.5 0-.3-.7-10.9-21.8 .7-.7-1.4-.6 .3-.3 3.2 .3 1.7 .3 4.5 1.2 .3-.5-1.4-.6-.2-.2-1.3-.1 0-.5-1.1-.8-.3-.3 1.2-.9 .1-.8 .5-.2 2.9 .2 .6 .5-.4 .8 .9 .3 .9 .7 .8 1.4 1.7 .7 .1 .7-.9 1.6 1.3 .2 .1-.4 1-.3-.2-.6 .5-.5-1-.6-.1-.7-1.2-.1-.7-.6 0-1-1.9-.8 1.3-.7-.8-.6 .5 0 .9 .5 .4 .9 1.2 .2-1-.7 1.3-.4 2-.1 2.4 .6-1.6-.8-1-1 1.6-.1 2.4 0 2-.1-1.2-.5 .5-.5 1.1 0 1.5-.4 2.4-.1 .1-.2 2.5-.1 1 .2 1.6-.4 1.8 0-.1-.3 .5-.3 1.9-.3 1.9 .2-1 .2 2.3 .1 .7 .3 .6-.1 2.8 0 2.7 .3 1.1 .3 .3 .4-.7 .3-2 .4-.4 .3 1.3 .1 1.8 .2 .7-.1 1.2 .5 .1-.2 1.4-.1 3.4 .1 .7 .4 4.4 .1-.9-.6 2.3 .1 1.6 0 2.2 .5 1.3 .6 0 .4 2.3 .7 2.2 .4-.5-1 2.2 .4 1.4-.2 2.3 .3 .4-.3 1.8 .1-2-.8 .6-.4 10 .6 1.8 .5 3.8 .8 3.8-.2 2.3 .1 1.6 .4 1.1 .8 1.8 .3 1-.2 1.7 0 2.3 .2 1.8-.2 3.4 1 .7-.4-2-.6-.4-.5 3.8 .3 2-.1 3.9 .5 2.3 .5zm-170.5 14.3l .2-.7 .1 0 .1 .7zm11.1 22.4l 0-.4 .3-.2 .3-1.1-.7-.4 1.2-.6 1.2 .3 .2 .6 1.3 .6-.2 .4-1.6 .1-.5 .6-1 .9zm-220.6-41.2l 1 .8 .8 1.1-1.3 .7 .2 .3 1.2-.8 2.6 .1 .3 1.1-1.9 .5-2 .2-1.9 1.1-.9 .3-.9-.1-.2-.4-.8-.3 .6-.6-.8-.1-1.4 .1 .1-.4 1-.4-1.8 .2-.5 .6-1.4 .5zm244.4-5.5l-.7-1 1-.2 3.1-.1 1.4-.3 1.8-.1 .9 .3-.5 .2-3.1 .4-2.7 .4zm61 108.7l .5-3.2 1.1 1.1 .8 1.4 .9 2.1-.1 2.1-.6 .6-1.3 .4-.8-1.6zm-34.9-112.6l 2-.3 1.9-.1 2.1 .2 2.8 .6 .4 .5-2 .1-2.8-.2-1.8-.2-1.2-.5zm58.7 118.1l 1 .1 2.3 .4 1.4 2 1.3 1.4 .8 .8 1.5 2.2 1.5 0 1.3 1.4 .9 1.7 1.2 .9-.6 1.7 .8 .7 .6 0 .2 1.5 .5 1.1 1.1 .2 .7 1.2-.5 2.6-.2 3.1-1.7 0-1.2-1.6-1.8-1.7-.6-1.2-1.1-1.7-.7-1.5-1.1-2.8-1.3-1.7-.5-1.8-.5-1.6-1.4-1.2-.9-1.8-1.1-1.1-1.7-2.2zm-49.2-116.6l .7-.8 .7-.1 .7 0 2.8 .4 .1 .3zm64.1 141.6l 1.2-1.9 1.8 .1 1.2 .8 .6 .2 .1 .7 2.9 .2 .4-.9 2.7 1 .4 1.3 2.2 .4 1.8 1.2-1.8 .8-1.6-.9-1.4 .1-1.5-.1-1.4-.4-1.6-.8-1.1-.2-.7 .3-2.6-.9-.2-.8zm1-52.8l .6-.9 1.4-.5 .9 0 .5 .8-.5 .9 0 1.1-1.1 .9-1.3-.6zm5 38.1l .1-1.9 .9-1.3 1.1 .7 1.2-.4 .2-1.7 .7-.4 1.7-.5 1.1-1.6 .6-1.2 .6-.8 1.2-1.1 1-1.4 .7-1.6 .6 0 .8 1 .2 .9 1 .6 1.3 .6-.1 .8-1 .1 .4 1-1.1 .7-.8 1.8 1.2 1.9-.2 .9 1.7 1.9-1.8 .2-.5 1.4 .1 1.9-1.5 1.4-.1 2-.7 3.1-.2-.7-1.7 .9-.6-1.3-1-.1-.8-.6-1.8 .7-.5-1-1 .1-1.2-.2-.2-2.7-.7-.6-.7-1.7zm10.7 19.1l .6-1.1 .8-.1 .5-.7 .5 .6 .9-.2 .3 .9-1.8 .4-1 .2zm.8-35.2l .5-1.4 1-1.3 .7-1.4 .5-1.9 .5 1.6-.8 1.1-.7 1.4zm3.2 22.6l .6-1.3 .3-1.6 .8-3.1 .3-.8 1.2-1.5 1.2 .6 1.9 .3 1.7-.1 1.5-1.5 .3 .5-1.2 2-1.1 .4-1.5-.4-2.5 .1-1.3 .3-.2 1.5 1.3 1.8 .8-.9 2.8-.7-.1 .9-.6-.3-.7 1.2-1.4 .8 1.4 2.6-.3 .7 1.2 2.3-.1 1.4-.9 .6-.5-.7 .8-1.7-1.5 .8-.3-.6 .2-.8-1-1.2 .2-1.9-1 .6 0 2.3-.1 2.9-1 .3-.6-.6 .5-1.8-.1-2-.6 0zm-.8 13.7l 1.4-.4 .7 .6 .5 .6-.2 .6-.6 0zm-1-52.3l .8 .6-.6-3.1 .1-1.8 .9 0 1 .6 .3-.5 .3 .5 0 .8 .8 1.4 0 1.7-.8 .6 .1 1.6 .7 1.6 .8 .2 .6-.2 2.1 1.1 0 1.1 .6 .5 0 .9-1.3-1-.7-1-.3 .7-1.2-1.2-1.3 .3-.8-.4 0-.9 .3-.5-.5-.4-.1 .7-.9-1.2-.4-.8zm2.6 50.8l .1-.8 1.2-.4 .9 .6 1-.1 1.4-.8-.3 1.2-2.4 .5zm-6-64.9l .3-1.9 .6-1.5 .9 .6 .1 1.1 .1 3.1-.1 1.6-1.3-1.6zm5.2 19.9l 1.3 0 .6 .7-.1 1.8-.8-1zm2.9 3.1l 1 .6 .9 0 .1 .9-.6 .8-.8 .6-.2-.9-.1-1zm1.2 9.5l .4-1.7 .9-.6 .7-.8 .7 1 1.1-.6 .1-.9 1-.1-.2-1.5 1.3 .9 .2 1.1 .2 .7 .3 1.3 .2 1.2-.3 1.8-.7-2-.6 1 .6 1.5-.4 .9-1.8-1.1-.6-1.5 .4-1-1.1-.9-.4 .8-.7-.1-1 1.2zm.1-5.1l .3-.6 .3-.5 0-1.3 .8-.1-.1 1.4 .8-2 .2 1.9-.5 .7-.3 1.3-.4 .6zm1.5 40.4l .2-.7 .8-1.3 1.6-.8 .2-.4 1.4-.5 1-.1 .5-.2 .6 .2-.6 .6-1.7 .9-1.3 .6-1.2 1.5-1.3 .4zm.5-46.1l 1.4 0 .6 .8 .7 2.2-1.2-.5 .1 .6 .6 1.3-.7 .4-.2-1.4-.5-.1-.4-1.2 .9 .2-.1-.8zm4.6 31.8l 1.5-.1 .4 .7-.6 .6-1.1-.3zm2.2-8.5l .3-1.6 .5-.8 .1 1.1 .9 .2 .2 .8-.1 1.8-.8-.2-.2 1.3 .6 1-.4 .3-.6-1.3zm.7 8.9l .4-1.1 1.8-.1 1.6 .6 .5 1.6-1.2-.9-1.3-.1-.8 .1zm-13.1-72.4l 1-.5 .2-1.2 .9-.9 .3-1.3 2.4-.5 1.7 .3-.4-3.2 1.4 .9 .9-1.8 .3-.7-.5-2.2-1.6-1.9-.1-1.1 1.1-.3 2.4 2.4 .9 1.4 0 1.8 1.1 1.8 .4 1.5 .8 .9 0 1.3-1.3 .8-2.3 .1-.9 2.1-1.3-.7-.8-1.4-2.2 .4-1.1 .9-1.6 0 2 1.4 .7 3.1-.6 .8-1-.7-.5-1.7-1.1-.5zm17.1 67.4l 2.1-.4 .8-.7 2.4 .8 .2 .8 .3 3.3 1.5 1.2 1.4-2.2 1.7-1.2 1.4 0 1.2 .7 1.1 .7 1.6 .4-.4 6.6-.7 6.6-1.1-1.7-1.5-.4-.4 .6-1.9 .1 .8-1.7 1-.5-.2-2.2-.5-1.7-2.8-1.7-1.2-.2-2.2-1.9-.5 1-.6 .2-.3-.8 .1-.8-1.1-1 1.6-.8 1.1 .1-.1-.6-2.2 0-.6-1.2-1.3-.4zm-12.7-66.8l-.4-.9 .2-1.1 .9 .2 .1-.7 1.2 .4 .6 .6-.2 1.1-.9-.6-.5 .4 .2 1.1zm17.6 77.4l .3-.7 .4-.7 .3 .6-.1 .9-.9 1.4zm-68.7-138.2l-.4-.6 1-.1 2.6 0 4.2 .5 .3 .5-3.7 0-1.3 .2zm50.8 43.7l-.3-1.3 1.4-.1-1.5-2.3-.6-1.3 2.9 1.7 1.4 .6 1.2 .3 .4-.7 1.8 1.9-1.6 .5 .1 1.7-2.9-1.2 .6 1.9-1.5 0zm-45.5-42.1l .4-.4 1.1 0 1.9 .3 .5 .2-1.5 0-2.1-.1zm35.1 26.8l-1.9-2.1 .4-.7-1.2-.6 .3-.3 1.3 1 1.9 1.5 1.5 1.5 2 1.6 3.8 2.8-2.3-.6 1.2 2.4 2.7 1.6 .9 1.2-1.8-1 .2 1.3-1.4-1.4-1.2-1.6-1.6-1.7-.8-1.2-1.9-2.2zm-31.5-28.3l-.2-.3 2 .1 2.8 .2-.5 .4-1.7-.1zm-322.6 3.2l .2 0 .8 0 .9 .2-.3 .2-1.5 .2-1.4 .1zm363.3 .7l-1 0-.8-.3 .5-.4z`,
     oceania: `M432.3 186.8l .3 .8 .2-1.8 .5 .6 .2 .7 .3-1-.3-1.5 .1-.6-.2-.6 .5-1.1 .5-.5 .5-.9 .1-1.2 1-1.4-.3 1.5 1-1.3 1.4-.7 .9-.8 1.3-.7 .7-.2 .4 .2 1.3-.7 .9-.2 .4-.4 .4-.2 .8 0 1.7-.5 1-.9 .7-1.1 1.1-1 .2-.8 .3-1 1.4-1.7 .3 1.7 .7-.4-.3-.9 .7-1 .5 .4 .5-1.5 1-1 .6-.7 .8-.4 .1-.5 .6 .2 .1-.5 .7-.3 .8-.3 .9 .9 .6 1.2 .9 0 .9 .2-.1-1.1 1.1-1.6 .7-.5-.1-.5 .9-1.1 1-.7 .7 .2 1.3-.4 .2-1-1-.7 .8-.3 .9 .5 .7 .9 1.2 .5 .4-.2 .8 .6 1-.6 .5 .2 .5-.4 .5 1-.6 1.1-.8 .8-.5 0 0 .8-.6 1-.8 1 0 .6 1 1.1 .9 .6 .6 .7 .8 1.2 .4 0 .7 .5 0 .6 1.3 .7 1.1-.7 .6-1.1 .5-.8 .5-1.1 .8-1.6 0-1 .2-.6 .1-1.1 .5-1.5 .4-.4-.1-.7 .6-1.1 .4-1.1 .2-.5 .6-.8 .3 1-.1 1.3 .3 .2-.1 .8 .4 1.1-.2 1.1-.2 .7 .2 1.6 1.1-.8 .3 .9 .6 .8-.4 .8-.1 1.7-.1 1 .4 .3-.1 1.7-.5 1 .1 1.3 1.3 1.1 .7 .9 .7 .9-.3 .4 .4 1.3-.2 2.1 .7-.5 .3 .9 .5-.3-.6 2 .6 1.2 .3 .8 .5 1.5-.3 1.6-.4 1.1-.7 1.1-.1 1.7-.9 1.6-.7 .9-1.2 1.7-.6 1.1-1 1.3-1.5 1.7-1.6 .9-1.3 1.4-1 .9-1.4 1.6-1.1 .9-1.2 1.4-1 1.2-.3 .6-1.1 .6-1.6 0-1.7 .8-1.1 .7-1.3 .7-.6-.8-.6-.3 .8-.9-1 .3-2 1.3-.9-.5-.5-.2-.7-.2-1-.5-.2-1.1 .6-1.3 .2-1-.2-.7-1.2-.2 .9-.9 .4-1.3-1.3 1.2-1.4 .4 1.2-1.1 .8-1 1-.9 .7-1.4-2 1.6-1.2 .6-1.3 1.5-.7-.8 .6-.9-.2-1.4-.4-.7 .5-.4-1.2-1.1-1-.1-.9-.9-2.6 .2-2.1 .7-1.9 .6-1.3-.1-1.9 .9-1.4 .4-.7 1-.9 .7-1.2 .1-.9 .2-1.1-.4-1.1 .2-1 .1-1.2 1-.4-.1-.9 .5-1 .6-.9-.1-1 0-.9-1.1-.6-.4 .5-1 .8-.3 .5-.4 .2-.7 .7-1.3 .3-1.1 .1-1.8 .2-1.1 .4-1.1-.1-1.2 .2-.6-.3-.7 .3-1.5-.3-1.5zm49.9-46.8l 2.6 1.4 2.7 1.2 1 1 .7 1 .2 1.2 2.4 1.3 .2 1-1.4 .3 .2 1.3 1.2 1.3 .6 2.2 .9-.1-.2 .9 1.1 .3-.5 .4 1.5 .9-.3 .5-1 .2-.3-.5-1.2-.3-1.5-.3-1-1.2-.7-1.2-.5-1.7-1.8-.9-1.4 .6-1 .6 0 1.5-1.3 .7-.8-.3-1.5-.1 .7-6.6zm-20.5 74.3l .6-.7 .8 .1 .9 .6 .8-.2 1.3-.4 .7 .1-1.4 2.1-.9 .6-1.2 1.4-.1-.5-1.8 1.2-.2-.1-.8-.1 .3-1.4 .7-1.1zm31.1-67.9l .2-.6 1.3 .3 .9-.2 .3-1 .2 0 0 1.1 .9-.2 .5-.7 .9-.7-.1-1.2 .9 0 .3 .3-.1 1.1-.6 1.2-.8 .2-.3 .6-.9 .5-.8 .4-.8 0-1.2-.5zm4-6.1l .4-.5 .8 .6 .5 .4 .6 .5 .5 .9 .6 .6 .1 1.1-.5 .5-.2-1.2-.3-.8-.7-.6-.8-.9zm5.4 4.9l .3-.2 .1 .6 .4 .4 .6 1.3 .6 .7-.2 .6-.5 .2-.6-.8-.5-1.3zm2.7 3.3l .1-.4 .8 .9 .5 .6-.3 .1-.6-.4zm2.4 1.3l .3-.2 .6 .5 1.1 .9 .3 .6 0 .4-1.1-.8-.7-.8zm1.5 4.5l .2-.9 .9 .4 .5 .4 .1 .5-.6 .1-.8-.2zm1.8-2.7l .5 0 .3 1.6 .5 1-.3 .3-.9-1.7zm.5 3.8l .8 .5 .3 0 .3 .7-1.1 0zm-1.3 19.7l .6 0 .6 .7 .4 .7 .2 .5 .8 1.2 .3 .9-.7 .5-.6-.6-.7-.8-.5-1.1-.4-1.3zm-26.2 47.2l 1.8-1.2 3.2-1.7 1.1-.3 1.5-.6 1.9-.9 1.6-.9 1.7-1.3 .9-.4 1-1 1.6-.8-.3 .7-.3 .7 1.5-.7-.2 .8-.7 .7-1.1 .8-2 1.3-1.3 .6-.3 .9-1 0-1.7 .6-1.4 1.1-2.3 1.7-1.8 .7-1.1 .5-1.1 0-.3-.6-1.3-.1zm33.4-58.1l .6 .7-.2 1.6-.4-.3-.3 .1 0-.5zm0 3.1l .2-.5 .6 1.1-.6 .3zm-9.2 35.2l .6-.1 .1 1 .7 .5-.8 1.6-.4 1.9 .9-1.3 .3 .5-.8 1.4 .6 .6 .8 .1 1.3-.7 .5 .2-1.6 1.6-1.2 1.1-1-.1-.8 .6-.5 .7-.5 .3-1.3 1-1.7 1.2-1.6 .7 .2-.5-.4-.2 2-1.5 .4-.9-.9-.7 .6-.7 1.4-.6 1.4-1.4 .8-1.1 .3-1.2 .3-.3-.1-.8 .1-1.6zm23.1-32.1l .8-.7 .6 .3 .5-.4 .3 .6-.6 1-1 .3-.8-.2zm-526.9-3.3l .3-.1 .1 1-.1 .1zm531.7 1l-1.1 .5-1.1 .4 .1-.8 .8-.4 .5-.1 1.1-.6z`,
   },
-  f = `.ui-wm{--ui-wm-ease: cubic-bezier(0.22, 1, 0.36, 1);position: relative;width: 100%;aspect-ratio: 540 / 242}.ui-wm-map, .ui-wm-art{position: absolute;inset: 0;display: block;width: 100%;height: 100%}.ui-wm-band{animation: ui-wm-travel 14s linear infinite}.ui-wm-band--1{animation-delay: -0.42s}.ui-wm-band--2{animation-delay: -0.84s}@keyframes ui-wm-travel{from{stroke-dashoffset: 0}to{stroke-dashoffset: -1000}}.ui-wm-layer{transform-box: view-box}.ui-wm-layer[data-phase="enter"]{animation: ui-wm-in 520ms var(--ui-wm-ease) both}.ui-wm-layer[data-phase="exit"]{animation: ui-wm-out 320ms cubic-bezier(0.4, 0, 1, 1) both}@keyframes ui-wm-in{from{opacity: 0;transform: scale(0.94)}}@keyframes ui-wm-out{to{opacity: 0}}.ui-wm-switch{position: absolute;top: 0;left: 0;z-index: 1;padding: 12px;transform: scale(var(--ui-wm-s, 1));transform-origin: 0 0;font-family: inherit;-webkit-font-smoothing: antialiased}.ui-wm-trigger{display: flex;align-items: center;gap: 4px;height: 28px;margin: 0;padding: 0 8px 0 12px;border: 1px solid #e5e5e5;border-radius: 999px;background: #ffffff;box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);color: #171717;font: inherit;font-size: 13px;font-weight: 500;line-height: 1;white-space: nowrap;cursor: pointer;transition: transform 160ms var(--ui-wm-ease)}.ui-wm-trigger:active{transform: scale(0.96)}.ui-wm-trigger:focus-visible{outline: 2px solid #a8b5ff;outline-offset: 2px}.ui-wm-chevron{width: 14px;height: 14px;transition: transform 220ms var(--ui-wm-ease)}.ui-wm-trigger[aria-expanded="true"] .ui-wm-chevron{transform: rotate(180deg)}.ui-wm-menu{--morph: 420ms cubic-bezier(0.32, 0.72, 0, 1);position: absolute;top: calc(12px + 28px + 6px);left: 12px;width: 172px;filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08)) drop-shadow(0 1px 2.5px rgba(0, 0, 0, 0.05));transition: visibility 0s linear 0s}.ui-wm-menu[data-open="false"]{visibility: hidden;pointer-events: none;transition: visibility 0s linear 300ms}.ui-wm-panel{position: relative;box-sizing: border-box;display: flex;flex-direction: column;padding: 5px;background: #ffffff;border: 1px solid #e5e5e5;border-radius: 16px;outline: none;clip-path: inset(0 0 0 0 round 16px);transition: clip-path var(--morph)}.ui-wm-menu[data-open="false"] .ui-wm-panel{clip-path: inset(0 calc(100% - var(--from-w)) calc(100% - var(--from-h)) 0 round calc(var(--from-h) / 2));transition: clip-path 300ms cubic-bezier(0.4, 0, 0.2, 1)}.ui-wm-panel > *{transition: opacity 220ms ease-out 110ms, transform 380ms var(--ui-wm-ease) 60ms}.ui-wm-menu[data-open="false"] .ui-wm-panel > *{opacity: 0;transition: opacity 120ms ease-in}.ui-wm-menu[data-open="false"] .ui-wm-option{transform: translateY(-4px)}.ui-wm-fill{position: absolute;top: 0;left: 5px;right: 5px;border-radius: 10px;background: #f5f5f5;pointer-events: none;transition: transform 190ms cubic-bezier(0.25, 1, 0.3, 1), height 190ms cubic-bezier(0.25, 1, 0.3, 1), opacity 160ms ease-out}.ui-wm-fill[data-glide="false"]{transition: opacity 160ms ease-out}.ui-wm-option{position: relative;display: flex;align-items: center;gap: 8px;padding: 7px 8px 7px 10px;border-radius: 10px;color: #171717;font-size: 13px;font-weight: 500;line-height: 18px;cursor: pointer}.ui-wm-option-name{flex: 1;min-width: 0;white-space: nowrap}.ui-wm-check{flex: none;width: 15px;height: 15px;opacity: 0;transform: scale(0.6);transition: opacity 160ms ease-out, transform 260ms cubic-bezier(0.34, 1.5, 0.64, 1)}.ui-wm-check svg{display: block;width: 100%;height: 100%}.ui-wm-option[aria-selected="true"] .ui-wm-check{opacity: 1;transform: none}@media (prefers-reduced-motion: reduce){.ui-wm-band, .ui-wm-layer{animation: none !important}.ui-wm-layer[data-phase="exit"]{display: none}.ui-wm-panel, .ui-wm-panel > *, .ui-wm-fill, .ui-wm-check, .ui-wm-chevron{transition: none !important}}:where(.dark, [data-theme="dark"]) .ui-wm-land{fill: #2a2a2d;stroke: #2a2a2d}:where(.dark, [data-theme="dark"]) .ui-wm-focus{fill: #46464c;stroke: rgba(255, 255, 255, 0.12)}:where(.dark, [data-theme="dark"]) .ui-wm-drop{flood-color: #000000;flood-opacity: 0.45}:where(.dark, [data-theme="dark"]) .ui-wm-trigger{border-color: rgba(255, 255, 255, 0.08);background: #232326;box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);color: #ededed}:where(.dark, [data-theme="dark"]) .ui-wm-chevron-ink{stroke: #8f8f8f}:where(.dark, [data-theme="dark"]) .ui-wm-menu{filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4)) drop-shadow(0 1px 2.5px rgba(0, 0, 0, 0.35))}:where(.dark, [data-theme="dark"]) .ui-wm-panel{background: #232326;border-color: rgba(255, 255, 255, 0.08)}:where(.dark, [data-theme="dark"]) .ui-wm-fill{background: #2a2a2d}:where(.dark, [data-theme="dark"]) .ui-wm-option{color: #ededed}`;
+  f = `/* CSS extracted to .css */`;
 function p() {
-  return (0, r.jsx)(`div`, { className: `world-map-demo`, children: (0, r.jsx)(a, {}) });
+  return (0, r.jsx)(`div`, {
+    className: `world-map-demo`,
+    children: (0, r.jsx)(a, {}),
+  });
 }
+export { p as default };

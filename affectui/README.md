@@ -1,6 +1,6 @@
 # affectUI 组件快照
 
-本地参考库。建立于 2026-10-31，后续由自动化任务跟进上游变化。
+本地参考库。建立于 2026-10-31，2026-12-04 同步一次上游更新。
 
 ## 说明
 
@@ -9,10 +9,14 @@ affectUI 是一套面向 AI 产品与 SaaS 的 React 组件集合，每个组件
 | 类别 | 数量 | 形态 |
 |---|---|---|
 | 开源条目 | 57 | 原始 `.tsx`，含类型与注释 |
-| 扩展条目 | 89 | 由站点公开发布的客户端模块还原的 `.jsx`，含结构、逻辑与完整 CSS |
-| 目录总数 | 146 | `components/<slug>/` |
+| 扩展条目 | 223 | 由站点公开发布的客户端模块还原的 `.jsx`，含结构、逻辑与完整 CSS |
+| 目录总数 | 280 | `components/<slug>/` |
 | 文档 | 127 | `docs.md`，含 Usage / Props / 无障碍 / 键盘 |
-| registry | 146 | `registry/<slug>.json`，可直接喂 shadcn CLI |
+| registry | 280 | `registry/<slug>.json`，可直接喂 shadcn CLI |
+
+### 2026-12-04 更新
+
+上游新增 147 个组件（Agents 64、App screens 43、Data display 9、Inputs 7、Product scenes 6、其余 18），其中 143 个已提取，4 个在站点侧只有空壳（`agent-thread` `onboarding-website` `settings-profile` `settings-security`）。入口 bundle 从 `index-CFGVEsd9.js` 变为 `index-CkutvXn_.js`。
 
 内容全部取自站点公开发布的静态资源，未使用任何账号、密钥或后台接口。
 

@@ -2,7 +2,11 @@ import { t as e } from "./react-BkAXpnfr.js";
 import { t } from "./jsx-runtime-CTsRTJUX.js";
 var n = e(),
   r = t(),
-  i = [`M160 52 V120`, `M160 52 C 160 86, 72 86, 72 130`, `M160 52 C 160 86, 248 86, 248 130`],
+  i = [
+    `M160 52 V120`,
+    `M160 52 C 160 86, 72 86, 72 130`,
+    `M160 52 C 160 86, 248 86, 248 130`,
+  ],
   a = [
     [128, 120, 64, 14],
     [44, 130, 56, 12],
@@ -30,14 +34,21 @@ var n = e(),
     [7, 1],
   ],
   l = c[0][0];
-function u({ className: e, label: t = `Lines branching out to Gmail, Slack and Notion tiles` }) {
+function u({
+  className: e,
+  label: t = `Lines branching out to Gmail, Slack and Notion tiles`,
+}) {
   let n = d();
   return (0, r.jsxs)(`div`, {
     className: [`ui-ob`, e].filter(Boolean).join(` `),
     role: `img`,
     "aria-label": t,
     children: [
-      (0, r.jsx)(`style`, { href: `ui-outreach-branches`, precedence: `default`, children: m }),
+      (0, r.jsx)(`style`, {
+        href: `ui-outreach-branches`,
+        precedence: `default`,
+        children: m,
+      }),
       (0, r.jsxs)(`svg`, {
         className: `ui-ob-art`,
         viewBox: `0 0 320 240`,
@@ -52,8 +63,17 @@ function u({ className: e, label: t = `Lines branching out to Gmail, Slack and N
                 width: `160%`,
                 height: `160%`,
                 children: [
-                  (0, r.jsx)(`feGaussianBlur`, { in: `SourceAlpha`, stdDeviation: `4`, result: `dropBlur` }),
-                  (0, r.jsx)(`feOffset`, { in: `dropBlur`, dx: `0`, dy: `3`, result: `dropOffset` }),
+                  (0, r.jsx)(`feGaussianBlur`, {
+                    in: `SourceAlpha`,
+                    stdDeviation: `4`,
+                    result: `dropBlur`,
+                  }),
+                  (0, r.jsx)(`feOffset`, {
+                    in: `dropBlur`,
+                    dx: `0`,
+                    dy: `3`,
+                    result: `dropOffset`,
+                  }),
                   (0, r.jsx)(`feFlood`, {
                     className: `ui-ob-drop`,
                     floodColor: `#000000`,
@@ -66,7 +86,12 @@ function u({ className: e, label: t = `Lines branching out to Gmail, Slack and N
                     operator: `in`,
                     result: `dropShadow`,
                   }),
-                  (0, r.jsx)(`feOffset`, { in: `SourceAlpha`, dx: `0`, dy: `-4`, result: `alphaUp` }),
+                  (0, r.jsx)(`feOffset`, {
+                    in: `SourceAlpha`,
+                    dx: `0`,
+                    dy: `-4`,
+                    result: `alphaUp`,
+                  }),
                   (0, r.jsx)(`feComposite`, {
                     in: `SourceAlpha`,
                     in2: `alphaUp`,
@@ -109,10 +134,26 @@ function u({ className: e, label: t = `Lines branching out to Gmail, Slack and N
                 x2: `100%`,
                 y2: `0%`,
                 children: [
-                  (0, r.jsx)(`stop`, { offset: `0%`, stopColor: `#FFA0AB`, stopOpacity: `0.55` }),
-                  (0, r.jsx)(`stop`, { offset: `33%`, stopColor: `#FFB89E`, stopOpacity: `0.55` }),
-                  (0, r.jsx)(`stop`, { offset: `66%`, stopColor: `#C8A8E5`, stopOpacity: `0.55` }),
-                  (0, r.jsx)(`stop`, { offset: `100%`, stopColor: `#A8B5FF`, stopOpacity: `0.55` }),
+                  (0, r.jsx)(`stop`, {
+                    offset: `0%`,
+                    stopColor: `#FFA0AB`,
+                    stopOpacity: `0.55`,
+                  }),
+                  (0, r.jsx)(`stop`, {
+                    offset: `33%`,
+                    stopColor: `#FFB89E`,
+                    stopOpacity: `0.55`,
+                  }),
+                  (0, r.jsx)(`stop`, {
+                    offset: `66%`,
+                    stopColor: `#C8A8E5`,
+                    stopOpacity: `0.55`,
+                  }),
+                  (0, r.jsx)(`stop`, {
+                    offset: `100%`,
+                    stopColor: `#A8B5FF`,
+                    stopOpacity: `0.55`,
+                  }),
                 ],
               }),
               (0, r.jsxs)(`linearGradient`, {
@@ -122,12 +163,20 @@ function u({ className: e, label: t = `Lines branching out to Gmail, Slack and N
                 x2: `100%`,
                 y2: `0%`,
                 children: [
-                  (0, r.jsx)(`stop`, { className: `ui-ob-gray`, offset: `0%`, stopColor: `#E4E7EC` }),
+                  (0, r.jsx)(`stop`, {
+                    className: `ui-ob-gray`,
+                    offset: `0%`,
+                    stopColor: `#E4E7EC`,
+                  }),
                   (0, r.jsx)(`stop`, { offset: `18%`, stopColor: `#FFB5BC` }),
                   (0, r.jsx)(`stop`, { offset: `40%`, stopColor: `#FFC5AB` }),
                   (0, r.jsx)(`stop`, { offset: `60%`, stopColor: `#D5BBEF` }),
                   (0, r.jsx)(`stop`, { offset: `82%`, stopColor: `#B5C0FF` }),
-                  (0, r.jsx)(`stop`, { className: `ui-ob-gray`, offset: `100%`, stopColor: `#E4E7EC` }),
+                  (0, r.jsx)(`stop`, {
+                    className: `ui-ob-gray`,
+                    offset: `100%`,
+                    stopColor: `#E4E7EC`,
+                  }),
                 ],
               }),
               (0, r.jsxs)(`linearGradient`, {
@@ -358,7 +407,7 @@ var d = () => `ui-ob` + (0, n.useId)().replace(/[^a-zA-Z0-9_-]/g, ``),
         }),
       ],
     }),
-  m = `.ui-ob{position: relative;width: 100%;aspect-ratio: 3 / 2;overflow: hidden}.ui-ob-art{position: absolute;inset: 0;display: block;width: 100%;height: 100%}.ui-ob-flow, .ui-ob-wrap{fill: none;stroke-linecap: round;stroke-dashoffset: var(--from);opacity: 0;animation-duration: 4.2s;animation-iteration-count: infinite}.ui-ob-flow{stroke-width: 1;animation-name: ui-ob-flow}.ui-ob-wrap{stroke-width: 0.8;animation-name: ui-ob-wrap}@keyframes ui-ob-flow{0%{stroke-dashoffset: var(--from);opacity: 0.8;animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1)}40%{stroke-dashoffset: var(--to);opacity: 0.8}40.1%, 100%{stroke-dashoffset: var(--to);opacity: 0}}@keyframes ui-ob-wrap{0%, 23.2%{stroke-dashoffset: var(--from);opacity: 0}23.3%{stroke-dashoffset: var(--from);opacity: 0.45;animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1)}61.8%{stroke-dashoffset: var(--to);opacity: 0.45}61.9%, 100%{stroke-dashoffset: var(--to);opacity: 0}}@media (prefers-reduced-motion: reduce){.ui-ob-flow, .ui-ob-wrap{animation: none;opacity: 0}}:where(.dark, [data-theme="dark"]) .ui-ob-lines{stroke: rgba(255, 255, 255, 0.14)}:where(.dark, [data-theme="dark"]) .ui-ob-tile{fill: #232326;stroke: rgba(255, 255, 255, 0.08)}:where(.dark, [data-theme="dark"]) .ui-ob-drop{flood-opacity: 0.4}:where(.dark, [data-theme="dark"]) .ui-ob-sliver{flood-color: #1a1a1c}:where(.dark, [data-theme="dark"]) .ui-ob-gray{stop-color: #3a3a3f}:where(.dark, [data-theme="dark"]) .ui-ob-notion-page{fill: #191919}:where(.dark, [data-theme="dark"]) .ui-ob-mark{fill: #ededed}`,
+  m = `/* CSS extracted to .css */`,
   h = ({ x: e, y: t, size: n }) =>
     (0, r.jsxs)(`svg`, {
       x: e,
@@ -383,5 +432,9 @@ var d = () => `ui-ob` + (0, n.useId)().replace(/[^a-zA-Z0-9_-]/g, ``),
       ],
     });
 function g() {
-  return (0, r.jsx)(`div`, { className: `outreach-branches-demo`, children: (0, r.jsx)(u, {}) });
+  return (0, r.jsx)(`div`, {
+    className: `outreach-branches-demo`,
+    children: (0, r.jsx)(u, {}),
+  });
 }
+export { g as default };
